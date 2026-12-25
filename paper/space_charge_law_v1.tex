@@ -1,0 +1,952 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={The Child-Langmuir Law Caps Steady Cold Unipolar 3D Parallel-Plate Current in Any Static Magnetic Field},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\epsz}{\varepsilon_0}
+\newcommand{\Cvac}{C_{\mathrm{vac}}}
+\newcommand{\ICL}{I_{\mathrm{CL}}}
+\newcommand{\JCL}{J_{\mathrm{CL}}}
+\newcommand{\ILB}{I_{\mathrm{LB}}}
+\newcommand{\IJT}{I_{\mathrm{JT}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\hz}{\hat{\mathbf{z}}}
+\newcommand{\hy}{\hat{\mathbf{y}}}
+\newcommand{\hx}{\hat{\mathbf{x}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title[3D Child--Langmuir Space-Charge Law]{The Child--Langmuir Law Caps Steady Cold Unipolar 3D Parallel-Plate Current in Any Static Magnetic Field}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35Q83; Secondary 82D10, 78A35, 35B45}
+\keywords{Child--Langmuir law, space-charge-limited current, Vlasov--Poisson--Lorentz, Vlasov--Maxwell, Langmuir--Blodgett law, Sturm--Picone identity}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25639272}{December 25, 2026, 20:00 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/DMLWD.RVSFT}{mathpreprints.org/DMLWD.RVSFT}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The classical Child--Langmuir law (1911--1913) caps the steady electron current density between infinite parallel plates of separation $d$ and voltage $V$ at $J_{\mathrm{CL}} = \frac{4}{9}\varepsilon_0\sqrt{2e/m}\,V^{3/2}/d^2$, assuming one-dimensional, cold, laminar, unmagnetized flow. Whether three-dimensional non-uniform or patchy emission, curved electrodes, multi-stream trajectory crossing, relativistic speeds, or arbitrary static magnetic fields can surpass this space-charge ceiling has remained open. Here we prove an exact, non-perturbative three-dimensional deficit law governing any cold-emission ($E_0 = 0$) steady unipolar kinetic (Vlasov--Poisson--Lorentz or steady relativistic Vlasov--Maxwell) beam in an arbitrary bounded connected Lipschitz diode $\Omega \subset \mathbb{R}^3$ under arbitrary external and self-consistent static magnetic fields $\mathbf{B}(\mathbf{x})$, without laminar-flow or infinite-field hypotheses. Pairing $\frac{3}{2}\sqrt{\phi}\,\Delta\phi = \Delta(\phi^{3/2}) - \frac{4}{3}|\nabla(\phi^{3/4})|^2$ with an $\varepsilon$-regularized Sturm--Picone weight on the vacuum harmonic potential yields five exact theorems: (1)~in any bounded insulated-sidewall parallel-plate or periodic-patch diode, the area-averaged current density never exceeds $J_{\mathrm{CL}}$ (settling the cold-emission finite-patch analogue of the Chernin--Li--Lau periodic-sheet conjecture at zero, finite, or infinite $\mathbf{B}$), with rigidity; (2)~a closed-form harmonic-equipotential coarea ceiling for curved three-dimensional diodes without re-entrant insulated sidewalls (finite even at sharp electrode tips and within $5.0\%$ of Langmuir--Blodgett for aspect ratios $\le 10$), together with exact three-dimensional optimality of the 1923--1924 Langmuir--Blodgett radial currents for all concentric spheres, all converging coaxial cylinders, and diverging coaxial cylinders up to the singular Sturm conjugate point $R_{\mathrm{conj}} \approx 333.38$; (3)~a modified-Bessel-$\frac{1}{6}$ capacity bound for bounded-potential strictly axial finite patches, proving the explicit strip bound $1 + (2/j_{1/6,1})d/W$ ($\approx 1 + 0.753\,d/W$) and convex-patch perimeter-to-area scaling; (4)~three-dimensional steady relativistic Vlasov--Maxwell ceilings valid under arbitrary self-magnetic pinching for all $eV/(mc^2) \in (0,\infty)$ (unconditionally in planar/periodic diodes; without re-entrant insulated sidewalls in curved diodes), bridging exact $4/9$ and the ultra-relativistic Jory--Trivelpiece limit $2\varepsilon_0 c V A/d^2$ in planar/periodic diodes (numerically within $1.255\times$ of exact one-dimensional Jory--Trivelpiece); and (5)~an exact kinetic Hull cutoff and strictly decreasing ceiling $\mathcal{M}(b) < 1$ ($\mathcal{M}(1^-) \approx 0.8516$) for collisionless $y$-translation-invariant ($\partial_y\phi = 0$, $\mathbf{B}_{\mathrm{self}} = \mathbf{0}$, $p_y = 0$) planar crossed-field diodes, plus an unconditional three-dimensional planar injected-beam ($E_0 = eV_0 > 0$) Bursian--Jaff\'e ceiling (closed-form $1369/1440$ prefactor; optimized family numerically within $7.0\%$ of exact one-dimensional Jaff\'e without virtual-cathode hypotheses). The theorems are tested against 48 direct 2D3V kinetic particle-in-cell simulations, three-dimensional harmonic and adjoint solvers, exact Langmuir--Blodgett tables, and published LANL DARHT Axis-I and NASA NSTAR/NEXT device benchmarks (with metallic nanogap data marking the classical-to-quantum boundary).\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/DMLWD.RVSFT}{mathpreprints.org/DMLWD.RVSFT} and \href{https://github.com/david44hello/paper_space_charge_law/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 20:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25639272}{doi:10.5281/zenodo.25639272} (latest \href{https://doi.org/10.5281/zenodo.25639271}{25639271}) \textperiodcentered{} \href{https://github.com/david44hello/paper_space_charge_law/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+When charged particles are emitted from a conductor into an evacuated gap across an applied voltage $V$, their own electrostatic self-field opposes further emission and caps the steady current that can cross the gap. Child~\cite{Child1911} and Langmuir~\cite{Langmuir1913} solved the one-dimensional (1D) planar cold steady problem and established the Child--Langmuir law,
+\begin{equation}
+\label{eq:cl1d}
+\JCL = \frac{4}{9}\,\epsz\sqrt{\frac{2e}{m}}\,\frac{V^{3/2}}{d^2},
+\end{equation}
+which stands as one of the foundational transport laws of plasma physics, vacuum electronics, high-current particle accelerators, electric spacecraft propulsion, and high-power microwave generation. Over the ensuing century, exact 1D radial solutions were obtained for concentric coaxial cylinders and concentric spheres by Langmuir and Blodgett~\cite{LangmuirBlodgett1923,LangmuirBlodgett1924}, 1D monoenergetic injected beams were analyzed by Bursian and Pavlov~\cite{Bursian1923} and Jaff\'e~\cite{Jaffe1944}, 1D relativistic steady beams were solved in terms of elliptic integrals by Jory and Trivelpiece~\cite{JoryTrivelpiece1969}, and 1D crossed-field magnetic insulation below the Hull cutoff~\cite{Hull1921} was solved in closed form by Lau, Christenson, and Chernin~\cite{LauChristensonChernin1993}.
+
+Yet every real cathode, ion-thruster aperture, accelerator injector, or nanogap emitter is inherently three-dimensional (3D), often with curved surfaces, finite or patchy emission, multi-stream trajectory crossing, non-zero thermal or injection velocity, relativistic voltages, and external or self-generated magnetic fields. Despite a rich literature, an exact, non-perturbative 3D upper bound on the steady space-charge-limited current (SCLC) has remained absent:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Mathematical kinetic theory:} Greengard and Raviart~\cite{GreengardRaviart1990}, Degond and Raviart~\cite{DegondRaviart1991}, Ben Abdallah~\cite{BenAbdallah1994}, Ben Abdallah, Degond, and Yamnahakki~\cite{BenAbdallahDegond1996}, and Ben Abdallah, Degond, and M\'ehats~\cite{BenAbdallahDegondMehats1998,BenAbdallahDegondMehats1999} proved rigorous existence, uniqueness, and zero-temperature Child--Langmuir asymptotics in 1D, in semiconductor and planar geometries, and in the strong-magnetic-field guiding-center limit, but did not establish a universal geometric ceiling for arbitrary 3D domains and arbitrary finite magnetic fields.
+\item \emph{Applied multidimensional plasma physics:} Luginsland, Lau, and Gilgenbach~\cite{Luginsland1996}, Lau~\cite{Lau2001}, Umstattd and Luginsland~\cite{UmstattdLuginsland2001}, Rokhlenko and Lebowitz~\cite{RokhlenkoLebowitz2003,RokhlenkoLebowitz2010} (with a subsequent zero-magnetic-field 2D analysis in~\cite{RokhlenkoLebowitz2011}), Lau, Li, and Chernin~\cite{LauLiChernin2023}, and Chernin, Li, and Lau~\cite{CherninLiLau2024} analyzed 2D strips, 3D patches, and periodic sheet arrays using numerical integral equations and conformal bounds (primarily under an infinite guiding magnetic field $B \to \infty$ enforcing strictly 1D trajectories, or thin-beam approximations). In particular, Chernin, Li, and Lau~\cite{CherninLiLau2024} observed numerically that periodic electron sheets never exceed $\JCL$ on average and posed this as evidence for a universal limit, leaving a rigorous proof open even at $B = \infty$ and completely open for finite or zero magnetic fields.
+\item \emph{Nonplanar and crossed-field extensions:} Variational and Lie-point-symmetry studies by Garner and collaborators~\cite{DarrGarner2019,SreeHarshaGarner2021,SreeHarsha2022,WrightHarshaGarner2025} treat separable 1D orthogonal geometries and propose vacuum-capacitance approximations for general shapes. No general rigorous 3D upper bound covering nonplanar electrodes, finite magnetic fields, and relativistic self-magnetic pinching has been proved.
+\end{itemize}
+
+The central result of this paper is an elementary, self-contained five-line 3D identity that resolves these questions simultaneously. Writing the steady electrostatic potential as $\phi = u^{4/3}$ ($u := \phi^{3/4}$) yields the exact pointwise nonlinear relation
+\begin{equation}
+\label{eq:intro-identity}
+\frac{3}{2}\sqrt{\phi}\,\Delta\phi = \Delta(u^2) - \frac{4}{3}|\nabla u|^2.
+\end{equation}
+Pairing~\eqref{eq:intro-identity} with an $\eps$-regularized Sturm--Picone weight $w_\eps(h) = (h+\eps)^{-1/3} - (1+\eps)^{-1/3}$ built from the vacuum harmonic potential $h$ ($\Delta h = 0$, $h|_{\Gamma_0}=0$, $h|_{\Gamma_1}=1$, vacuum capacitance $\Cvac = \epsz\int_\Omega|\nabla h|^2\dd V$) and factoring $u = (h+\eps)v$ cancels the singular interior potential term \emph{identically in every bounded connected 3D Lipschitz domain for every $\eps > 0$}. Passing to $\eps \downarrow 0$ yields the exact positive-definite 3D deficit inequality
+\begin{equation}
+\label{eq:intro-deficit}
+\int_\Omega (h^{-1/3} - 1)\,|\bJ(\bx)|\dd V + \frac{8}{9}\epsz\sqrt{\frac{2e}{m}}\int_\Omega (h^{-1/3} - 1)\,h^2\left|\nabla\!\left(\frac{\phi^{3/4}}{h}\right)\right|^2 \dd V \le \frac{2}{9}\sqrt{\frac{2e}{m}}\,\Cvac\,V^{3/2},
+\end{equation}
+which holds for \emph{any} steady cold-emission kinetic unipolar distribution $f(\bx,\bv) \ge 0$ in \emph{any} bounded connected Lipschitz diode $\Omega \subset \R^3$, under \emph{any} external and self-consistent static magnetic field $\bB(\bx)$, and even in the presence of energy-non-increasing dissipative or radiative processes (such as inelastic neutral-background drag) that preserve the per-particle energy cap $\mathcal{E}_{\mathrm{kin}} \le e\phi$.
+
+From~\eqref{eq:intro-deficit} and its general weighted Sturm--Picone and power-law counterparts, we prove five exact theorems:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Theorem~\ref{thm:planar} (Exact 3D Planar and Periodic-Patch Law + Rigidity):} Every steady 3D cold-emission ($E_0 = 0$) kinetic flow in a parallel-plate or periodic-patch diode obeys $I \le \ICL = \JCL A$ unconditionally, rigorously proving the cold-emission finite-patch analogue of the Chernin--Li--Lau~\cite{CherninLiLau2024} conjecture even for zero or finite $\bB(\bx)$, with equality if and only if the flow is strictly 1D laminar Child--Langmuir. (For nonzero injection energy $\Delta = E_0/(eV) > 0$, Theorem~\ref{thm:hull_jaffe}(b) bounds periodic arrays, numerically verified within $7.0\%$ of the exact 1D Jaff\'e ceiling.)
+\item \textbf{Theorem~\ref{thm:curved} (Curved 3D Geometry Coarea Ceiling and Exact 3D Langmuir--Blodgett):} For diodes without re-entrant insulated sidewalls ($\Gamma_N = \emptyset$ or locally $C^{1,\alpha}$/convex $\Gamma_N$), slicing~\eqref{eq:intro-deficit} along vacuum equipotentials $\Sigma_t = \{h = t\}$ via the Federer coarea formula yields a closed-form finite ceiling even when $|\nabla h| \to \infty$ at sharp tips, knife edges, or re-entrant corners on the electrodes $\Gamma_0, \Gamma_1$. Furthermore, constructing exact positive adjoint Sturm--Picone weights proves that the 1923--1924 radial Langmuir--Blodgett currents~\cite{LangmuirBlodgett1923,LangmuirBlodgett1924} are exact 3D kinetic upper bounds for \emph{all} concentric spheres, \emph{all} converging coaxial cylinders, and \emph{all} diverging coaxial cylinders up to the exact singular Sturm conjugate point $R_{\mathrm{conj}} \approx 333.3773$ (the first positive zero of the principal linearized solution $y_{\mathrm{sub}}$, extending more than eightfold beyond the scaling-eigenfunction zero $R_{\mathrm{crit}} \approx 41.5374$ where Langmuir and Blodgett's $\beta^2$ curve attains its numerical maximum $\beta^2_{\max} \approx 1.0947$).
+\item \textbf{Theorem~\ref{thm:patch} (Rigorous Modified-Bessel-$\frac{1}{6}$ Finite-Patch Capacity):} For bounded-potential strictly axial finite emission patches on an infinite planar cathode, the degenerate elliptic Sturm--Picone equation $-\Delta_\perp W - z^{-4/3}\partial_z(z^{4/3}\partial_z W) = 0$ is solved in closed form by modified Bessel functions of order $1/6$ (horizontal decay length $d/j_{1/6,1} \approx 0.3763\,d$), yielding rigorous linear-programming capacity upper bounds and an explicit boundary-layer corollary proving the exact closed-form strip bound $1 + (2/j_{1/6,1})d/W$ ($\approx 1 + 0.753\,d/W$) and $1 + O((P_0 d/A_0)\ln(2 + A_0/(P_0 d)))$ scaling for arbitrary convex 3D patches~\cite{Luginsland1996,Lau2001}.
+\item \textbf{Theorem~\ref{thm:relativistic} (Exact 3D Relativistic Steady Vlasov--Maxwell Ceiling):} Because static self-magnetic fields do zero work, the relativistic energy cap $\gamma \le 1 + e\phi/(mc^2)$ holds identically even under strong self-magnetic pinching (Creedon parapotential flow~\cite{Creedon1975}). A closed-form power-law envelope family $p \in [0, 1/2]$ proves 3D ceilings for all $\psi_V = eV/(mc^2) \in (0,\infty)$ (without re-entrant insulated sidewalls in curved geometries, and unconditionally in planar and periodic diodes), which in planar and periodic diodes unite exact $4/9$ at $\psi_V \to 0^+$ with the exact ultra-relativistic Jory--Trivelpiece limit $2\epsz c V A/d^2$ at $\psi_V \to \infty$ and stay within $1.255\times$ of exact 1D Jory--Trivelpiece everywhere (numerically verified across $\psi_V \in (0,\infty)$).
+\item \textbf{Theorem~\ref{thm:hull_jaffe} (Exact 3D Kinetic Crossed-Field Hull Cutoff and Unconditional 3D Planar Bursian--Jaff\'e Ceiling):} In collisionless $y$-translation-invariant ($\partial_y\phi = 0$) planar crossed-field diodes in a uniform external magnetic field $\bB = B_0\hz$ ($\bB_{\mathrm{self}} = \mathbf{0}$) with cathode-originating particles ($p_y = 0$), canonical momentum conservation proves exact kinetic magnetic insulation $I = 0$ for $B_0 > B_H$ and an explicit strictly decreasing ceiling $I(b)/\ICL \le \mathcal{M}(b) < 1$ for $b = B_0/B_H \in (0, 1]$ (reaching $\mathcal{M}(1^-) \approx 0.85163 < 0.852$ at $b = 1^-$). For nonzero monoenergetic injection energy $E_0 = e V_0 > 0$ in planar diodes, a smooth two-sided shifted weight proves an unconditional 3D ceiling $I \le \frac{1369}{1440}\epsz\sqrt{2e/m}\,(A/d^2)(V_0^{3/4} + (V+V_0)^{3/4})^2$ (and an optimized family recovering exact $4/9$ as $V_0 \to 0^+$ and numerically within $7.0\%$ of 1D Jaff\'e everywhere) with zero virtual-cathode or non-trapping assumptions.
+\end{enumerate}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:theory} states the standing hypotheses and presents complete, self-contained numbered proofs of Lemma~\ref{lem:kinetic}, Proposition~\ref{prop:master}, and Theorems~\ref{thm:planar}--\ref{thm:hull_jaffe}. Section~\ref{sec:numerics} tests all five theorems against direct 2D3V planar kinetic particle-in-cell simulations, 3D harmonic equipotential and adjoint solvers, and published experimental and benchmark datasets spanning gridded ion thrusters, megavolt relativistic electron injectors, concentric spheres and cylinders, and nanogap vacuum diodes. Section~\ref{sec:scope} delineates exact scope boundaries, known counterexamples outside the hypotheses, and open mathematical questions.
+
+
+\section{Mathematical Framework and Exact Three-Dimensional Theorems}
+\label{sec:theory}
+
+\subsection{Standing Setup, Regularity Hypotheses, and Vacuum Capacitance}
+\label{sec:setup}
+
+Let $\Omega \subset \R^3$ be a bounded, connected Lipschitz domain representing an evacuated diode chamber, with boundary $\partial\Omega$ partitioned (up to sets of two-dimensional surface measure zero) into three disjoint relatively open Lipschitz subsets:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item the \emph{cathode} $\Gamma_0$ (of positive surface measure) held at constant potential $\phi = 0$;
+\item the \emph{anode} $\Gamma_1$ (of positive surface measure, strictly separated from $\Gamma_0$ so $\overline{\Gamma_0}\cap\overline{\Gamma_1} = \emptyset$) held at constant potential $\phi = V > 0$; and
+\item optional \emph{insulated sidewalls} $\Gamma_N$ (possibly empty) satisfying homogeneous Neumann conditions $\partial_n \phi = 0$ and $\bJ\cdot\bn = 0$, where $\bn$ denotes the outward unit normal on $\partial\Omega$.
+\end{itemize}
+For periodic planar arrays in Theorem~\ref{thm:planar}, $\Omega = \T_{L_x}\times\T_{L_y}\times(0,d)$ is a 3D periodic slab with $\Gamma_N = \emptyset$; all Green and divergence identities below hold verbatim with zero lateral boundary contribution.
+
+We consider a steady ($\partial_t \equiv 0$) unipolar beam of mobile charges of magnitude $e > 0$ and mass $m > 0$ (for electrons, $q = -e < 0$, with $\phi = 0$ at the cathode and $\phi = V > 0$ at the anode; all theorems apply verbatim to positive ions of charge $+Z e$ and mass $m_i$ upon replacing $e/m$ by $Z e/m_i$ and setting $\phi = 0$ at the ion emitter and $\phi = V > 0$ at the negative collector). The steady fields and kinetic distribution satisfy:
+\begin{enumerate}[label=(H\arabic*),leftmargin=2.4em,itemsep=2pt]
+\item \emph{Potential and Gauss's law:} $\phi \in C^0(\overline{\Omega})\cap H^1(\Omega)$ satisfies the mixed boundary conditions $\phi|_{\Gamma_0} = 0$, $\phi|_{\Gamma_1} = V$, $\partial_n\phi|_{\Gamma_N} = 0$ in the trace/weak sense, and $\Delta\phi = (e/\epsz)\,n \ge 0$ in the distributional sense, where $n \in L^1(\Omega)$ is the nonnegative charge number density. (For readability we write bulk integrals with $\Delta\phi$; the $\eps$-regularized weak-form derivations below extend verbatim to weak solutions with $\Delta\phi$ a finite nonnegative Radon measure on $\Omega$.)
+\item \emph{Kinetic current and continuity:} A steady nonnegative phase-space distribution $f(\bx,\dd\bv) \ge 0$ (or relativistic momentum distribution $f(\bx,\dd\bp) \ge 0$, allowed to be a nonnegative Radon measure in velocity/momentum space so that monokinetic cold beams are included) generates $n(\bx) = \int f(\bx,\dd\bv) \in L^1(\Omega)$ and current density $\bJ(\bx) = e\int \bv\,f(\bx,\dd\bv) \in L^1(\Omega;\R^3)$ (oriented so positive current flows from $\Gamma_0$ to $\Gamma_1$), obeying steady continuity $\nabla\cdot\bJ = 0$ weakly in $\Omega$ with $\bJ\cdot\bn = 0$ on $\Gamma_N$, and total anode current defined in the weak flux sense $I := \int_\Omega \bJ\cdot\nabla\chi\dd V \ge 0$ for any Lipschitz cutoff $\chi \in W^{1,\infty}(\Omega)$ with $\chi \equiv 0$ near $\overline{\Gamma_0}$ and $\chi \equiv 1$ near $\overline{\Gamma_1}$ (agreeing with $\int_\Omega \bJ\cdot\nabla(\varphi(h))\dd V$ whenever $|\nabla h| \in L^\infty_{\mathrm{loc}}(\overline{\Omega}\setminus(\overline{\Gamma_0}\cup\overline{\Gamma_1}))$, and with $\int_{\Gamma_1}\bJ\cdot\bn\dd A$ whenever $\bJ$ has a normal trace on $\Gamma_1$).
+\item \emph{Energy cap:} On the support of $f$, every particle satisfies the total-energy inequality
+\begin{equation}
+\label{eq:energy-cap}
+\mathcal{E}_{\mathrm{kin}} - e\phi(\bx) \le E_0,
+\end{equation}
+where $\mathcal{E}_{\mathrm{kin}} = \frac{1}{2}m|\bv|^2$ in the non-relativistic regime (Theorems~\ref{thm:planar}--\ref{thm:patch} and~\ref{thm:hull_jaffe}) and $\mathcal{E}_{\mathrm{kin}} = (\gamma(\bp) - 1)mc^2$ with $\gamma(\bp) = \sqrt{1 + |\bp|^2/(mc)^2}$ in the relativistic regime (Theorem~\ref{thm:relativistic}). Cold emission corresponds to $E_0 = 0$; monoenergetic (or capped) injection corresponds to $E_0 = e V_0 > 0$.
+\end{enumerate}
+Because $\partial_t\phi = 0$, $\partial_t\bB = \mathbf{0}$, and the magnetic Lorentz force $q\bv\times\bB$ does zero work, $\mathcal{E}_{\mathrm{kin}} - e\phi(\bx)$ is strictly conserved along every collisionless Vlasov--Maxwell characteristic in an \emph{arbitrary} external plus self-consistent static magnetic field $\bB(\bx) = \bB_{\mathrm{ext}}(\bx) + \bB_{\mathrm{self}}(\bx)$, and can only decrease under energy-non-increasing dissipative or radiative processes (such as inelastic drag against cold neutrals) that preserve the per-particle cap~\eqref{eq:energy-cap} (elastic electron--electron collisions, which can upscatter a single particle above $e\phi + E_0$, are excluded). Thus (H3) holds automatically for any steady unipolar flow emitted from $\Gamma_0$ with kinetic energy $\le E_0$, regardless of multi-stream trajectory crossing, cycloidal looping, magnetic mirroring, filamentation, or self-magnetic pinching.
+
+Let $h \in C^0(\overline{\Omega})\cap H^1(\Omega)\cap C^\infty(\Omega)$ be the unique weak solution of the vacuum Laplace problem
+\begin{equation}
+\label{eq:harmonic}
+\Delta h = 0 \quad \text{in }\Omega, \qquad h|_{\Gamma_0} = 0, \qquad h|_{\Gamma_1} = 1, \qquad \partial_n h|_{\Gamma_N} = 0.
+\end{equation}
+By the strong maximum principle and Lax--Milgram existence for mixed elliptic problems~\cite{GilbargTrudinger2001,Evans2010}, $0 < h(\bx) < 1$ everywhere in $\Omega$, and the vacuum capacitance is
+\begin{equation}
+\label{eq:cvac}
+\Cvac := \epsz \int_\Omega |\nabla h|^2 \dd V = \epsz \int_{\Gamma_1} \partial_n h \dd A = \epsz \int_{\Sigma_t} |\nabla h| \dd A \in (0,\infty)
+\end{equation}
+for almost every $t \in (0,1)$, where $\Sigma_t := \{\bx\in\Omega : h(\bx) = t\}$ is the vacuum equipotential surface (a smooth 2-manifold for almost every $t \in (0,1)$ by Sard's theorem~\cite{Lee2012}; because $h$ is real-analytic and non-constant on connected $\Omega$, the critical set $\{\nabla h = \mathbf{0}\}$ has 3D Lebesgue measure zero).
+
+\subsection{Kinetic Pre-Bound and Master Sturm--Picone Identity}
+\label{sec:master}
+
+\begin{lemma}[Automatic Nonnegativity, Maximum Principle, and Pointwise Kinetic Bound]
+\label{lem:kinetic}
+Under (H1)--(H3) with cold emission ($E_0 = 0$) in either the non-relativistic or relativistic setting:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item $0 \le \phi(\bx) \le V h(\bx)$ for every $\bx \in \overline{\Omega}$ (no virtual cathode $\phi < 0$ can form).
+\item Pointwise almost everywhere in $\Omega$:
+\begin{align}
+|\bJ(\bx)| &\le \epsz\sqrt{\frac{2e}{m}}\,\sqrt{\phi(\bx)}\,\Delta\phi(\bx) && \text{(non-relativistic)}, \label{eq:J-nonrel}\\
+|\bJ(\bx)| &\le \epsz c\,\frac{mc^2}{e}\,F(\psi(\bx))\,\Delta\psi(\bx) && \text{(relativistic)}, \label{eq:J-rel}
+\end{align}
+where $\psi := e\phi/(mc^2) \ge 0$ and $F(\psi) := \sqrt{\psi(2+\psi)}/(1+\psi) \in [0,1)$.
+\item On any compact subinterval $[a,b] \subset (0,1)$ where $|\nabla h| \in L^\infty(\{a \le h \le b\})$ (in particular, for almost every $t \in (0,1)$ whenever $|\nabla h| \in L^\infty_{\mathrm{loc}}(\overline{\Omega}\setminus(\overline{\Gamma_0}\cup\overline{\Gamma_1}))$, such as when $\Gamma_N = \emptyset$ or $\Gamma_N$ is locally $C^{1,\alpha}$ or convex away from $\overline{\Gamma_0}\cup\overline{\Gamma_1}$),
+\begin{equation}
+\label{eq:flux-slice}
+I = \int_{\Sigma_t} \bJ\cdot\frac{\nabla h}{|\nabla h|}\dd A \le \int_{\Sigma_t} |\bJ|\dd A \qquad \text{for almost every } t \in (a,b).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1 ($\phi \ge 0$).} Let $U := \{\bx\in\Omega : \phi(\bx) < 0\}$. For $\bx \in U$, the energy cap $\mathcal{E}_{\mathrm{kin}} \le e\phi(\bx) < 0$ has no solution, so $f(\bx,\cdot) \equiv 0$ and $n(\bx) = 0$ on $U$. Moreover $\phi_- := \min(\phi,0) \in H^1(\Omega)$ vanishes on $\Gamma_0\cup\Gamma_1$ and outside $U$, so $n\,\phi_- \equiv 0$ everywhere in $\Omega$. Testing $-\Delta\phi = -(e/\epsz)n$ on all of $\Omega$ against $\phi_-$ (with $\partial_n\phi = 0$ on $\Gamma_N$, invoking no regularity of $\partial U$) yields $\int_\Omega |\nabla\phi_-|^2\dd V = -\frac{e}{\epsz}\int_\Omega n\,\phi_-\dd V = 0$. Since $\Gamma_0$ has positive capacity and $\Omega$ is connected, $\phi_- \equiv 0$, so $\phi \ge 0$ on $\overline{\Omega}$.
+
+\emph{Step 2 ($\phi \le V h$).} Set $w := \phi - V h \in C^0(\overline{\Omega})\cap H^1(\Omega)$. Then $\Delta w = \Delta\phi \ge 0$ in $\Omega$, $w = 0$ on $\Gamma_0\cup\Gamma_1$, and $\partial_n w = 0$ on $\Gamma_N$. Testing $\Delta w \ge 0$ against $w_+ := \max(w,0) \in H^1(\Omega)$ gives $-\int_\Omega |\nabla w_+|^2\dd V = \int_\Omega w_+\Delta w\dd V \ge 0$, so $w_+ \equiv 0$, i.e., $\phi \le V h$.
+
+\emph{Step 3 (Pointwise current bound).} Since $f \ge 0$, the triangle inequality gives
+\[
+|\bJ(\bx)| = e\left|\int \bv f\dd^3v\right| \le e\int |\bv| f\dd^3v \le e\,v_{\max}(\phi(\bx))\,n(\bx) = \epsz\,v_{\max}(\phi(\bx))\,\Delta\phi(\bx),
+\]
+where $v_{\max}(\phi) = \sqrt{2e\phi/m}$ in the non-relativistic case and $v_{\max}(\phi) = c\sqrt{1 - \gamma^{-2}} = c F(\psi)$ with $\gamma = 1 + \psi$ in the relativistic case.
+
+\emph{Step 4 (Equipotential flux).} Fix any compact subinterval $[a,b] \subset (0,1)$ on which $|\nabla h| \in L^\infty(\{a \le h \le b\})$, and any $\varphi \in C^1([0,1])$ with $\varphi \equiv 0$ on $[0,a]$ and $\varphi \equiv \varphi(1)$ on $[b,1]$. Since $\varphi(h) \in W^{1,\infty}(\Omega)$, $\nabla\cdot\bJ = 0$ weakly in $\Omega$, and $\bJ\cdot\bn = 0$ on $\Gamma_N$, testing against $\varphi(h)$ gives $\int_\Omega \bJ\cdot\nabla(\varphi(h))\dd V = \varphi(1)\int_{\Gamma_1}\bJ\cdot\bn\dd A = \varphi(1)\,I = \int_a^b \varphi'(t)\,I\dd t$. Because $|\nabla h| \in L^\infty(\{a \le h \le b\})$ and $\bJ \in L^1(\Omega;\R^3)$, we have $|\bJ||\nabla h| \in L^1(\{a \le h \le b\})$, and the Federer coarea formula~\cite{EvansGariepy2015} yields
+\[
+\int_a^b \varphi'(t)\left(\int_{\Sigma_t} \bJ\cdot\frac{\nabla h}{|\nabla h|}\dd A - I\right)\dd t = 0 \qquad \forall\,\varphi' \in C^0_c(a,b).
+\]
+Hence~\eqref{eq:flux-slice} holds for almost every $t \in (a,b)$ (and for a.e.\ $t \in (0,1)$ when $|\nabla h| \in L^\infty_{\mathrm{loc}}(\overline{\Omega}\setminus(\overline{\Gamma_0}\cup\overline{\Gamma_1}))$).
+\end{proof}
+
+\begin{proposition}[Master 3D $\eps$-Regularized Sturm--Picone / Hardy--Child--Langmuir Identity]
+\label{prop:master}
+Let $\phi \in C^0(\overline{\Omega})\cap H^1(\Omega)$ satisfy $\phi \ge 0$, $\Delta\phi \ge 0$ in $\Omega$ with $\Delta\phi \in L^1(\Omega)$ (or a finite nonnegative Radon measure on $\Omega$, as in (H1)), $\phi|_{\Gamma_0} = 0$, $\phi|_{\Gamma_1} = V > 0$, and $\partial_n\phi|_{\Gamma_N} = 0$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=2pt]
+\item \textbf{General power-law family ($p \in [0, 1)$):} Set $\alpha := \frac{3p-1}{p+1} \in [-1, 1)$ and define $w_p:(0,1]\to[0,\infty)$ by
+\begin{equation}
+\label{eq:wp}
+w_p(t) := \begin{cases}
+\dfrac{t^{-\alpha} - 1}{\alpha}, & \alpha \ne 0 \;(p \ne 1/3), \\[6pt]
+-\ln t, & \alpha = 0 \;(p = 1/3),
+\end{cases}
+\qquad \int_0^1 w_p(t)\dd t = \frac{p+1}{2(1-p)}.
+\end{equation}
+Then
+\begin{equation}
+\label{eq:master-p}
+(p+1)\int_\Omega w_p(h)\,\phi^p\,\Delta\phi\dd V + \frac{4p}{p+1}\int_\Omega w_p(h)\,h^2\left|\nabla\!\left(\frac{\phi^{(p+1)/2}}{h}\right)\right|^2\dd V \le V^{p+1}\frac{\Cvac}{\epsz},
+\end{equation}
+where at the endpoint $p = 0$ we set $\phi^0 \equiv 1$ and the second integral is omitted (its prefactor $\frac{4p}{p+1}$ vanishes identically before $\delta \downarrow 0$ in~\eqref{eq:ptwise-p}). In particular, at $p = 1/2$ ($\alpha = 1/3$, $w_{1/2}(t) = 3(t^{-1/3}-1)$):
+\begin{equation}
+\label{eq:master-half}
+\int_\Omega (h^{-1/3} - 1)\,\sqrt{\phi}\,\Delta\phi\dd V + \frac{8}{9}\int_\Omega (h^{-1/3} - 1)\,h^2\left|\nabla\!\left(\frac{\phi^{3/4}}{h}\right)\right|^2\dd V \le \frac{2}{9} V^{3/2}\frac{\Cvac}{\epsz}.
+\end{equation}
+\item \textbf{General weighted Sturm--Picone pair $(W,\eta)$ ($p = 1/2$):} Suppose $W \in C^2(\Omega)\cap C^1(\overline{\Omega}\setminus\Gamma_0)$ and $\eta \in C^2(\Omega)\cap C^0(\overline{\Omega})$ satisfy $W \ge 0$ in $\Omega$, $W|_{\Gamma_1} = 0$, $\partial_n W|_{\Gamma_N} = \partial_n\eta|_{\Gamma_N} = 0$, $\eta > 0$ in $\Omega$, $\eta|_{\Gamma_0} = 0$, and admit smooth approximating pairs $(W_\eps,\eta_\eps) \in C^2(\overline{\Omega})^2$ with $W_\eps \ge 0$ in $\Omega$, $\eta_\eps \ge \eps > 0$ on $\overline{\Omega}$, $W_\eps|_{\Gamma_1} = 0$, $\partial_n W_\eps|_{\Gamma_N} = \partial_n\eta_\eps|_{\Gamma_N} = 0$, pointwise almost-everywhere convergence $W_\eps \to W$, $\eta_\eps \to \eta$, and $\nabla\eta_\eps \to \nabla\eta$ in $\Omega$ as $\eps \downarrow 0$, $-\partial_n W_\eps|_{\Gamma_1} \to -\partial_n W|_{\Gamma_1}$ in $L^1(\Gamma_1)$, and the linear Sturm--Picone inequality
+\begin{equation}
+\label{eq:sturm-picone}
+-\mathcal{S}_{\eta_\eps}[W_\eps] := -\Delta W_\eps - \frac{4}{3}\frac{\nabla W_\eps\cdot\nabla\eta_\eps}{\eta_\eps} - \frac{4}{3}W_\eps\frac{\Delta\eta_\eps}{\eta_\eps} \ge 0 \qquad \text{in }\Omega
+\end{equation}
+(note that when $\Delta\eta_\eps = 0$, $-\mathcal{S}_{\eta_\eps}[W_\eps] = -\eta_\eps^{-4/3}\nabla\cdot(\eta_\eps^{4/3}\nabla W_\eps) \ge 0$). Then~\eqref{eq:master-general} holds (moreover, because $W_\eps \ge 0$ in $\Omega$ with $W_\eps|_{\Gamma_1} = 0$ implies $-\partial_n W_\eps|_{\Gamma_1} \ge 0$, \eqref{eq:master-general} remains valid whenever $\phi|_{\Gamma_1} \le V$):
+\begin{equation}
+\label{eq:master-general}
+\frac{3}{2}\int_\Omega W\,\sqrt{\phi}\,\Delta\phi\dd V + \frac{4}{3}\int_\Omega W\,\eta^2\left|\nabla\!\left(\frac{\phi^{3/4}}{\eta}\right)\right|^2\dd V \le \left(-\int_{\Gamma_1}\partial_n W\dd A\right) V^{3/2}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (Smooth shift and exact pointwise identity).} Fix $\delta > 0$ and set $\phi_\delta := \phi + \delta > 0$ and $U_\delta := \phi_\delta^{(p+1)/2} > 0$, so $U_\delta^2 = \phi_\delta^{p+1}$, $\nabla(U_\delta^2) = (p+1)\phi_\delta^p\nabla\phi$, and
+\[
+\Delta(U_\delta^2) = (p+1)\phi_\delta^p\Delta\phi + p(p+1)\phi_\delta^{p-1}|\nabla\phi|^2, \qquad |\nabla U_\delta|^2 = \frac{(p+1)^2}{4}\phi_\delta^{p-1}|\nabla\phi|^2.
+\]
+Subtracting yields the exact pointwise identity in $\Omega$:
+\begin{equation}
+\label{eq:ptwise-p}
+(p+1)\phi_\delta^p\,\Delta\phi = \Delta(U_\delta^2) - \frac{4p}{p+1}|\nabla U_\delta|^2.
+\end{equation}
+
+\emph{Step 2 ($\eps$-regularized weight for Part 1).} Fix $\eps > 0$ and define $\eta_\eps := h + \eps \ge \eps$ and $W_\eps := w_{p,\eps}(h)$, where $w_{p,\eps}(t) := ((t+\eps)^{-\alpha} - (1+\eps)^{-\alpha})/\alpha$ for $\alpha \ne 0$ and $\ln((1+\eps)/(t+\eps))$ for $\alpha = 0$. Then $W_\eps$ is smooth up to $\Gamma_0$ (no cathode singularity), $W_\eps > 0$ in $\Omega$, $W_\eps|_{\Gamma_1} = 0$, $\partial_n W_\eps|_{\Gamma_N} = 0$, and using $\alpha + 1 = \frac{4p}{p+1}$ and $\Delta h = 0$:
+\[
+w_{p,\eps}'(t) = -(t+\eps)^{-\alpha-1}, \qquad \Delta W_\eps = w_{p,\eps}''(h)|\nabla h|^2 = \frac{4p}{p+1}(h+\eps)^{-\alpha-2}|\nabla h|^2.
+\]
+
+\emph{Step 3 (Green's second identity on $\int_\Omega W_\eps\Delta(U_\delta^2)\dd V$).} Integrating by parts over $\Omega$ (with every boundary piece checked):
+\[
+\int_\Omega W_\eps\,\Delta(U_\delta^2)\dd V = \int_\Omega (\Delta W_\eps)\,U_\delta^2\dd V + \int_{\partial\Omega}\big(W_\eps\partial_n(U_\delta^2) - U_\delta^2\partial_n W_\eps\big)\dd A.
+\]
+On $\Gamma_N$, $\partial_n(U_\delta^2) = \partial_n W_\eps = 0$. On $\Gamma_1$, $W_\eps = 0$, $U_\delta^2 = (V+\delta)^{p+1}$, and $-\partial_n W_\eps = (1+\eps)^{-\alpha-1}\partial_n h$, contributing $+(1+\eps)^{-\alpha-1}(V+\delta)^{p+1}\Cvac/\epsz$. On $\Gamma_0$, $U_\delta^2 = \delta^{p+1}$, $\partial_n W_\eps = w_{p,\eps}'(0)\partial_n h \ge 0$ (since $h$ increases into $\Omega$, so outward $\partial_n h \le 0$ and $w_{p,\eps}'(0) < 0$), and $\partial_n(U_\delta^2) = (p+1)\delta^p\partial_n\phi \le 0$ (since $\phi \ge 0$ in $\Omega$ and $\phi|_{\Gamma_0} = 0$); hence the $\Gamma_0$ contribution is $\le 0$. (For rough boundaries or sharp corners where pointwise $\partial_n\phi|_{\Gamma_0}$ need not exist, testing against the Lipschitz cutoff $\chi_\tau(h) W_\eps$ with $\chi_\tau(h) = \min(h/\tau, 1)$ yields $\frac{1}{\tau}\int_{\{h<\tau\}}\nabla h\cdot\nabla(U_\delta^2)\dd V = \frac{1}{\tau}\int_{\{h=\tau\}}(U_\delta^2-\delta^{p+1})|\nabla h|\dd A \ge 0$ since $\Delta h = 0$ and $U_\delta^2 \ge \delta^{p+1}$, establishing the identical sign weakly with zero $C^1$-boundary hypothesis.)
+
+\emph{Step 4 (Exact 3D Hardy--Sturm factorization).} Write $U_\delta = \eta_\eps v$. Pointwise in $\Omega$,
+\[
+|\nabla U_\delta|^2 = \eta_\eps^2|\nabla v|^2 + \nabla\eta_\eps\cdot\nabla(\eta_\eps v^2).
+\]
+Multiplying by $-\frac{4p}{p+1}W_\eps$ and integrating the second term by parts using $\nabla\eta_\eps = \nabla h$ and $\Delta h = 0$:
+\[
+-\frac{4p}{p+1}\int_\Omega W_\eps\nabla h\cdot\nabla(\eta_\eps v^2)\dd V = \frac{4p}{p+1}\int_\Omega w_{p,\eps}'(h)|\nabla h|^2\,\frac{U_\delta^2}{h+\eps}\dd V - \frac{4p}{p+1}\int_{\partial\Omega} W_\eps\,\frac{U_\delta^2}{h+\eps}\,\partial_n h\dd A.
+\]
+The boundary integral vanishes identically on $\Gamma_N$ ($\partial_n h = 0$) and $\Gamma_1$ ($W_\eps = 0$); on $\Gamma_0$, it equals $+\frac{4p}{p+1} w_{p,\eps}(0)\frac{\delta^{p+1}}{\eps}(\Cvac/\epsz) = O_\eps(\delta^{p+1})$ (using $-\int_{\Gamma_0}\partial_n h\dd A = \Cvac/\epsz$, which also holds weakly via $\chi_\tau(h)$ on rough boundaries), vanishing as $\delta \downarrow 0$ for every fixed $\eps > 0$.
+
+\emph{Step 5 (Exact interior cancellation).} Adding the interior $U_\delta^2$ terms from Steps 3 and 4 gives
+\[
+\left[\Delta W_\eps + \frac{4p}{p+1}\frac{w_{p,\eps}'(h)|\nabla h|^2}{h+\eps}\right] U_\delta^2 = \left[\frac{4p}{p+1}(h+\eps)^{-\alpha-2} - \frac{4p}{p+1}(h+\eps)^{-\alpha-2}\right]|\nabla h|^2 U_\delta^2 \equiv 0.
+\]
+
+\emph{Step 6 (Limits $\delta \downarrow 0$ then $\eps \downarrow 0$).} Combining Steps 1--5 yields, for all $\eps, \delta > 0$,
+\begin{multline*}
+(p+1)\int_\Omega W_\eps\,\phi^p\Delta\phi\dd V + \frac{4p}{p+1}\int_\Omega W_\eps\,(h+\eps)^2\left|\nabla\!\left(\frac{(\phi+\delta)^{(p+1)/2}}{h+\eps}\right)\right|^2\dd V \\
+\le (1+\eps)^{-\alpha-1}(V+\delta)^{p+1}\frac{\Cvac}{\epsz} + O_\eps(\delta^{p+1}).
+\end{multline*}
+Taking $\liminf_{\delta\downarrow 0}$ kills $O_\eps(\delta^{p+1})$: specifically, for $p > 0$ this bound controls $(\phi+\delta)^{(p+1)/2}/(h+\eps)$ uniformly in $H^1_{\mathrm{loc}}(\Omega)$ as $\delta \downarrow 0$, ensuring $\phi^{(p+1)/2} \in H^1_{\mathrm{loc}}(\Omega)$ with $\nabla\phi = \nabla(\phi^{(p+1)/2}) = \mathbf{0}$ a.e.\ on $\{\phi = 0\}$ by Stampacchia's lemma~\cite{EvansGariepy2015}, so $\nabla((\phi+\delta)^{(p+1)/2}/(h+\eps)) \to \nabla(\phi^{(p+1)/2}/(h+\eps))$ pointwise a.e.\ on all of $\Omega$ and Fatou's lemma~\cite{Rudin1987} applies directly. Next, for every $t \in (0,1)$, $\partial_\eps w_{p,\eps}(t) = -(t+\eps)^{-\alpha-1} + (1+\eps)^{-\alpha-1} \le 0$ because $\alpha + 1 = \frac{4p}{p+1} \ge 0$, so $w_{p,\eps}(h) \uparrow w_p(h)$ monotonically as $\eps \downarrow 0$. Applying monotone convergence to the first integral and Fatou's lemma to the second yields~\eqref{eq:master-p} and~\eqref{eq:master-half}.
+
+\emph{Step 7 (Proof of Part 2 on arbitrary bounded connected Lipschitz domains).} Fix $\eps, \delta > 0$, set $M := \max_{\overline{\Omega}} W_\eps$, and define $f_\delta := U_\delta^2 - \delta^{3/2} \in C^0(\overline{\Omega})\cap H^1(\Omega)$ ($f_\delta \ge 0$ in $\Omega$, $f_\delta|_{\Gamma_0} = 0$, $f_\delta|_{\Gamma_1} \le (V+\delta)^{3/2} - \delta^{3/2}$). For any $\tau \in (0, 1)$, let $\mathcal{K}_\tau := \{u \in H^1(\Omega) : u - (1-\chi_\tau(h))W_\eps \in H^1_0(\Omega\cup\Gamma_N),\; u = 0\text{ a.e.\ on }\{h \ge \tau\}\}$. Since $(1-\chi_\tau(h))W_\eps \in \mathcal{K}_\tau$ and $\mathcal{K}_\tau$ is closed and affine in $H^1(\Omega)$, Dirichlet minimization~\cite{Evans2010} yields a unique minimizer $\tilde{\psi}_\tau \in \mathcal{K}_\tau$ (requiring no regularity of $\{h = \tau\}$); truncating to $[0, M]$ preserves $\mathcal{K}_\tau$ and lowers energy, so $0 \le \tilde{\psi}_\tau \le M$ a.e. Setting $\psi_\tau := W_\eps - \tilde{\psi}_\tau \in H^1_0(\Omega\cup\Gamma_N)\cap L^\infty(\Omega)$ gives $|\psi_\tau| \le M$, $\psi_\tau \equiv W_\eps$ on $\{h \ge \tau\}$, and $\psi_\tau \to W_\eps$ pointwise on $\Omega$ as $\tau \downarrow 0$. Testing the weak equation for $\Delta(U_\delta^2) = \frac{3}{2}\phi_\delta^{1/2}\Delta\phi + \frac{4}{3}|\nabla U_\delta|^2 \in L^1(\Omega)$ (finite mass by (H1); for a finite Radon measure $\Delta\phi$, via its quasi-continuous representative) against $\psi_\tau$ gives
+\[
+\int_\Omega \psi_\tau\,\Delta(U_\delta^2)\dd V = -\int_\Omega \nabla W_\eps\cdot\nabla f_\delta\dd V + \int_\Omega \nabla\tilde{\psi}_\tau\cdot\nabla f_\delta\dd V.
+\]
+For the first term, because $W_\eps \in C^2(\overline{\Omega})$, $f_\delta \in H^1(\Omega)\cap C^0(\overline{\Omega})$ vanishes on $\Gamma_0$, $\partial_n W_\eps = 0$ on $\Gamma_N$, and $-\partial_n W_\eps \ge 0$ $\mathcal{H}^2$-a.e.\ on $\Gamma_1$ (as $W_\eps \ge 0$ in $\Omega$ and $W_\eps|_{\Gamma_1} = 0$), applying the Lipschitz divergence theorem~\cite{EvansGariepy2015} to $f_\delta\nabla W_\eps \in H^1(\Omega;\R^3)$ gives
+\begin{align*}
+-\int_\Omega \nabla W_\eps\cdot\nabla f_\delta\dd V
+&= \int_\Omega (\Delta W_\eps)\,U_\delta^2\dd V - \delta^{3/2}\int_\Omega \Delta W_\eps\dd V - \int_{\Gamma_1} f_\delta\,\partial_n W_\eps\dd A \\
+&\le \int_\Omega (\Delta W_\eps)\,U_\delta^2\dd V + O_\eps(\delta^{3/2}) + (V+\delta)^{3/2}\!\left(-\int_{\Gamma_1}\partial_n W_\eps\dd A\right).
+\end{align*}
+For the second term, for every $\sigma > 0$, set $\theta_\sigma := \min(\tilde{\psi}_\tau/\sigma, 1)$; then $\theta_\sigma f_\delta \in H^1_0(\Omega\cup\Gamma_N)$ vanishes a.e.\ on $\{h \ge \tau\}$ (approximable in $H^1(\Omega)$ by $\theta_\sigma(f_\delta - \eta)_+$, which vanishes near $\Gamma_0$ since $f_\delta \in C^0(\overline{\Omega})$ and $f_\delta|_{\Gamma_0} = 0$), so the Euler--Lagrange equation for $\tilde{\psi}_\tau$ yields
+\[
+\int_\Omega \theta_\sigma\nabla\tilde{\psi}_\tau\cdot\nabla f_\delta\dd V = -\frac{1}{\sigma}\int_{\{0 < \tilde{\psi}_\tau < \sigma\}} f_\delta\,|\nabla\tilde{\psi}_\tau|^2\dd V \le 0.
+\]
+Letting $\sigma \downarrow 0$ by dominated convergence (since $\nabla\tilde{\psi}_\tau = \mathbf{0}$ a.e.\ on $\{\tilde{\psi}_\tau = 0\}$ by Stampacchia's lemma) gives $\int_\Omega\nabla\tilde{\psi}_\tau\cdot\nabla f_\delta\dd V \le 0$ for every $\tau \in (0,1)$. Passing $\tau \downarrow 0$ by dominated convergence ($|\psi_\tau| \le M$, $\psi_\tau \equiv W_\eps$ on $\{h \ge \tau\}$, and $\bigcap_{\tau>0}\{h < \tau\} = \emptyset$ in $\Omega$) recovers the Step~3 bound for $\int_\Omega W_\eps\Delta(U_\delta^2)\dd V$ on arbitrary bounded Lipschitz $\Omega$. Likewise, in the Hardy factorization of Step~4 at $p = 1/2$, applying the Lipschitz divergence theorem directly to $W_\eps(U_\delta^2/\eta_\eps)\nabla\eta_\eps \in H^1(\Omega;\R^3)$ (which vanishes on $\Gamma_1$, has zero normal flux on $\Gamma_N$, and equals $W_\eps(\delta^{3/2}/\eta_\eps)\nabla\eta_\eps$ on $\Gamma_0$) yields the interior coefficient $\mathcal{S}_{\eta_\eps}[W_\eps]\,U_\delta^2 \le 0$ by~\eqref{eq:sturm-picone} plus a cathode boundary term $-\frac{4}{3}\delta^{3/2}\int_{\Gamma_0}(W_\eps/\eta_\eps)\partial_n\eta_\eps\dd A = O_\eps(\delta^{3/2})$. Passing $\delta \downarrow 0$ (uniform $H^1_{\mathrm{loc}}$ control and Stampacchia's lemma on the open set $\{W_\eps > 0\}$, while the gradient integrand vanishes identically on $\{W_\eps = 0\}$, justifying Fatou's lemma on all of $\Omega$) and then $\eps \downarrow 0$ via Fatou's lemma on both nonnegative left-hand-side integrals proves~\eqref{eq:master-general}.
+\end{proof}
+
+\begin{remark}[Exact Equality at Vacuum]
+For $p > 0$ and smooth $\phi$, the $\Gamma_0$ boundary term vanishes as $\delta^p \to 0$, making~\eqref{eq:master-half} an \emph{exact equality} even at zero-current vacuum $\phi = V h$: indeed, $\frac{8}{9}\int_\Omega (h^{-1/3}-1)h^2|\nabla(V^{3/4}h^{-1/4})|^2\dd V = \frac{1}{18}V^{3/2}\int_0^1 (t^{-1/3}-1)t^{-1/2}\dd t\cdot\frac{\Cvac}{\epsz} = \frac{2}{9}V^{3/2}\frac{\Cvac}{\epsz}$.
+\end{remark}
+
+\subsection{Theorem 1: Exact 3D Planar and Periodic-Patch Child--Langmuir Law}
+\label{sec:thm1}
+
+\begin{theorem}[Exact 3D Planar and Periodic-Patch Child--Langmuir Law and Rigidity]
+\label{thm:planar}
+Let $\Omega = D\times(0,d)$ be either a bounded cylinder with Lipschitz cross-section $D \subset \R^2$ of area $A = |D|$ and insulated sidewalls $\Gamma_N = \partial D\times(0,d)$, or a periodic slab $\Omega = \T_{L_x}\times\T_{L_y}\times(0,d)$ of cell area $A = L_x L_y$, with $\Gamma_0 = D\times\{0\}$ ($\phi = 0$) and $\Gamma_1 = D\times\{d\}$ ($\phi = V > 0$). For \emph{any} steady cold-emission ($E_0 = 0$) non-relativistic unipolar kinetic flow obeying (H1)--(H3) with arbitrary static magnetic field $\bB(\bx)$ and arbitrary inhomogeneous or patchy emission on $\Gamma_0$,
+\begin{equation}
+\label{eq:thm1-deficit}
+I + \frac{16}{9}\epsz\sqrt{\frac{2e}{m}}\,d^{-2/3}\int_\Omega \left(z^{-1/3} - d^{-1/3}\right)z^2\left|\nabla\!\left(\frac{\phi^{3/4}}{z}\right)\right|^2\dd V \le \frac{4}{9}\epsz\sqrt{\frac{2e}{m}}\,\frac{V^{3/2}A}{d^2} =: \ICL.
+\end{equation}
+Consequently:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item $I \le \ICL$ unconditionally; in particular, for any periodic array of emitting patches or strips on a planar diode, the period-averaged current density satisfies $\overline{J} = I/A \le \JCL$ for arbitrary zero, finite, or infinite $\bB(\bx)$, rigorously proving the cold-emission ($E_0 = 0$) finite-patch analogue of the periodic-sheet conjecture of Chernin, Li, and Lau~\cite{CherninLiLau2024} (while injected-beam $\Delta = E_0/(eV) > 0$ periodic arrays are bounded by Theorem~\ref{thm:hull_jaffe}(b), numerically verified within $7.0\%$ of the exact 1D Jaff\'e ceiling).
+\item Equality $I = \ICL$ holds if and only if $\phi(x,y,z) = V(z/d)^{4/3}$ everywhere in $\Omega$, $\bJ = \JCL\hz$ almost everywhere, and $f(\bx,\cdot)$ is supported almost everywhere on the single ballistic velocity $\bv = +\sqrt{2e\phi(z)/m}\,\hz$ (1D cold laminar Child--Langmuir flow; realizing this profile as a collisionless Vlasov--Lorentz solution requires $\bB(\bx)\parallel\hz$, including $\bB = \mathbf{0}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} Here $h(x,y,z) = z/d$, $|\nabla h| = 1/d$, and $\Cvac = \epsz A/d$.
+\emph{Step 2.} Combining Lemma~\ref{lem:kinetic}(ii) and Proposition~\ref{prop:master}(1) at $p = 1/2$ yields
+\[
+\frac{1}{\epsz\sqrt{2e/m}}\int_\Omega \left((z/d)^{-1/3} - 1\right)|\bJ|\dd V + \frac{8}{9}\int_\Omega \left((z/d)^{-1/3} - 1\right)\left(\frac{z}{d}\right)^2\left|\nabla\!\left(\frac{\phi^{3/4}}{z/d}\right)\right|^2\dd V \le \frac{2}{9}V^{3/2}\frac{A}{d}.
+\]
+\emph{Step 3.} By Fubini--Tonelli and Lemma~\ref{lem:kinetic}(iii) on each horizontal slice $D\times\{z\}$,
+\[
+\int_\Omega \left((z/d)^{-1/3} - 1\right)|\bJ|\dd V \ge I\int_0^d \left((z/d)^{-1/3} - 1\right)\dd z = \frac{d}{2}\,I.
+\]
+Multiplying Step 2 by $\frac{2}{d}\epsz\sqrt{2e/m}$ yields~\eqref{eq:thm1-deficit} and $I \le \ICL$.
+\emph{Step 4 (Rigidity).} If $I = \ICL$, the nonnegative gradient deficit in~\eqref{eq:thm1-deficit} vanishes identically, so $\nabla(\phi^{3/4}/z) = \mathbf{0}$ a.e., forcing $\phi(x,y,z) = V(z/d)^{4/3}$ everywhere since $\phi|_{z=d} = V$. Equality in Step 3 forces $\int_D (|\bJ| - J_z)\dd A = 0$ for a.e.~$z$, hence $\bJ = |\bJ|\hz$ a.e., and equality in Lemma~\ref{lem:kinetic}(ii) forces $\bv = +\sqrt{2e\phi(z)/m}\,\hz$ on $\supp(f)$ a.e., with $|\bJ| = \epsz\sqrt{2e/m}\sqrt{\phi}\Delta\phi = \JCL$. Conversely, 1D laminar Child--Langmuir flow attains $I = \ICL$.
+\end{proof}
+
+\subsection{Theorem 2: Arbitrary 3D Geometries and Exact 3D Langmuir--Blodgett}
+\label{sec:thm2}
+
+\begin{theorem}[Arbitrary-3D Coarea Law and Exact 3D Langmuir--Blodgett Ceiling]
+\label{thm:curved}
+Let $\Omega \subset \R^3$ be any bounded connected Lipschitz diode obeying (H1)--(H3) with cold emission ($E_0 = 0$) and arbitrary static magnetic field $\bB(\bx)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Curved-3D Coarea Ceiling:} Assume in addition that $|\nabla h| \in L^\infty_{\mathrm{loc}}(\overline{\Omega}\setminus(\overline{\Gamma_0}\cup\overline{\Gamma_1}))$ (for instance, $\Gamma_N = \emptyset$, or $\Gamma_N$ is locally $C^{1,\alpha}$ or convex away from $\overline{\Gamma_0}\cup\overline{\Gamma_1}$, free of re-entrant insulated edges). Define the equipotential peak vacuum field $M(t) := \sup_{\bx\in\Sigma_t}|\nabla h(\bx)| \in (0,\infty)$ for $t \in (0,1)$. Then
+\begin{equation}
+\label{eq:thm2a}
+I \le \frac{2}{9}\sqrt{\frac{2e}{m}}\,\frac{\Cvac\,V^{3/2}}{\displaystyle\int_0^1 \frac{t^{-1/3} - 1}{M(t)}\dd t}.
+\end{equation}
+Even when the \emph{electrodes} $\Gamma_0$ or $\Gamma_1$ possess sharp tips, knife edges, or re-entrant corners where $|\nabla h| \to \infty$ at $t \to 0$ or $t \to 1$, the hypothesis ensures $\sup_{t\in[t_1,t_2]} M(t) < \infty$ on every compact subinterval $[t_1,t_2] \subset (0,1)$, so the denominator is strictly positive and~\eqref{eq:thm2a} is strictly finite.
+\item \textbf{Exact 3D Langmuir--Blodgett Ceiling for Concentric Spheres and Coaxial Cylinders:} Let $\Omega$ be a concentric spherical shell ($\kappa = 2$, $r = |\bx|$) or a coaxial cylindrical annulus ($\kappa = 1$, $r = \sqrt{x^2+y^2}$, axial length $L_z$ with insulated or periodic ends) between cathode $r = r_0$ and anode $r = r_1$, and let $\ILB(r_0,r_1)$ denote the exact 1D radial Langmuir--Blodgett current~\cite{LangmuirBlodgett1923,LangmuirBlodgett1924} solving $(r^\kappa \phi_{\mathrm{LB}}')' = c_{\mathrm{LB}}\phi_{\mathrm{LB}}^{-1/2}$, $\phi_{\mathrm{LB}}(r_0) = \phi_{\mathrm{LB}}'(r_0) = 0$, $\phi_{\mathrm{LB}}(r_1) = V$. Then every steady 3D cold-emission kinetic flow (arbitrary non-radial/azimuthal structure, patchy emission, arbitrary static $\bB(\bx)$) satisfies:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{All concentric spheres ($0 < r_0, r_1 < \infty$, diverging and converging):} $I \le \ILB^{\mathrm{sph}}(r_0,r_1)$;
+\item \emph{All converging coaxial cylinders ($0 < r_1 < r_0 < \infty$):} $I \le \ILB^{\mathrm{cyl}}(r_0,r_1)$;
+\item \emph{Diverging coaxial cylinders ($1 < r_1/r_0 \le R_{\mathrm{conj}}$):} $I \le \ILB^{\mathrm{cyl}}(r_0,r_1)$, where $R_{\mathrm{conj}} \approx 333.3773$ is the exact singular Sturm conjugate point---the first positive zero of the principal linearized solution $y_{\mathrm{sub}}$ of $(r y')' + \frac{c_{\mathrm{LB}}}{2}\phi_{\mathrm{LB}}^{-3/2}y = 0$ (the $\kappa = 1$ ODE in~\eqref{eq:lb-lin} below) (extending more than eightfold beyond the first positive zero $R_{\mathrm{crit}} \approx 41.5374$ of the non-principal scaling eigenfunction $g(r) := r\phi_{\mathrm{LB}}'(r) - \frac{2}{3}\phi_{\mathrm{LB}}(r)$, where Langmuir--Blodgett's $\beta^2$ curve achieves its numerical maximum $\beta^2_{\max} \approx 1.0947$). For $r_1/r_0 > R_{\mathrm{conj}}$, Part~(a) holds unconditionally for all $r_1/r_0 \in (1,\infty)$.
+\end{itemize}
+In all three regimes of Part~(b), equality $I = \ILB$ holds if and only if the flow is strictly radial laminar Langmuir--Blodgett (realized as a collisionless Vlasov--Lorentz solution when $\bB(\bx)$ is aligned with the radial velocity, including $\bB = \mathbf{0}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of Part (a).} By the Federer coarea formula~\cite{EvansGariepy2015} applied to $h \in C^\infty(\Omega)$ (exhausting $\Omega$ by compact subsets via monotone convergence) and Lemma~\ref{lem:kinetic}(iii) (valid for a.e.\ $t \in (0,1)$ since $|\nabla h| \in L^\infty_{\mathrm{loc}}(\overline{\Omega}\setminus(\overline{\Gamma_0}\cup\overline{\Gamma_1}))$),
+\[
+\int_\Omega (h^{-1/3}-1)|\bJ|\dd V = \int_0^1 (t^{-1/3}-1)\left(\int_{\Sigma_t}\frac{|\bJ|}{|\nabla h|}\dd A\right)\dd t \ge I\int_0^1 \frac{t^{-1/3}-1}{M(t)}\dd t.
+\]
+Combining with Lemma~\ref{lem:kinetic}(ii) and~\eqref{eq:master-half} gives~\eqref{eq:thm2a}. For any compact subinterval $[t_1,t_2]\subset(0,1)$, $\overline{\bigcup_{t\in[t_1,t_2]}\Sigma_t} \subset \overline{\Omega}\setminus(\overline{\Gamma_0}\cup\overline{\Gamma_1})$, so the local boundedness hypothesis gives $\sup_{t\in[t_1,t_2]} M(t) < \infty$ (in particular, when $\Gamma_N = \emptyset$, $\overline{\Sigma_t} \subset \Omega$ is strictly interior, so interior harmonic gradient bounds~\cite{GilbargTrudinger2001} apply automatically even at sharp tips or re-entrant corners on $\Gamma_0, \Gamma_1$), making the denominator strictly positive.
+
+\emph{Proof of Part (b).} \emph{Step 1 (Linearized Langmuir--Blodgett reduction).} Set $\eta(r) := \phi_{\mathrm{LB}}(r)^{3/4} > 0$ on the open interval between $r_0$ and $r_1$, and seek a radial weight $W(r) > 0$ solving $\mathcal{S}_\eta[W] = 0$ with $W(r_1) = 0$. Substituting $W(r) = \phi_{\mathrm{LB}}(r)^{-1/2} y(r)$ cancels the $\pm\frac{1}{4}r^\kappa(\phi_{\mathrm{LB}}')^2\phi_{\mathrm{LB}}^{-5/2} y$ terms identically and reduces $\mathcal{S}_\eta[W] = 0$ to the exact linearized Langmuir--Blodgett ODE
+\begin{equation}
+\label{eq:lb-lin}
+(r^\kappa y')' + \frac{c_{\mathrm{LB}}}{2}\,\phi_{\mathrm{LB}}^{-3/2}\,y = 0, \qquad y(r_1) = 0, \qquad -\sgn(r_1 - r_0)\,y'(r_1) > 0.
+\end{equation}
+
+\emph{Step 2 (Exact positivity in all three regimes).}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{All spheres ($\kappa = 2$):} The ODE $(r^2\phi')' = c_{\mathrm{LB}}\phi^{-1/2}$ is invariant under radial dilation $r \mapsto \lambda r$. Differentiating $\phi_{\mathrm{LB}}(\lambda r)$ at $\lambda = 1$ yields an exact solution $y_1(r) := r\phi_{\mathrm{LB}}'(r)$ of~\eqref{eq:lb-lin}. Since $(r^2\phi_{\mathrm{LB}}')' = c_{\mathrm{LB}}\phi_{\mathrm{LB}}^{-1/2} > 0$ and $\phi_{\mathrm{LB}}'(r_0) = 0$, $\phi_{\mathrm{LB}}'(r)$ never vanishes between $r_0$ and $r_1$. Reduction of order~\cite{CoddingtonLevinson1955} gives the explicit strictly positive closed-form weight
+\[
+W_{\mathrm{sph}}(r) = C_{\mathrm{norm}}\,\frac{r|\phi_{\mathrm{LB}}'(r)|}{\phi_{\mathrm{LB}}(r)^{1/2}}\left|\int_r^{r_1}\frac{\dd s}{s^4\phi_{\mathrm{LB}}'(s)^2}\right| > 0 \qquad \forall r \text{ between } r_0 \text{ and } r_1.
+\]
+\item \emph{All converging cylinders ($\kappa = 1$, $0 < r_1 < r_0 < \infty$):} Set $z(r) := \phi_{\mathrm{LB}}(r)^{1/2} > 0$. Direct differentiation yields $-(r z')' - \frac{c_{\mathrm{LB}}}{2}\phi_{\mathrm{LB}}^{-3/2} z = \frac{1}{4}\phi_{\mathrm{LB}}^{-3/2} q(r)$, where $q(r) := r(\phi_{\mathrm{LB}}')^2 - 4 c_{\mathrm{LB}}\phi_{\mathrm{LB}}^{1/2}$ satisfies $q(r_0) = 0$ and $q'(r) = -(\phi_{\mathrm{LB}}')^2 < 0$. Hence $q(r) = \int_r^{r_0}(\phi_{\mathrm{LB}}'(s))^2\dd s > 0$ on $[r_1, r_0)$, so $z > 0$ is a strict supersolution of~\eqref{eq:lb-lin}. By the Sturm comparison theorem~\cite{CoddingtonLevinson1955}, $y$ (and thus $W_{\mathrm{cyl}}$) stays strictly positive on $(r_1, r_0)$.
+\item \emph{Diverging cylinders ($\kappa = 1$, $1 < r_1/r_0 \le R_{\mathrm{conj}}$):} In the logarithmic coordinate $s := \ln(r/r_0) \ge 0$ with dimensionless potential $\Phi(s)$ ($\Phi'' = \frac{4}{9}e^s\Phi^{-1/2}$, $\Phi(s) = s^{4/3}(1 + \frac{2}{15}s + \cdots)$), \eqref{eq:lb-lin} becomes $y'' + \frac{2}{9}e^s\Phi^{-3/2} y = 0$, which has a regular singular point at $s = 0$ with Frobenius roots $\rho_1 = 1/3$ (non-principal/dominant) and $\rho_2 = 2/3$ (principal/subdominant; $\rho_2 - \rho_1 = 1/3 \notin \mathbb{Z}$, so no logarithmic term occurs). The scaling symmetry $\phi_\lambda(r) = \lambda^{-2/3}\phi(\lambda r)$ yields the exact non-principal solution $g(s) := \Phi'(s) - \frac{2}{3}\Phi(s) = \frac{4}{3}s^{1/3}(1 - \frac{4}{15}s + \cdots)$ (first positive zero $s_{\mathrm{crit}} = \ln R_{\mathrm{crit}}$, $R_{\mathrm{crit}} \approx 41.5374$, giving the elementary closed-form weight $W_{\mathrm{cyl}}(r) = C_{\mathrm{norm}}\frac{g}{\Phi^{1/2}}\int_r^{r_1}\frac{\dd \tilde{r}}{\tilde{r}\,g^2}$ on $1 < r_1/r_0 < R_{\mathrm{crit}}$). The principal solution $y_{\mathrm{sub}}(s) = s^{2/3}(1 - \frac{2}{15}s + \cdots)$ satisfies the exact constant Wronskian $W(g, y_{\mathrm{sub}}) := g y_{\mathrm{sub}}' - g' y_{\mathrm{sub}} \equiv \frac{4}{9} > 0$, stays strictly positive through $s_{\mathrm{crit}}$ ($y_{\mathrm{sub}}(s_{\mathrm{crit}}) \approx +0.9077$), and first vanishes at the true singular Sturm conjugate point $s_{\mathrm{conj}} = \ln R_{\mathrm{conj}}$ ($R_{\mathrm{conj}} \approx 333.3773$, Appendix~\ref{app:rcrit}). On $(0, s_{\mathrm{conj}})$ where $y_{\mathrm{sub}} > 0$, $(g/y_{\mathrm{sub}})' = -W(g,y_{\mathrm{sub}})/y_{\mathrm{sub}}^2 = -\frac{4/9}{y_{\mathrm{sub}}^2} < 0$, so $g/y_{\mathrm{sub}}$ decreases strictly from $+\infty$. Hence for every $s_1 = \ln(r_1/r_0) \in (0, s_{\mathrm{conj}})$,
+\[
+y(s) := y_{\mathrm{sub}}(s_1)\,g(s) - g(s_1)\,y_{\mathrm{sub}}(s) = \frac{4}{9}\,y_{\mathrm{sub}}(s)\,y_{\mathrm{sub}}(s_1)\int_s^{s_1} y_{\mathrm{sub}}(\sigma)^{-2}\dd\sigma > 0 \qquad \forall s \in (0, s_1),
+\]
+with $y(s_1) = 0$, $-y'(s_1) = \frac{4}{9} > 0$, and $W_{\mathrm{cyl}}(r) = C_{\mathrm{norm}}\Phi(s)^{-1/2} y(s) \sim c_0(r-r_0)^{-1/3} > 0$ (at the exact conjugate endpoint $s_1 = s_{\mathrm{conj}}$, the normalized limit reduces directly to $C_{\mathrm{norm}}\Phi(s)^{-1/2} y_{\mathrm{sub}}(s) > 0$, which is bounded at $r_0$; conversely, for any $s_1 > s_{\mathrm{conj}}$, a solution $y = c_1 g + c_2 y_{\mathrm{sub}}$ with $y(s_1) = 0$ and $y > 0$ on $(0, s_1)$ would require $c_1 \ge 0$, hence $W(y, y_{\mathrm{sub}}) = \frac{4}{9}c_1 \ge 0$, contradicting $W(y, y_{\mathrm{sub}}) = y(s_{\mathrm{conj}}) y_{\mathrm{sub}}'(s_{\mathrm{conj}}) < 0$, proving sharpness of $R_{\mathrm{conj}}$ for~\eqref{eq:lb-lin}~\cite{Hartman2002}).
+\end{itemize}
+
+\emph{Step 3 (Regularization, conjugate endpoint, and exact equality attainment).} Near $r \to r_0$, $\phi_{\mathrm{LB}}(r) \sim a_0 |r-r_0|^{4/3}$ and (for strictly subcritical ratios) $W(r) \sim c_0 |r-r_0|^{-1/3}$. For all spheres, all converging cylinders, and strictly subcritical diverging cylinders ($1 < r_1/r_0 < R_{\mathrm{conj}}$), shifting the cathode slightly outward from $\Omega$ ($r_0 \mapsto r_0 - \eps$ for diverging geometries with $r_1/(r_0-\eps) < R_{\mathrm{conj}}$, or $r_0 \mapsto r_0 + \eps$ for converging geometries) into the radial extension of $\phi_{\mathrm{LB}}$ provides smooth approximating pairs $(W_\eps,\eta_\eps) \in C^2(\overline{\Omega})^2$ with $W_\eps > 0$ verifying Proposition~\ref{prop:master}(2). Thus, with $S_2 = 4\pi$ and $S_1 = 2\pi L_z$,
+\[
+\frac{3}{2\epsz\sqrt{2e/m}}\,I\left|\int_{r_0}^{r_1} W(r)\dd r\right| \le \frac{3}{2\epsz\sqrt{2e/m}}\int_\Omega W(r)|\bJ|\dd V \le S_\kappa r_1^\kappa |W'(r_1)|\,V^{3/2}.
+\]
+Because the exact 1D radial solution $\phi = \phi_{\mathrm{LB}}(r)$ makes the gradient deficit vanish identically and achieves equality in Lemma~\ref{lem:kinetic}(ii)--(iii), dividing the right-hand side by the normalization $\frac{3}{2\epsz\sqrt{2e/m}}\big|\int_{r_0}^{r_1} W(r)\dd r\big|$ gives $\ILB(r_0,r_1)$ identically. At the exact conjugate endpoint $r_1 = R_{\mathrm{conj}} r_0$ for diverging cylinders, applying the strictly subcritical bound on the interior subdomain $\Omega' = \{r_0 < r < r_1'\}$ ($r_1' \in (r_0, R_{\mathrm{conj}} r_0)$) using $\phi|_{r=r_1'} \le V h(r_1')$ from Lemma~\ref{lem:kinetic}(i) and Proposition~\ref{prop:master}(2) yields
+\[
+I + \frac{8}{9}\epsz\sqrt{\frac{2e}{m}}\,\frac{\int_{\Omega'} W_{r_1'}\eta^2|\nabla(\phi^{3/4}/\eta)|^2\dd V}{\int_{r_0}^{r_1'} W_{r_1'}(r)\dd r} \le h(r_1')^{3/2}\,\ILB^{\mathrm{cyl}}(r_0, r_1'; V) \xrightarrow[r_1' \uparrow R_{\mathrm{conj}} r_0]{} \ILB^{\mathrm{cyl}}(r_0, R_{\mathrm{conj}} r_0; V).
+\]
+Since the normalized weight $W_{r_1'}/\int_{r_0}^{r_1'} W_{r_1'}\dd r$ converges uniformly on every compact interior shell to the strictly positive weight $(y_{\mathrm{sub}}/\phi_{\mathrm{LB}}^{1/2})/\int_{r_0}^{r_1}(y_{\mathrm{sub}}/\phi_{\mathrm{LB}}^{1/2})\dd r$, equality $I = \ILB$ forces $\nabla(\phi^{3/4}/\eta) = \mathbf{0}$ a.e.\ in all three regimes, establishing rigidity identically to Theorem~\ref{thm:planar}.
+\end{proof}
+
+\subsection{Theorem 3: Rigorous 3D Finite-Emitter-Patch Capacity Law}
+\label{sec:thm3}
+
+\begin{theorem}[Modified-Bessel-$\frac{1}{6}$ Finite-Emitter-Patch Ceiling]
+\label{thm:patch}
+Consider an infinite planar diode $\Omega = \R^2\times(0,d)$ ($\phi|_{z=0} = 0$, $\phi|_{z=d} = V > 0$) obeying the slab analogues of (H1)--(H3) with cold emission ($E_0 = 0$) and far-field boundedness $\phi \in L^\infty(\Omega)$ (more generally, two-sided sub-threshold growth $\sup_{|\bx_\perp|=R}|\phi(\bx_\perp,\cdot)| = O(e^{\gamma R/d})$ as $R\to\infty$ for some $\gamma < \pi$, which implies $0 \le \phi(\bx_\perp,z) \le V z/d \le V$ throughout $\Omega$), carrying a strictly axial non-relativistic unipolar beam supported on $S_0\times(0,d)$ for a bounded measurable cathode patch $S_0 \subset \R^2$ of area $A_0 = |S_0| > 0$ (i.e., $\bJ = J_z(x,y)\hz$ with $J_z = 0$ outside $S_0$, the infinite-axial-magnetic-field setting of~\cite{Luginsland1996,Lau2001,RokhlenkoLebowitz2003}). Define the positive horizontal kernel $K_d$ on $\R^2$ via its Fourier symbol ($k = |\bk| > 0$)
+\begin{equation}
+\label{eq:bessel-kernel}
+\widehat{K}_d(k) := \int_0^d \psi_k(z)\dd z, \qquad \psi_k(z) := \frac{2}{\Gamma(1/6)}\left(\frac{k}{2}\right)^{1/6} z^{-1/6}\left[K_{1/6}(kz) - \frac{K_{1/6}(kd)}{I_{1/6}(kd)}I_{1/6}(kz)\right],
+\end{equation}
+with $\widehat{K}_d(0) = \frac{1}{2}d^{2/3}$. Then for every finite nonnegative measure $\rho \ge 0$ on $\R^2$ of total mass $M[\rho] := \int_{\R^2}\dd\rho$ satisfying $(K_d * \rho)(x,y) \ge \frac{1}{2}d^{2/3}$ for all $(x,y) \in S_0$,
+\begin{equation}
+\label{eq:thm3}
+\frac{I(S_0)}{\ICL(S_0)} \le \frac{M[\rho]}{A_0}, \qquad \ICL(S_0) := \frac{4}{9}\epsz\sqrt{\frac{2e}{m}}\,\frac{V^{3/2}A_0}{d^2}.
+\end{equation}
+Consequently, $I(S_0)/\ICL(S_0) \le \mathcal{C}_{1/6}(S_0;d) := \inf\{M[\rho]/A_0 : \rho \ge 0,\; K_d*\rho \ge \frac{1}{2}d^{2/3}\text{ on }S_0\}$, whose horizontal Green's kernel decays exponentially on the exact length scale $d/j_{1/6,1} \approx 0.3763\,d$ ($j_{1/6,1} \approx 2.6575$ being the first positive zero of $J_{1/6}$).
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} Setting $\eta(x,y,z) = z$ ($\Delta\eta = 0$) in Proposition~\ref{prop:master}(2), the Sturm--Picone equation $-\nabla\cdot(\eta^{4/3}\nabla W) = 0$ becomes $-\Delta_\perp W - z^{-4/3}\partial_z(z^{4/3}\partial_z W) = 0$ on $\R^2\times(0,d)$ with $W|_{z=d} = 0$.
+\emph{Step 2.} In 2D horizontal Fourier space, writing $\widehat{W}(k,z) = z^{-1/6}g(kz)$ gives the modified Bessel equation of order $\nu = 1/6$~\cite{NISTDLMF}, whose unique solution vanishing at $z = d$ with $\psi_k(z) \sim z^{-1/3}$ as $z \downarrow 0$ is~\eqref{eq:bessel-kernel}.
+\emph{Step 3.} By the modified Bessel Wronskian $I_{1/6}(s)K_{1/6}'(s) - I_{1/6}'(s)K_{1/6}(s) = -1/s$~\cite{NISTDLMF}, $-\psi_k'(d) = \frac{2}{\Gamma(1/6)}(k/2)^{1/6} d^{-7/6}/I_{1/6}(kd)$, with limit $-\psi_0'(d) = \frac{1}{3}d^{-4/3}$ as $k \downarrow 0$.
+\emph{Step 4.} First, under $\phi \in L^\infty(\Omega)$ (or $\sup_{|\bx_\perp|=R}|\phi(\bx_\perp,\cdot)| = O(e^{\gamma R/d})$ for some $\gamma < \pi$, with $\phi \in C^0(\overline{\Omega})\cap H^1_{\mathrm{loc}}(\overline{\Omega})$ and $\Delta\phi \in L^1_{\mathrm{loc}}(\Omega)$ nonnegative), choose $k \in (\gamma/d, \pi/d)$, $\delta_0 \in (0, \pi/k - d)$ so $s_0 := \min_{z\in[0,d]}\sin(k(z+\delta_0)) > 0$, and set the positive harmonic barrier $B_\eta(\bx_\perp, z) := \eta I_0(k|\bx_\perp|)\sin(k(z+\delta_0)) \ge \eta s_0 > 0$ ($\eta > 0$, $\Delta B_\eta = 0$ everywhere on $\Omega$; on $\R_x\times\T_{L_y}\times(0,d)$ in Corollary~\ref{cor:patch-scaling}(i), use $\eta\cosh(kx)\sin(k(z+\delta_0))$). Fix $\eta > 0$ and pick $R$ large enough that $\sup_{|\bx_\perp|=R}|\phi| < \eta s_0 I_0(k R)$; on $\Omega_R := B_R\times(0,d)$, $u_\eta := (-\phi - B_\eta)_+ \in C^0(\overline{\Omega_R})\cap H^1_0(\Omega_R)$ vanishes near all of $\partial\Omega_R$ and on an open neighborhood of $\{\phi \ge 0\}$, so $\supp(u_\eta) \Subset \Omega_R\cap\{\phi < 0\}$, where $n \equiv 0$ and $\Delta\phi = 0$ by (H3). Testing $\Delta(\phi + B_\eta) = \Delta\phi$ on $\Omega_R$ against $u_\eta$ yields $\int_{\Omega_R}|\nabla u_\eta|^2\dd V = \int_{\Omega_R} u_\eta\Delta\phi = 0$, hence $\phi \ge -B_\eta$ on $\Omega_R$; letting $R \to \infty$ and $\eta \downarrow 0$ gives $\phi \ge 0$ everywhere. Symmetrically, testing $\Delta(\phi - V z/d - B_\eta) = \Delta\phi \ge 0$ on $\Omega_R$ against $v_\eta := (\phi - V z/d - B_\eta)_+ \in C^0_c(\Omega_R)\cap H^1_0(\Omega_R)$ for $R$ large enough that $\sup_{|\bx_\perp|=R}|\phi - V z/d| < \eta s_0 I_0(k R)$ forces $v_\eta \equiv 0$, so $\phi \le V z/d \le V$ throughout $\Omega$. For any compactly supported finite measure $\rho \ge 0$, define $W_\rho(\bx_\perp,z) := \frac{1}{(2\pi)^2}\int_{\R^2} e^{i\bk\cdot\bx_\perp}\psi_{|\bk|}(z)\widehat{\rho}(\bk)\dd^2k$. Because $I_{1/6}(i\xi) = e^{i\pi/12} J_{1/6}(\xi)$ has its nearest zero at $\xi = j_{1/6,1} \approx 2.6575$, $\psi_k(z)$ is analytic in $|\operatorname{Im}k| < j_{1/6,1}/d$; moreover, for $\bx_\perp \ne \mathbf{0}$ the spatial Green's kernel $G(\bx_\perp,z)$ satisfies the degenerate-elliptic equation $-\nabla\cdot(z^{4/3}\nabla G) = 0$ with vanishing conormal cathode flux $-\lim_{z\downarrow 0}z^{4/3}\partial_z G = 0$ (so $z = 0$ carries zero weighted boundary flux when testing against $G_- \in H^1_{\mathrm{loc}}$ away from $\bx_\perp = \mathbf{0}$), yielding $G > 0$ by the divergence-form elliptic maximum principle and exponential decay $O(e^{-\alpha|\bx_\perp|/d})$ for every $\alpha < j_{1/6,1}$. Fix $\eps > 0$, set $\eta_\eps = z + \eps$ and $W_{\rho,\eps}(\bx_\perp,z) := W_\rho(\bx_\perp,z+\eps)$ (with $d \mapsto d+\eps$), and let $\widetilde{W}_{L,\eps} := \zeta_L(|\bx_\perp|)\,W_{\rho,\eps} \in C^2(\overline{\Omega_{2L}})$ on the bounded cylinder $\Omega_{2L} := B_{2L}\times(0,d)$ for a smooth radial cutoff $\zeta_L$ ($\zeta_L \equiv 1$ on $|\bx_\perp|\le L$, $\zeta_L \equiv 0$ on $|\bx_\perp|\ge 2L$, $|\nabla\zeta_L| \le C/L$, $|\Delta\zeta_L| \le C/L^2$). Testing the weak equation for $\Delta(U_\delta^2)$ on $\Omega_{2L}$ against $\chi_\tau(z)\widetilde{W}_{L,\eps} \in H^1_0(\Omega_{2L})$ ($\chi_\tau(z) := \min(z/\tau, 1)$, vanishing on $z = 0$, $z = d$, and the entire lateral boundary $|\bx_\perp| = 2L$ with zero lateral flux) and integrating the cathode layer in $z$ alone ($f_\delta := U_\delta^2 - \delta^{3/2} \in C^0(\overline{\Omega_{2L}})$, $f_\delta|_{z=0} = 0$, $\widetilde{W}_{L,\eps} \ge 0$) gives
+\begin{align*}
+-\frac{1}{\tau}\int_{B_{2L}\times(0,\tau)}\widetilde{W}_{L,\eps}\,\partial_z f_\delta\dd V
+&= -\frac{1}{\tau}\int_{B_{2L}}\widetilde{W}_{L,\eps}(\cdot,\tau)f_\delta(\cdot,\tau)\dd^2x_\perp + \frac{1}{\tau}\int_{B_{2L}\times(0,\tau)}(\partial_z\widetilde{W}_{L,\eps})\,f_\delta\dd V \\
+&\le \|\partial_z\widetilde{W}_{L,\eps}\|_{L^\infty}\sup_{z\in(0,\tau)}\int_{B_{2L}}f_\delta(\cdot,z)\dd^2x_\perp \xrightarrow[\tau\downarrow 0]{} 0,
+\end{align*}
+while $-\int_{\Omega_{2L}}\chi_\tau(z)\nabla\widetilde{W}_{L,\eps}\cdot\nabla f_\delta\dd V$ integrates directly by parts via the divergence theorem on $\chi_\tau f_\delta\nabla\widetilde{W}_{L,\eps}$ (vanishing on $z=0$ and $|\bx_\perp|=2L$, with its $\frac{1}{\tau}\int_{B_{2L}\times(0,\tau)} f_\delta\partial_z\widetilde{W}_{L,\eps}\dd V$ layer term likewise vanishing as $\tau \downarrow 0$, and yielding $-\int_{B_{2L}}f_\delta(\cdot,d)\,\partial_z\widetilde{W}_{L,\eps}(\cdot,d)\dd^2x_\perp$ on $z = d$). Because $\nabla\zeta_L(\bx_\perp)\cdot\nabla\eta_\eps \equiv 0$ identically, the Hardy factorization introduces zero lateral cutoff terms, all boundary integrals at $|\bx_\perp| = 2L$ vanish identically, $0 \le \zeta_L \le 1$ with $-\partial_z W_{\rho,\eps}(\cdot, d) \ge 0$ preserves the anode bound, and the sole extra interior cutoff remainder $\int_{\{L\le|\bx_\perp|\le 2L\}\times(0,d)} (2\nabla_\perp\zeta_L\cdot\nabla_\perp W_{\rho,\eps} + (\Delta_\perp\zeta_L)W_{\rho,\eps})U_\delta^2\dd V$ is bounded solely via $0 \le U_\delta^2 \le (V+\delta)^{3/2}$ by $O_\eps(e^{-\alpha L/d}) \to 0$ as $L \to \infty$. Passing $\tau \downarrow 0$, then $\delta \downarrow 0$, then $L \to \infty$, then $\eps \downarrow 0$ gives $-\int_{\R^2}\partial_z W_\rho(\bx_\perp,d)\dd^2 x_\perp = -\psi_0'(d)\widehat{\rho}(\mathbf{0}) = \frac{1}{3}d^{-4/3}M[\rho]$.
+\emph{Step 5.} Extending from compactly supported $\rho$ to arbitrary finite measures $\rho \ge 0$ by monotone truncation $\rho_R := \rho\mathbf{1}_{B_R} \uparrow \rho$ ($W_{\rho_R} \uparrow W_\rho$, $M[\rho_R] \uparrow M[\rho]$) and using $I(S_0) = \int_{S_0} J_z\dd^2x_\perp \le \int_{S_0}|J_z|\dd^2x_\perp$ with $|\bJ| = |J_z|$ supported on $S_0$ yields
+\[
+\frac{3}{2\epsz\sqrt{2e/m}}\,I(S_0)\cdot\frac{1}{2}d^{2/3} \le \frac{3}{2\epsz\sqrt{2e/m}}\int_{S_0} |J_z(\bx_\perp)|\,(K_d*\rho)(\bx_\perp)\dd^2x_\perp \le \frac{1}{3}d^{-4/3}M[\rho]\,V^{3/2},
+\]
+which rearranges identically to~\eqref{eq:thm3}.
+\end{proof}
+
+\begin{corollary}[Rigorous Perimeter-to-Area Scaling for Strips and Convex Patches]
+\label{cor:patch-scaling}
+Under the hypotheses of Theorem~\ref{thm:patch}:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+\item \emph{2D strips:} Let $K_d^{\mathrm{1D}}(u) := \int_\R K_d(u,y)\dd y = \frac{1}{\pi}\int_0^\infty \widehat{K}_d(k)\cos(ku)\dd k > 0$ be the 1D strip kernel. Then $m_{\mathrm{s}} := \sup_{s > 0}\frac{\int_{sd}^\infty K_d^{\mathrm{1D}}(u)\dd u}{d\,K_d^{\mathrm{1D}}(sd)} = 1/j_{1/6,1} \approx 0.376293$ exactly, and for every strip $S_0 = [-W/2, W/2]\times\R$ of width $W > 0$ (interpreted on the $y$-periodic slab $\R_x\times\T_{L_y}\times(0,d)$ per unit length in $y$, with $\phi \in L^\infty$ or $\sup_{|x|=R}|\phi| = O(e^{\gamma R/d})$ for $\gamma < \pi$),
+\[
+\frac{I(S_0)}{\ICL(S_0)} \le \mathcal{C}_{1/6}([-W/2, W/2]; d) \le 1 + \frac{2}{j_{1/6,1}}\,\frac{d}{W} \approx 1 + 0.75259\,\frac{d}{W}.
+\]
+\item \emph{Arbitrary bounded convex 3D patches:} For any bounded convex patch $S_0 \subset \R^2$ of area $A_0$ and perimeter $P_0$, let $\delta(\lambda) := \frac{2}{d^{2/3}}\int_{|\mathbf{y}| > \lambda d} K_d(\mathbf{y})\dd^2 y$ (which decays exponentially as $O(e^{-\alpha\lambda})$ for every $\alpha < j_{1/6,1}$). Then
+\[
+\frac{I(S_0)}{\ICL(S_0)} \le \mathcal{C}_{1/6}(S_0; d) \le \inf_{\lambda > 0\,:\,\delta(\lambda) < 1} \frac{1 + \lambda\frac{P_0 d}{A_0} + \pi\lambda^2\frac{d^2}{A_0}}{1 - \delta(\lambda)},
+\]
+giving $1 + O\!\big(\frac{P_0 d}{A_0}\ln(2 + \frac{A_0}{P_0 d})\big)$ as $A_0/(P_0 d) \to \infty$ (with $P_0/A_0 = 2/a$ for a circular disk of radius $a$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\emph{Part (i).} Expanding the vertical operator $-\partial_z(z^{4/3}\partial_z)$ on $L^2((0,1), z^{4/3}\dd z)$ in orthonormal eigenfunctions $\phi_n(z) = C_n z^{-1/6}J_{1/6}(\lambda_n z)$ ($\lambda_n = j_{1/6,n}$, the positive zeros of $J_{1/6}$) gives $K_d^{\mathrm{1D}}(u) = d^{-1/3}\sum_{n=1}^\infty c_n e^{-\lambda_n |u|/d}$ for $u \ne 0$, with $K_d^{\mathrm{1D}}(u) \sim \frac{1}{2}|u|^{-1/3} \to +\infty$ as $u \to 0^+$ and $\int_{-\infty}^\infty K_d^{\mathrm{1D}}(u)\dd u = \frac{1}{2}d^{2/3}$. As proved in Appendix~\ref{app:ms-proof}, every spectral coefficient satisfies $c_n > 0$ ($\forall n \ge 1$). Consequently, for every $s > 0$,
+\[
+\int_{sd}^\infty K_d^{\mathrm{1D}}(u)\dd u = d^{2/3}\sum_{n=1}^\infty \frac{c_n}{\lambda_n} e^{-\lambda_n s} \le \frac{d}{\lambda_1}\,K_d^{\mathrm{1D}}(sd) = \frac{d}{j_{1/6,1}}\,K_d^{\mathrm{1D}}(sd),
+\]
+with equality in the limit $s \to \infty$, establishing $m_{\mathrm{s}} = 1/j_{1/6,1}$ exactly. Testing Theorem~\ref{thm:patch} with $\rho_{\mathrm{strip}}(x) := \mathbf{1}_{[-W/2,W/2]}(x) + m_{\mathrm{s}} d\big(\delta(x - W/2) + \delta(x + W/2)\big)$ gives, for every $x \in (-W/2, W/2)$,
+\begin{align*}
+(K_d^{\mathrm{1D}} * \rho_{\mathrm{strip}})(x)
+&= \frac{1}{2}d^{2/3} + \Big[m_{\mathrm{s}} d\,K_d^{\mathrm{1D}}\!\big(\tfrac{W}{2}-x\big) - \int_{W/2-x}^\infty K_d^{\mathrm{1D}}(u)\dd u\Big] \\
+&\quad + \Big[m_{\mathrm{s}} d\,K_d^{\mathrm{1D}}\!\big(\tfrac{W}{2}+x\big) - \int_{W/2+x}^\infty K_d^{\mathrm{1D}}(u)\dd u\Big] \ge \frac{1}{2}d^{2/3},
+\end{align*}
+with mass ratio $M[\rho_{\mathrm{strip}}]/W = 1 + 2 m_{\mathrm{s}} d/W = 1 + (2/j_{1/6,1})d/W$.
+
+\emph{Part (ii).} For any $\lambda > 0$ with $\delta(\lambda) < 1$, let $S_0^{(\lambda d)} := \{\bx_\perp\in\R^2 : \dist(\bx_\perp,S_0) \le \lambda d\}$ and set $\rho_\lambda := (1 - \delta(\lambda))^{-1}\mathbf{1}_{S_0^{(\lambda d)}}$. For every $\bx_\perp \in S_0$, the disk $B_{\lambda d}(\bx_\perp) \subset S_0^{(\lambda d)}$, so $(K_d * \mathbf{1}_{S_0^{(\lambda d)}})(\bx_\perp) \ge \int_{|\mathbf{y}|\le\lambda d} K_d(\mathbf{y})\dd^2 y = \frac{1}{2}d^{2/3}(1 - \delta(\lambda))$, hence $K_d * \rho_\lambda \ge \frac{1}{2}d^{2/3}$ on $S_0$. By Steiner's formula for convex planar bodies, $|S_0^{(\lambda d)}| = A_0 + P_0(\lambda d) + \pi(\lambda d)^2$, which yields the stated bound; choosing $\lambda = \alpha^{-1}\ln(2 + A_0/(P_0 d))$ gives the asymptotic scaling.
+\end{proof}
+
+\begin{remark}[Finite-$B_z$ Confined Beams]
+If a finite guiding magnetic field allows lateral current ($\partial_z J_z \ne 0$) while confining the beam strictly within a known cylinder $S_{\mathrm{beam}}\times(0,d)$, then Step~5 replaces the vertical integral $K_d*\rho$ by the slice-wise infimum $\int_0^d \inf_{\bx_\perp\in S_{\mathrm{beam}}} W_\rho(\bx_\perp,z)\dd z$, yielding $I \le \frac{2}{9}\epsz\sqrt{2e/m}\,d^{-4/3} M[\rho]\,V^{3/2} / \int_0^d \inf_{S_{\mathrm{beam}}} W_\rho(\cdot,z)\dd z$. For uncollimated $\bB = \mathbf{0}$ beams in any finite chamber $\Omega$, Theorems~\ref{thm:planar}--\ref{thm:curved} apply directly with zero collimation hypothesis.
+\end{remark}
+
+\subsection{Theorem 4: Exact 3D Relativistic Steady Vlasov--Maxwell Ceiling}
+\label{sec:thm4}
+
+\begin{theorem}[Exact 3D Relativistic Space-Charge Law with Self-Magnetic Fields]
+\label{thm:relativistic}
+Let $\Omega \subset \R^3$ be any bounded connected Lipschitz diode carrying \emph{any} steady cold-emission ($E_0 = 0$) unipolar relativistic Vlasov--Maxwell flow obeying (H1)--(H3) with arbitrary external and self-consistent static magnetic field $\bB_{\mathrm{tot}} = \bB_{\mathrm{ext}} + \bB_{\mathrm{self}}$ (including arbitrary self-magnetic pinching). Set $\psi_V := eV/(mc^2) \in (0,\infty)$, $F(\psi) := \sqrt{\psi(2+\psi)}/(1+\psi)$, and for each $p \in [0, 1/2]$ define
+\begin{equation}
+\label{eq:cp}
+c_p(\psi_V) := \sup_{\psi\in(0,\psi_V]}\frac{F(\psi)}{\psi^p} = \begin{cases}
+F(\psi_V), & p = 0, \\
+F(\psi_*)/\psi_*^p, & p \in (0, 1/2), \\
+\sqrt{2}, & p = 1/2,
+\end{cases}
+\end{equation}
+with $\psi_*(p,\psi_V) := \min\!\big(\frac{-3+\sqrt{1+4/p}}{2},\,\psi_V\big)$ for $p \in (0,1/2)$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Curved 3D geometry:} Whenever $|\nabla h| \in L^\infty_{\mathrm{loc}}(\overline{\Omega}\setminus(\overline{\Gamma_0}\cup\overline{\Gamma_1}))$ (as in Theorem~\ref{thm:curved}(a)), for every $p \in [0, 1/2]$ with $w_p$ from~\eqref{eq:wp},
+\begin{equation}
+\label{eq:thm4a}
+I \le \epsz c\,\frac{mc^2}{e}\,\frac{\Cvac}{\epsz}\,\frac{c_p(\psi_V)\,\psi_V^{p+1}}{(p+1)\displaystyle\int_0^1 \frac{w_p(t)}{M(t)}\dd t}.
+\end{equation}
+\item \textbf{Planar and periodic 3D diodes ($\Omega = D\times(0,d)$):} (Here the bound uses only the energy cap (H3), so in a laterally periodic diode $\bB_{\mathrm{tot}}$ itself need not be laterally periodic.)
+\begin{equation}
+\label{eq:thm4b}
+I \le \epsz c\,\frac{mc^2}{e}\,\frac{A}{d^2}\,\min_{p\in[0,1/2]}\!\left[\frac{2(1-p)}{(p+1)^2}\,c_p(\psi_V)\,\psi_V^{p+1}\right] =: I_{\mathrm{rel}}^{\mathrm{3D}}(\psi_V).
+\end{equation}
+At $p = 1/2$, \eqref{eq:thm4b} recovers exact non-relativistic $\ICL$ ($4/9$, ratio $\to 1$ as $\psi_V \to 0^+$); at $p = 0$ ($w_0(t) = 1-t$), it yields the exact ultra-relativistic Jory--Trivelpiece ceiling $I \le 2\epsz c\,F(\psi_V)\,V A/d^2 < 2\epsz c\,V A/d^2$ (ratio $\to 1$ as $\psi_V \to \infty$); and numerical evaluation across the voltage axis $\psi_V \in (0,\infty)$ shows $I_{\mathrm{rel}}^{\mathrm{3D}}(\psi_V)/\IJT^{\mathrm{1D}}(\psi_V) \le 1.255$ (peak $1.25403$ at $\psi_V \approx 16.17$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1.} Because $\bB_{\mathrm{tot}} = \bB_{\mathrm{ext}} + \bB_{\mathrm{self}}$ is static, $\bv\times\bB_{\mathrm{tot}}$ performs zero work, so Lemma~\ref{lem:kinetic}(i)--(ii) yields $0 \le \psi \le \psi_V h$, $\Delta\psi \ge 0$, and $|\bJ| \le \epsz c(mc^2/e)\,F(\psi)\Delta\psi$.
+\emph{Step 2.} For $p \in (0, 1/2)$, $\frac{\dd}{\dd\psi}\ln(F(\psi)/\psi^p) = \frac{1 - p(1+\psi)(2+\psi)}{\psi(1+\psi)(2+\psi)}$ changes sign once from $+$ to $-$ at the unique positive root $\psi_*(p) = (-3 + \sqrt{1+4/p})/2$, while $F(\psi)/\psi^{1/2}$ decreases strictly from $\sqrt{2}$ and $F(\psi)$ increases strictly to $1$. Hence $F(\psi) \le c_p(\psi_V)\psi^p$ for all $\psi \in [0,\psi_V]$.
+\emph{Step 3.} Substituting $F(\psi) \le c_p(\psi_V)\psi^p$ into~\eqref{eq:J-rel}, applying Proposition~\ref{prop:master}(1) to $\psi$, and slicing via the coarea formula (as in Theorem~\ref{thm:curved}(a)) proves~\eqref{eq:thm4a}. Specializing to $M(t) \equiv 1/d$, $\Cvac = \epsz A/d$, and $\int_0^1 w_p(t)\dd t = \frac{p+1}{2(1-p)}$, then minimizing over $p \in [0,1/2]$, proves~\eqref{eq:thm4b}.
+\end{proof}
+
+\subsection{Theorem 5: Exact 3D Crossed-Field Hull Cutoff and Unconditional 3D Bursian--Jaff\'e Ceiling}
+\label{sec:thm5}
+
+\begin{theorem}[Crossed-Field Magnetic Insulation and Injected-Beam Ceilings]
+\label{thm:hull_jaffe}
+The following exact three-dimensional planar ceilings hold:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \textbf{Exact Kinetic Crossed-Field Hull Cutoff and Insulated Ceiling:} Let $\Omega = (0,d)\times\T_{L_y}\times(0,L_z)$ (periodic in the $\bE\times\bB$ drift coordinate $y$, insulated or periodic in $z$, cross-sectional area $A = L_y L_z$, $\phi|_{x=0}=0$, $\phi|_{x=d}=V>0$) in a strictly uniform external transverse magnetic field $\bB = B_0\hz$ ($B_0 \ge 0$) with negligible self-magnetic field ($\bB_{\mathrm{self}} = \mathbf{0}$, so $A_y = B_0 x$). Assume the steady cold-emission ($E_0 = 0$) non-relativistic unipolar flow is collisionless, translation-invariant in $y$ ($\partial_y\phi = 0$, allowing arbitrary structure in $(x,z)$ and arbitrary cycloidal/multi-stream motion), and that every beam particle originates at $x = 0$ with zero initial velocity so canonical momentum $p_y = m v_y + q B_0 x = 0$ on $\supp(f)$ ($q = -e$ for electrons, $q = +Ze$ for ions, giving $|v_y| = (|q|B_0/m)x$). Set $B_H := \frac{1}{d}\sqrt{2mV/e}$ and $b := B_0/B_H \ge 0$. Then:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item If $b > 1$ ($B_0 > B_H$), then $I = 0$ identically;
+\item If $0 \le b \le 1$, then
+\begin{equation}
+\label{eq:thm5a}
+\frac{I(b)}{\ICL} \le \mathcal{M}(b) := \frac{1/2}{\displaystyle\int_0^1 \frac{s^{-1/3} - 1}{\sqrt{1 - b^2 s}}\dd s},
+\end{equation}
+which satisfies $\mathcal{M}(0) = 1$, decreases strictly on $[0,1]$, and approaches the Hull-threshold limit
+\[
+\mathcal{M}(1^-) = \left[\frac{2\Gamma(2/3)\sqrt{\pi}}{\Gamma(7/6)} - 4\right]^{-1} \approx 0.85163 < 0.852.
+\]
+\end{itemize}
+\item \textbf{Unconditional 3D Planar Bursian--Jaff\'e Injected-Beam Ceiling ($E_0 = e V_0 > 0$):} Let $\Omega = D\times(0,d)$ (insulated or periodic lateral walls, cross-sectional area $A = |D|$, $\phi|_{z=0}=0$, $\phi|_{z=d}=V \ge 0$) with arbitrary external and self-consistent static magnetic field $\bB(\bx)$ and capped injection energy $\frac{1}{2}m|\bv|^2 - e\phi(\bx) \le e V_0$ ($V_0 > 0$), allowing arbitrary 3D virtual cathodes, reflected electrons, and multi-stream trapping (no monotonicity or non-trapping assumptions). Then $\tilde{\phi} := \phi + V_0 \ge 0$ everywhere on $\overline{\Omega}$, and:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item \emph{Closed-form universal ceiling:}
+\begin{equation}
+\label{eq:thm5b-closed}
+I \le \frac{1369}{1440}\,\epsz\sqrt{\frac{2e}{m}}\,\frac{A}{d^2}\left(V_0^{3/4} + (V + V_0)^{3/4}\right)^2.
+\end{equation}
+In a grounded drift space ($V = 0$), this gives $I \le \frac{1369}{160}\ICL(V_0) \approx 8.55625\,\ICL(V_0)$ (within $6.96\%$ of the exact 1D Bursian limit $8\ICL(V_0)$).
+\item \emph{Optimized two-sided family:} For any split plane $z_* \in (0,d)$ and $r_L, r_R > 0$ satisfying $f_B(r_L)/(z_*/d) + f_B(r_R)/(1 - z_*/d) \le 0$, where
+\begin{align*}
+f_B(r) &:= \frac{r^{-4/3} - \frac{4}{3}r^{-1}(1+r)^{-1/3}}{r^{-1/3} - (1+r)^{-1/3}}, \qquad
+f_E(r) := \frac{\frac{1}{3}(1+r)^{-4/3}}{r^{-1/3} - (1+r)^{-1/3}}, \\
+f_I(r) &:= \frac{\frac{3}{2}\big((1+r)^{2/3} - r^{2/3}\big) - (1+r)^{-1/3}}{r^{-1/3} - (1+r)^{-1/3}},
+\end{align*}
+\begin{equation}
+\label{eq:thm5b-opt}
+I \le \epsz\sqrt{\frac{2e}{m}}\,\frac{A}{d^2}\,\frac{\frac{f_E(r_L)}{z_*/d}\,V_0^{3/2} + \frac{f_E(r_R)}{1-z_*/d}\,(V+V_0)^{3/2}}{\frac{3}{2}\!\left(f_I(r_L)\frac{z_*}{d} + f_I(r_R)\left(1-\frac{z_*}{d}\right)\right)}.
+\end{equation}
+Minimizing~\eqref{eq:thm5b-opt} over feasible $(z_*,r_L,r_R)$ recovers exact $4/9$ as $V_0 \to 0^+$ and is numerically verified across $V_0/V \in [0,\infty]$ to stay within $7.0\%$ (maximum ratio $\frac{1369}{1280} \approx 1.06953$ attained at $V = 0$) of the exact 1D Jaff\'e ceiling $\frac{4}{9}\epsz\sqrt{2e/m}\,(A/d^2)(\sqrt{V_0}+\sqrt{V+V_0})^3$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of Part (a).} \emph{Step 1.} On $\supp(f)$, $p_y = 0 \implies |v_y| = \omega_c x$ ($\omega_c := |q| B_0/m = e B_0/m$), so energy conservation gives $v_x^2 + v_z^2 = 2e\phi/m - \omega_c^2 x^2 \ge 0$.
+\emph{Step 2 ($b > 1$).} Since $\phi \le V x/d$ (Lemma~\ref{lem:kinetic}(i)), at $x = d$ we have $2e\phi/m - \omega_c^2 d^2 = (2eV/m)(1 - b^2) < 0$. By continuity of $\phi$, $2e\phi/m - \omega_c^2 x^2 < 0$ on a neighborhood of $x = d$, forcing $f \equiv 0$, $\bJ \equiv \mathbf{0}$ near $\Gamma_1$, and $I = 0$.
+\emph{Step 3 ($0 \le b \le 1$).} On $\supp(f)$, $0 < \phi(\bx) \le V x/d$ (for $x > 0$), so $b^2 V(x/d)^2/\phi(\bx) \ge b^2 x/d$. Hence $|v_x| \le \sqrt{v_x^2 + v_z^2} \le \sqrt{2e\phi/m}\,\sqrt{1 - b^2 x/d}$. Integrating against $ef \ge 0$ yields $|J_x|/\sqrt{1 - b^2 x/d} \le \epsz\sqrt{2e/m}\,\sqrt{\phi}\Delta\phi$. Multiplying by $(x/d)^{-1/3}-1$, slicing in $x$ via Lemma~\ref{lem:kinetic}(iii), and applying~\eqref{eq:master-half} gives $I\cdot d\int_0^1 (s^{-1/3}-1)(1-b^2 s)^{-1/2}\dd s \le \frac{d}{2}\ICL$, which is~\eqref{eq:thm5a}. At $b = 1^-$, Euler's beta identity~\cite{NISTDLMF} gives $\int_0^1 (s^{-1/3}-1)(1-s)^{-1/2}\dd s = B(2/3,1/2) - 2 = \Gamma(2/3)\sqrt{\pi}/\Gamma(7/6) - 2 \approx 0.587110$.
+
+\emph{Proof of Part (b).} \emph{Step 1.} Repeating Lemma~\ref{lem:kinetic}, Step~1 for $\tilde{\phi} = \phi + V_0$ (which equals $V_0 > 0$ on $\Gamma_0$ and $V + V_0 > 0$ on $\Gamma_1$) proves $\tilde{\phi} \ge 0$ on $\overline{\Omega}$.
+\emph{Step 2.} Fix $z_* \in (0,d)$, set $\delta_L := r_L z_* > 0$, $\delta_R := r_R(d-z_*) > 0$, $\eta_L(z) := z_* - z + \delta_L$ on $\Omega_L = D\times(0,z_*)$, and $\eta_R(z) := z - z_* + \delta_R$ on $\Omega_R = D\times(z_*,d)$. Define $W_L(z) := \lambda_L(\eta_L(z)^{-1/3} - (z_*+\delta_L)^{-1/3})$ and $W_R(z) := \lambda_R(\eta_R(z)^{-1/3} - (d-z_*+\delta_R)^{-1/3})$ with $\lambda_L, \lambda_R > 0$ chosen so $W_L(z_*) = W_R(z_*) = 1$. Both weights are smooth up to all boundaries, nonnegative, and satisfy $W_L(0) = W_R(d) = 0$.
+\emph{Step 3.} Applying Steps~1--5 of Proposition~\ref{prop:master} separately on $\Omega_L$ and $\Omega_R$ to $u := (\tilde{\phi}+\delta)^{3/4}$ cancels the interior $u^2$ terms identically and leaves boundary contributions: at $z = 0$, $+\frac{f_E(r_L)}{z_*} V_0^{3/2} A$; at $z = d$, $+\frac{f_E(r_R)}{d-z_*}(V+V_0)^{3/2}A$; and at the interface $z = z_*$, $+\int_D (W_L(z_*) - W_R(z_*))\partial_z(u^2)\dd A + \left(\frac{f_B(r_L)}{z_*} + \frac{f_B(r_R)}{d-z_*}\right)\int_D u(x,y,z_*)^2\dd A \le 0$ because $W_L(z_*) = W_R(z_*) = 1$ and $\frac{f_B(r_L)}{z_*} + \frac{f_B(r_R)}{d-z_*} \le 0$ (equivalently, because the spliced weight $W$ is continuous across $z = z_*$ and lies in $H^1(\Omega)$, testing the global weak equation on all of $\Omega$ against $W$ eliminates $\partial_z(u^2)|_{z=z_*}$ automatically and invokes only the $H^1(\Omega)$ trace $u|_{z=z_*} \in L^2(D)$). Passing $\delta \downarrow 0$ and applying Fubini + Lemma~\ref{lem:kinetic}(iii) with $\int_0^d W(z)\dd z = f_I(r_L)z_* + f_I(r_R)(d-z_*)$ yields~\eqref{eq:thm5b-opt}.
+\emph{Step 4.} Setting $r_L = r_R = 27/37$ gives $(1+27/37)^{1/3} = (64/37)^{1/3} = \frac{4}{3}(27/37)^{1/3}$, so $f_B(27/37) = 0$ identically, $f_E(27/37) = 37/64$, and $f_I(27/37) = 15/37$. Minimizing $V_0^{3/2}/z_* + (V+V_0)^{3/2}/(d-z_*)$ over $z_* \in (0,d)$ by Cauchy--Schwarz yields $(V_0^{3/4} + (V+V_0)^{3/4})^2/d$, and $\frac{37}{64} / (\frac{3}{2}\cdot\frac{15}{37}) = \frac{1369}{1440}$, proving~\eqref{eq:thm5b-closed}.
+\end{proof}
+
+\begin{remark}[Axisymmetric Coaxial Crossed-Field Diodes]
+\label{rem:coaxial-hull}
+In a collisionless axisymmetric ($\partial_\theta\phi = 0$, $\theta$-periodic) coaxial cylinder between $r = r_0$ and $r = r_1$ in a uniform axial external field $\bB = B_0\hz$ ($\bB_{\mathrm{self}} = \mathbf{0}$), canonical angular momentum conservation for cathode-originating particles ($p_\theta = m r v_\theta + \frac{1}{2}q B_0(r^2 - r_0^2) = 0$) yields by the same argument the exact kinetic coaxial Hull cutoff $B_H^{\mathrm{cyl}} := \frac{2 r_1}{|r_1^2 - r_0^2|}\sqrt{2mV/e}$ ($I = 0$ for $B_0 > B_H^{\mathrm{cyl}}$) for all $0 < r_0 \ne r_1 < \infty$, and for $0 < B_0 \le B_H^{\mathrm{cyl}}$ a strictly smaller radial magnetically insulated ceiling below $\ILB^{\mathrm{cyl}}$ for all converging cylinders ($0 < r_1 < r_0$) and all diverging cylinders up to the singular conjugate point ($1 < r_1/r_0 \le R_{\mathrm{conj}} \approx 333.38$, using the positive adjoint weight of Theorem~\ref{thm:curved}(b); for $r_1/r_0 > R_{\mathrm{conj}}$, the vacuum-harmonic weight of Theorem~\ref{thm:curved}(a) still yields an insulated ceiling strictly below $I_{\mathrm{coarea}}^{\mathrm{cyl}}$).
+\end{remark}
+
+
+\section{Kinetic Simulations, Three-Dimensional Solvers, and Experimental Benchmarks}
+\label{sec:numerics}
+
+To test Theorems~\ref{thm:planar}--\ref{thm:hull_jaffe} across both controlled numerical experiments and operational physical hardware, we combine three independent verification suites: (i)~48 direct 64-bit floating-point (\texttt{float64}) 2D3V planar electrostatic and relativistic particle-in-cell (PIC) simulations with exact spectral DST/FFT Poisson inversion and Boris Lorentz pushing (Appendix~\ref{app:pic}); (ii)~high-precision 3D harmonic equipotential, radial adjoint, and continuum-certified truncation-free modified-Bessel-$\frac{1}{6}$ solvers; and (iii)~published experimental and benchmark datasets spanning megavolt relativistic electron injectors, spacecraft gridded xenon ion thrusters, concentric spheres and cylinders, and metallic nanogap diodes. All physical conversions use exact CODATA 2018 SI constants ($\epsz = 8.8541878128\times 10^{-12}\;\mathrm{F/m}$, $e = 1.602176634\times 10^{-19}\;\mathrm{C}$, $m_e = 9.1093837015\times 10^{-31}\;\mathrm{kg}$, $c = 299{,}792{,}458\;\mathrm{m/s}$, $m_e c^2/e = 510{,}998.950\;\mathrm{V}$, and $m_{\mathrm{Xe}^+} = 2.180162\times 10^{-25}\;\mathrm{kg}$). Following strict comparison hygiene, every real-device benchmark below is explicitly classified as a \emph{limit} (all theorem hypotheses directly realized), an \emph{estimate} (combining exact theorem factors with explicit geometric or plasma-sheath idealizations stated alongside), or a \emph{scale} (delineating a physical regime boundary).
+
+\subsection{Curved 3D Geometries: Concentric, Eccentric, and Sphere-to-Plane Diodes (Theorem~\ref{thm:curved})}
+\label{sec:num-curved}
+
+We first benchmark both parts of Theorem~\ref{thm:curved} against all 28 classical Langmuir--Blodgett~\cite{LangmuirBlodgett1923,LangmuirBlodgett1924} radial geometries (diverging and converging concentric spheres and coaxial cylinders across $r_{\mathrm{out}}/r_{\mathrm{in}} \in \{1.1, 1.5, 2, 3, 5, 10, 20\}$), evaluating the singular cathode coarea integral via the exact change of variable $t = u^{3/2}$ ($\int_0^1 (t^{-1/3}-1)/M(t)\dd t = \frac{3}{2}\int_0^1 (1 - u^{1/2})/M(u^{3/2})\dd u$), together with extended diverging-cylinder adjoint checks up to $R_{\mathrm{conj}} \approx 333.38$ and two genuinely non-separable 3D geometries: eccentric coaxial cylinders ($R_2/R_1 = 2$, eccentricity $e_{\mathrm{off}}/(R_2 - R_1) \in [0, 0.85]$, solved via exact bipolar conformal mapping) and a 3D sphere of radius $R$ facing an infinite grounded plane at gap $d/R \in [0.1, 5.0]$ (solved via exact bispherical harmonic series).
+
+\begin{table}[t]
+\centering
+\caption{Theorem~\ref{thm:curved} benchmarked against exact Langmuir--Blodgett radial solutions~\cite{LangmuirBlodgett1923,LangmuirBlodgett1924} (classified as \emph{limit}). The exact current $\ILB$ attains $95.03\%\text{--}99.999\%$ of the closed-form coarea ceiling $I_{\mathrm{coarea}}$ of Theorem~\ref{thm:curved}(a) across all aspect ratios $1.1\text{--}10$ (and $91.24\%\text{--}99.07\%$ at ratio $20$), while the adjoint ceiling $I_{\mathrm{adj}}$ of Theorem~\ref{thm:curved}(b) equals $\ILB$ analytically (verified numerically to $|\ILB/I_{\mathrm{adj}} - 1| \le 10^{-9}$ across all 28 cases and through $r_1/r_0 = 300 < R_{\mathrm{conj}} = 333.38$). Dimensionless units $\epsz = \sqrt{2e/m} = V = r_{\mathrm{in}} = L_z = 1$.}
+\label{tab:lb}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Geometry \& polarity & $r_{\mathrm{out}}/r_{\mathrm{in}}$ & $\Cvac$ & $\ILB$ & $I_{\mathrm{coarea}}$ & $\ILB/I_{\mathrm{coarea}}$ & $\ILB/I_{\mathrm{adj}}$ \\
+\midrule
+Concentric spheres (div.) & $1.1$ & $138.230$ & $650.651$ & $650.690$ & $0.99994$ & $1.00000$ \\
+Concentric spheres (div.) & $2.0$ & $25.133$ & $17.130$ & $17.177$ & $0.99728$ & $1.00000$ \\
+Concentric spheres (div.) & $5.0$ & $15.708$ & $4.894$ & $4.950$ & $0.98856$ & $1.00000$ \\
+Concentric spheres (div.) & $10.0$ & $13.963$ & $3.143$ & $3.204$ & $0.98092$ & $1.00000$ \\
+Concentric spheres (div.) & $20.0$ & $13.228$ & $2.349$ & $2.412$ & $0.97389$ & $1.00000$ \\
+Concentric spheres (conv.) & $2.0$ & $25.133$ & $7.448$ & $7.476$ & $0.99633$ & $1.00000$ \\
+Concentric spheres (conv.) & $10.0$ & $13.963$ & $0.1913$ & $0.2013$ & $0.95026$ & $1.00000$ \\
+Concentric spheres (conv.) & $20.0$ & $13.228$ & $0.0599$ & $0.0656$ & $0.91244$ & $1.00000$ \\
+\midrule
+Coaxial cylinders (div.) & $2.0$ & $9.065$ & $5.000$ & $5.004$ & $0.99910$ & $1.00000$ \\
+Coaxial cylinders (div.) & $10.0$ & $2.729$ & $0.2855$ & $0.2891$ & $0.98747$ & $1.00000$ \\
+Coaxial cylinders (div.) & $20.0$ & $2.097$ & $0.1303$ & $0.1334$ & $0.97698$ & $1.00000$ \\
+Coaxial cylinders (conv.) & $2.0$ & $9.065$ & $3.303$ & $3.306$ & $0.99928$ & $1.00000$ \\
+Coaxial cylinders (conv.) & $10.0$ & $2.729$ & $0.0755$ & $0.0760$ & $0.99391$ & $1.00000$ \\
+Coaxial cylinders (conv.) & $20.0$ & $2.097$ & $0.0241$ & $0.0244$ & $0.99073$ & $1.00000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:lb} and Figure~\ref{fig:geom}(a), the single closed-form harmonic-equipotential coarea formula~\eqref{eq:thm2a} tracks the exact nonlinear Langmuir--Blodgett currents to within $0.0015\%\text{--}4.97\%$ ($\ILB/I_{\mathrm{coarea}} \in [0.95026, 0.99999]$) across every diverging and converging spherical and cylindrical diode with $r_{\mathrm{out}}/r_{\mathrm{in}} \le 10$ (and $\ILB/I_{\mathrm{coarea}} \ge 0.91244$ up to ratio $20$), while the adjoint bound of Theorem~\ref{thm:curved}(b) matches $\ILB$ identically ($1.00000$ analytically; 5-state \texttt{DOP853} ODE/quadrature verification within $|\ILB/I_{\mathrm{adj}} - 1| \le 10^{-9}$ across all 28 cases, as well as extended diverging-cylinder checks at $r_1/r_0 \in \{50, 100, 200, 300\}$ where $W > 0$ and $|\ILB/I_{\mathrm{adj}} - 1| \le 1.7\times 10^{-11}$, while at $r_1/r_0 = 500 > R_{\mathrm{conj}} = 333.3773$ the adjoint weight crosses zero as proved in Theorem~\ref{thm:curved}(b)). For non-axisymmetric eccentric cylinders ($R_2/R_1 = 2$, Figure~\ref{fig:geom}(b)), the zero-eccentricity bipolar solver matches the concentric cylindrical coarea ceiling to seven significant digits ($5.004224$ inner cathode, $3.305747$ outer cathode), and at eccentricity $0.85$ ($d_{\min} = 0.15$), the coarea ceiling reaches $10.40\times$ (inner cathode) and $14.74\times$ (outer cathode) the concentric value. In the 3D sphere-to-plane diode (Figure~\ref{fig:geom}(b) inset), although $\Omega = \R^3_+ \setminus \overline{B_R}$ is unbounded, the 3D bispherical dipole decay $|\nabla h(\bx)| = O(|\bx|^{-3})$ yields finite $\Cvac$ and vanishing outer-hemisphere boundary integrals on $\Omega \cap B_L$ as $L \to \infty$ for bounded $\phi$ (passing $\delta \downarrow 0$ before $L \to \infty$, or equivalently using $U_\delta^2 - \delta^{3/2}$ so outer-hemisphere terms vanish even in the plane-cathode polarity where $W_\eps(h) = O(\eps^{-1/3})$ as $h \to 0$), so Theorem~\ref{thm:curved}(a) applies by exhaustion; exhaustive off-axis sampling confirms that $|\nabla h|$ attains its equipotential maximum $M(t)$ along the symmetry axis (off-axis/axis ratio $\le 1.00003$), yielding a sharp polarity asymmetry between sphere-cathode and plane-cathode ceilings rising from $1.061\times$ at $d/R = 0.1$ ($124.59$ vs.\ $117.43$) to $6.198\times$ at $d/R = 5.0$ ($3.506$ vs.\ $0.566$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_geometry_3d.pdf}
+\caption{Three-dimensional curved-geometry verification of Theorem~\ref{thm:curved}. (a)~Tightness ratio $\ILB/I_{\mathrm{bound}}$ across all 28 diverging and converging concentric-sphere and coaxial-cylinder Langmuir--Blodgett benchmarks: the closed-form coarea bound~\eqref{eq:thm2a} achieves $0.9503\text{--}0.9999$ tightness for $r_{\mathrm{out}}/r_{\mathrm{in}} \le 10$, while the adjoint Theorem~\ref{thm:curved}(b) bound attains exact $1.0000$ optimality. (b)~Exact coarea ceilings for non-axisymmetric eccentric cylinders ($R_2/R_1 = 2$) and (inset) 3D sphere-to-plane polarity ratio $I_{\mathrm{sph}}/I_{\mathrm{pln}}$ versus gap-to-radius ratio $d/R$.}
+\label{fig:geom}
+\end{figure}
+
+\subsection{Direct 2D3V GPU PIC Verification of Theorems~\ref{thm:planar}, \ref{thm:patch}, \ref{thm:relativistic}, and \ref{thm:hull_jaffe}}
+\label{sec:num-pic}
+
+\paragraph{Planar benchmark and 5-grid $O(\Delta x^{2/3})$ convergence (Suite A1).}
+In the 2D3V PIC solver (Appendix~\ref{app:pic}), the diode gap lies along $x \in [0,d]$ (so axial collimation is $B_x = 20$ in Suites~A2--A3, whereas Theorems~\ref{thm:planar}, \ref{thm:patch}, \ref{thm:relativistic}, and~\ref{thm:hull_jaffe}(b) orient the gap along $z \in (0,d)$). In the 1D planar cold benchmark ($V = d = 1$, $\JCL = \frac{4}{9}\sqrt{2} = 0.628539$), finite-cell CIC deposition across the singular cold-cathode boundary layer ($\phi \sim x^{4/3}$, $\phi'' \sim x^{-2/3}$) produces raw steady-state ratios $\bar{J}/\JCL = 1.04802$, $1.03679$, $1.03030$, $1.02316 \pm 0.00013$, and $1.01920 \pm 0.00008$ across five resolutions $n_x = 64, 96, 128, 192, 256$ (5-block standard errors of the mean on the final averaging window), with monotonically decreasing normalized Hardy--Sturm deficit $\mathcal{D}_{\mathrm{frac}} = 0.00540, 0.00459, 0.00407, 0.00339, 0.00296$. Across all five resolutions, a $\Delta x^{2/3}$ fit gives intercept $1.00018$ with maximum residual $7.9\times 10^{-5}$ and RMSE $4.5\times 10^{-5}$---$7.6\times$ lower RMSE than a $\Delta x^{1/2}$ fit (RMSE $3.4\times 10^{-4}$, intercept $0.9899$)---and two-grid Richardson extrapolation ($n_x = 128 \to 256$) gives $1.00030$. In Suites A3--A5 below, which run electrostatic/relativistic fields (without self-magnetic $\bB_{\mathrm{self}}$) at $n_x = 96$, we report both grid-normalized ratios (dividing out the $n_x = 96$ planar baseline $r_{96} := 1.03679$, or $I(0)/\JCL = 1.03662$ in Suite~A4) and raw unnormalized PIC values, explicitly listing every raw exceedance above the continuum ceiling (the Suite~A1 grids, Suite~A3 at $W/d = 4$, Suite~A4 at $b = 0, 0.3, 0.5$, and Suite~A5 at $\psi_V = 0.1$) together with targeted $n_x = 192$ and $n_x = 256$ refinement checks (Suite~A7). Here $\mathcal{D}_{\mathrm{frac}} := \frac{4\epsz}{V^{3/2}\Cvac}\int_\Omega (h^{-1/3}-1)h^2|\nabla(\bar{\phi}^{3/4}/h)|^2\dd V$ denotes the normalized Hardy--Sturm gradient deficit of~\eqref{eq:intro-deficit} evaluated on the time-averaged potential $\bar{\phi}$.
+
+\paragraph{Periodic patch arrays under zero, axial, and oblique magnetic fields (Suite A2, Theorem~\ref{thm:planar}).}
+Across ten 2D3V periodic-patch runs ($W/L_y \in \{0.125, 0.25, 0.50, 0.75\}$ with $L_y = 2d$ and $4d$, $\bB = \mathbf{0}$, strong axial $B_x = 20$, and oblique $\bB = (2.0, 0, 0.7071)$), Figure~\ref{fig:pic}(a) shows that although raw local patch current density $J_{\mathrm{patch}}$ climbs to $2.074\,\JCL$ at $12.5\%$ emitter area fraction, the period-averaged current density $\bar{J}/\JCL$ remains strictly below $1$ in every single run---even in raw unnormalized PIC output---spanning $0.255$ to $0.897$ while the positive-definite Hardy--Sturm deficit $\mathcal{D}_{\mathrm{frac}}$ rises from $0.050$ ($75\%$ fill) to $0.277$ ($12.5\%$ fill). Turning on unmagnetized lateral expansion ($\bB = \mathbf{0}$) raises $\bar{J}$ by only $0.5\%\text{--}1.6\%$ relative to $B_x = 20$ and never approaches $1$, confirming Theorem~\ref{thm:planar} and the cold-emission ($E_0 = 0$) finite-patch analogue of the Chernin--Li--Lau~\cite{CherninLiLau2024} conjecture beyond $B = \infty$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_pic_patches_bessel.pdf}
+\caption{Direct 2D3V GPU PIC verification of Theorems~\ref{thm:planar} and~\ref{thm:patch}. (a)~Periodic cathode patches ($L_y = 2d$): raw local patch density $J_{\mathrm{patch}}/\JCL$ reaches $2.074$ at $12.5\%$ fill, yet period-averaged $\bar{J}/\JCL$ obeys Theorem~\ref{thm:planar} ($\bar{J} \le \JCL$) unconditionally across $\bB = \mathbf{0}$, axial $B_x = 20$, and oblique $\bB$. (b)~Collimated finite strips ($B_x = 20$, $L_y = 8d$, grid-normalized by $r_{96}$): GPU PIC enhancement tracks Luginsland's empirical fit~\cite{Luginsland1996} and stays strictly below the truncation-free modified-Bessel-$\frac{1}{6}$ ceiling $\mathcal{C}_{1/6}(W/d)$ of Theorem~\ref{thm:patch}.}
+\label{fig:pic}
+\end{figure}
+
+\paragraph{Finite collimated strips and disks: continuum-certified Bessel-$\frac{1}{6}$ capacity (Suite A3 \& Suite C analytic/LP benchmark, Theorem~\ref{thm:patch}).}
+Table~\ref{tab:bessel} lists the continuum-certified, truncation-free ($k_{\max} = \infty$ via analytic singular subtraction and continuous inter-grid certification on every subinterval, Appendix~\ref{app:bessel-lp}) modified-Bessel-$\frac{1}{6}$ certified upper bounds $\mathcal{C}_{1/6}^{\mathrm{cert}} \ge \mathcal{C}_{1/6}$ (Suite~C: high-precision analytic and linear-programming benchmarks for Theorems~\ref{thm:patch}--\ref{thm:hull_jaffe}) for 2D strips and 3D circular disks alongside the empirical Luginsland~\cite{Luginsland1996} and Lau~\cite{Lau2001} formulas and our collimated GPU PIC strips ($B_x = 20$, $L_y = 8d$). Across all aspect ratios $W/d \in [0.25, 10]$, the continuum-certified strip ceiling sits only $2.6\%\text{--}6.3\%$ above Luginsland's fit (and strictly below Corollary~\ref{cor:patch-scaling}(i)'s closed-form $1 + 0.75259/(W/d)$ everywhere), while every collimated GPU PIC run lies strictly below $\mathcal{C}_{1/6}^{\mathrm{cert}}$ in grid-normalized form ($2.000, 1.548, 1.283, 1.142, 1.071$ for $W/d = 0.25, 0.5, 1, 2, 4$, versus $\mathcal{C}_{1/6}^{\mathrm{cert}} = 2.319, 1.731, 1.385, 1.201, 1.109$; Figure~\ref{fig:pic}(b); at the narrowest strip $W/d = 0.25$, where the emitter spans only $4$ transverse cells on $n_y = 128$, $L_y = 8d$, the normalized PIC current sits $11\%$ below Luginsland's empirical fit). At $W/d = 4$ (the sole case where raw $n_x = 96$ output $1.1103$ slightly exceeded the continuum ceiling $1.1089$), refining the grid to $n_x = 192$ (Suite~A7) drops the raw unnormalized PIC current to $1.0954 \pm 0.0002 < 1.1089$ without any normalization, while its grid-normalized value $1.0954/1.0232 = 1.0706$ matches the $n_x = 96$ normalized value $1.0709$ to $0.03\%$, directly validating the cathode-layer discretization scaling for finite strips.
+
+\begin{table}[t]
+\centering
+\caption{Continuum-certified, truncation-free Theorem~\ref{thm:patch} modified-Bessel-$\frac{1}{6}$ capacity upper bounds $\mathcal{C}_{1/6}^{\mathrm{cert}} \ge \mathcal{C}_{1/6}$ (analytic $k_{\max}=\infty$ subtraction with continuous inter-grid certification in IEEE-754 \texttt{float64}, $< 0.81\%$ inter-grid rescaling slack across all 3D disks, Appendix~\ref{app:bessel-lp}) compared against Luginsland's 2D strip fit~\cite{Luginsland1996}, Lau's 3D circular-disk formula~\cite{Lau2001}, and our collimated 2D3V GPU PIC strips ($B_x = 20$, $L_y = 8d$; grid-normalized from unrounded \texttt{float64} values by $r_{96} = 1.03679$, raw in parentheses; at $W/d = 4$, refining to $n_x = 192$ gives raw $1.0954 < 1.1089$).}
+\label{tab:bessel}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Aspect ratio & \multicolumn{4}{c}{2D Collimated Strip ($W/d$)} & \multicolumn{2}{c}{3D Circular Disk ($a/d$)} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-7}
+$W/d$, $a/d$ & $\mathcal{C}_{1/6}^{\mathrm{cert}}$ (Thm~\ref{thm:patch}) & Luginsland & Ratio & GPU PIC norm. (raw) & $\mathcal{C}_{1/6}^{\mathrm{cert}}$ (Thm~\ref{thm:patch}) & Lau \\
+\midrule
+$0.25$ & $2.3193$ & $2.2516$ & $1.030$ & $2.000$ ($2.074$) & $2.6274$ & $2.000$ \\
+$0.50$ & $1.7306$ & $1.6274$ & $1.063$ & $1.548$ ($1.605$) & $1.8352$ & $1.500$ \\
+$1.00$ & $1.3854$ & $1.3141$ & $1.054$ & $1.283$ ($1.331$) & $1.4135$ & $1.250$ \\
+$2.00$ & $1.2009$ & $1.1571$ & $1.038$ & $1.142$ ($1.184$) & $1.2056$ & $1.125$ \\
+$4.00$ & $1.1089$ & $1.0786$ & $1.028$ & $1.071$ ($1.110$) & --- & --- \\
+$5.00$ & $1.0908$ & $1.0629$ & $1.026$ & --- & $1.0853$ & $1.050$ \\
+$10.0$ & $1.0589$ & $1.0314$ & $1.027$ & --- & $1.0466$ & $1.025$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Relativistic 2D diodes (Suite A5, Theorem~\ref{thm:relativistic}).}
+Across seven planar relativistic electrostatic GPU PIC runs (zero self-magnetic field $\bB_{\mathrm{self}}$) at $\psi_V = eV/(m_e c^2) = 0.1$, $0.5$, $1$, $2$, $5$, $7.436$, and $10$ (up to $5.11\;\mathrm{MV}$ for electrons; Figure~\ref{fig:rel}(a)), grid-normalized PIC currents match the exact 1D Jory--Trivelpiece integral to within $0.02\%\text{--}0.83\%$ ($\bar{J}/(r_{96} J_{\mathrm{JT}}) \in [0.9917, 0.9998]$; raw $\bar{J}/J_{\mathrm{JT}} \in [1.0282, 1.0366]$) and sit strictly below Theorem~\ref{thm:relativistic}(b) at every $\psi_V$; at $\psi_V = 0.1$ (the sole raw exceedance above Theorem~\ref{thm:relativistic}(b) at $n_x = 96$), refining to $n_x = 192$ (Suite~A7) drops the raw ratio from $1.0366$ to $1.0230 \pm 0.0004$ (grid-normalized $0.9998 \le 1.000$, tracking the planar $O(\Delta x^{2/3})$ convergence). Two $25\%$-patch unmagnetized relativistic diodes at $\psi_V = 5$ and $\psi_V = 7.436$ reach raw local patch enhancements of $1.706\times$ and $1.728\times$ $J_{\mathrm{JT}}$ ($1.646\times$ and $1.666\times$ grid-normalized) while keeping raw period-averaged currents strictly below Theorem~\ref{thm:relativistic}(b) ($\bar{J}/J_{\mathrm{JT}} = 0.427$ and $0.432$). Across $\psi_V \in [0.01, 100]$, the continuously optimized Theorem~\ref{thm:relativistic}(b) ratio $I_{\mathrm{rel}}^{\mathrm{3D}}/\IJT^{\mathrm{1D}}$ rises smoothly from $1.0008$ ($\psi_V = 0.01$, $p_* = 0.4997$) to its numerical maximum $1.25403 \le 1.255$ ($\psi_V \approx 16.17$, $p_* \approx 0.185$) and returns toward $1.000$ in the ultra-relativistic limit ($1.1645$ at $\psi_V = 100$, $p_* = 0.023$).
+
+\paragraph{Crossed-field magnetic insulation and injected-beam virtual cathodes (Suites A4, A6 \& A7, Theorem~\ref{thm:hull_jaffe}).}
+In the 10-point crossed-field sweep $b = B_0/B_H \in [0, 1.20]$ (Figure~\ref{fig:hull}(a), $n_x = 96$ baseline $I(0)/\JCL = 1.0366$), grid-normalized GPU Boris-pusher PIC currents $I(b)/I(0)$ track the laminar Lau--Christenson--Chernin~\cite{LauChristensonChernin1993} curve closely across $b \le 0.95$ ($0.985$, $0.956$, $0.907$, $0.869$, $0.816$, $0.777$ at $b = 0.3$, $0.5$, $0.7$, $0.8$, $0.9$, $0.95$; raw unnormalized $\bar{J}/\JCL = 1.021$, $0.991$, $0.940$, $0.901$, $0.846$, $0.806$), remaining strictly below Theorem~\ref{thm:hull_jaffe}(a)'s exact 3D kinetic ceiling $\mathcal{M}(b)$ ($0.991$, $0.974$, $0.944$, $0.924$, $0.896$, $0.877$), dropping sharply to $0.248$ (raw $0.257$) at the marginally insulated threshold $b = 1.00$, and cutting off identically to $I = 0.0000$ for $b = 1.10$ and $1.20$ with $> 2.5\times 10^5$ cycloidal trapped electrons confined near the cathode. Targeted refinement (Suite~A7) at the two raw-exceeding crossed-field points confirms monotonic convergence toward $\le \mathcal{M}(b)$: at $b = 0.30$, raw $\bar{J}/\JCL$ drops from $1.0211$ ($n_x = 96$) to $1.0082 \pm 0.0001$ ($n_x = 192$, normalized $0.9854 \le 0.9908$); at $b = 0.50$, raw $\bar{J}/\JCL$ drops from $0.9912$ ($n_x = 96$) to $0.9796 \pm 0.0001$ ($n_x = 192$) and $0.9761 \pm 0.0001$ ($n_x = 256$, normalized $0.9577 \le 0.9735$, with $192 \to 256$ Richardson extrapolation $0.9595 \le 0.9735$). In the four monoenergetic injected-beam PIC runs ($V_0/V \in \{0.05, 0.25, 0.50, 1.00\}$, Figure~\ref{fig:hull}(b)), self-consistent dynamic virtual cathodes form with $31\%\text{--}41\%$ relative RMS current oscillations ($\partial_t\phi \ne 0$) and instantaneous potential minima $\phi_{\min}/V = -0.071$, $-0.346$, $-0.679$, $-1.331$ (dipping below $-V_0/V$ during transient virtual-cathode reflection bursts). Because these runs violate the steady-state ($\partial_t\phi = 0$) hypothesis, they illustrate unsteady virtual-cathode dynamics outside Theorem~\ref{thm:hull_jaffe}(b) rather than testing the steady theorem directly; nonetheless, their time-averaged transmitted currents $\bar{J}/\JCL = 1.453$, $2.513$, $3.785$, $6.982$ remain well below both exact 1D Jaff\'e ($1.945$, $4.236$, $7.210$, $14.071$) and Theorem~\ref{thm:hull_jaffe}(b)'s unconditional steady 3D optimized ceiling ($2.040$, $4.499$, $7.685$, $15.029$, numerically within $7.0\%$ of 1D Jaff\'e across $V_0/V \in [0,\infty]$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_relativistic_darht.pdf}
+\caption{Relativistic space-charge law (Theorem~\ref{thm:relativistic}) and LANL DARHT Axis-I experimental data. (a)~Unconditional 3D planar relativistic ceiling $I_{\mathrm{rel}}^{\mathrm{3D}}(\psi_V)$ continuously bridging non-relativistic $4/9$ to ultra-relativistic $2\psi_V$ within $\le 1.255\times$ of exact 1D Jory--Trivelpiece~\cite{JoryTrivelpiece1969}, tested by grid-normalized electrostatic relativistic 2D3V GPU PIC. (b)~Four experimental DARHT Axis-I injector shots~\cite{Moir2020}: measured beam currents surpass the 1D Jory--Trivelpiece patch limit by $2.38\times$ to $2.45\times$ due to 3D finite-patch fringing, while remaining at $53.9\%\text{--}54.7\%$ of our combined 3D finite-disk relativistic estimate (the nominal Kallas point in Table~\ref{tab:darht} sits at $54.9\%$).}
+\label{fig:rel}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_crossed_field_and_jaffe.pdf}
+\caption{Verification of Theorem~\ref{thm:hull_jaffe}. (a)~Crossed-field magnetic insulation: grid-normalized 2D3V GPU Boris-pusher PIC currents $I(b)/I(0)$ track Lau--Christenson--Chernin~\cite{LauChristensonChernin1993}, obey Theorem~\ref{thm:hull_jaffe}(a)'s exact 3D kinetic ceiling $\mathcal{M}(b)$ for $b \le 1$, and vanish identically for $b > 1$. (b)~Monoenergetic injected beams with dynamically oscillating virtual cathodes: time-averaged 2D3V GPU PIC currents lie cleanly below exact 1D Jaff\'e~\cite{Jaffe1944} and Theorem~\ref{thm:hull_jaffe}(b)'s unconditional steady closed-form ($1369/1440$) and optimized ($\le 1.070\,I_{\mathrm{Jaff\acute{e}}}$) 3D ceilings.}
+\label{fig:hull}
+\end{figure}
+
+\subsection{Published Real Experimental Devices and Physical Regime Boundaries}
+\label{sec:num-devices}
+
+\paragraph{LANL DARHT Axis-I 3.8~MV Relativistic Electron Injector (\emph{estimate}).}
+The Dual-Axis Radiographic Hydrodynamic Test (DARHT) Axis-I linear induction accelerator injector at Los Alamos National Laboratory operates a flat recessed $2$-inch ($r_c = 2.54\;\mathrm{cm}$) black-velvet emitting cathode mounted inside a $R_{\mathrm{shroud}} = 30\;\mathrm{cm}$ focusing shroud across a fixed anode--cathode gap $d_{AK} = 17.54\;\mathrm{cm}$ inside a grounded $R_{\mathrm{tank}} = 84\;\mathrm{cm}$ chamber~\cite{Kallas2017,Moir2020} (corroborated at the sister EPURE Axis-1 facility~\cite{Plewa2018}). Table~\ref{tab:darht} evaluates all four published 2019 voltage-scan shots from Moir et~al.~\cite{Moir2020} (Table~2, report p.~7) plus the nominal $3.80\;\mathrm{MV}$, $1.85\;\mathrm{kA}$ point from Kallas~\cite{Kallas2017}. Because the emitting disk is compact ($a/d_{AK} = 0.1448$), every measured shot surpasses the 1D relativistic Jory--Trivelpiece current over the cathode area by $2.38\times$ to $2.45\times$---a direct real-world demonstration of 3D finite-patch enhancement. Combining our continuum-certified 3D disk Bessel-$\frac{1}{6}$ upper bound $\mathcal{C}_{1/6}^{\mathrm{cert}}(0.1448) = 3.6399$ with Theorem~\ref{thm:relativistic}(b)'s planar relativistic ceiling yields a 3D finite-disk \emph{estimate} of $2.62\text{--}3.42\;\mathrm{kA}$ (explicitly noting its two idealizations: this heuristic product applies a non-relativistic $p = 1/2$, strictly collimated $B_z \to \infty$ Theorem~\ref{thm:patch} patch-enhancement factor to an uncollimated relativistic injector with $p_* \approx 0.30\text{--}0.33$; measured shots sit cleanly at $53.9\%\text{--}54.9\%$ of this estimate, Figure~\ref{fig:rel}(b), reflecting the $2.5\;\mathrm{mm}$ flat cathode recess and focusing-shroud shaping). Evaluating Theorem~\ref{thm:relativistic}(a) numerically on an idealized axisymmetric shroud-to-anode chamber model (with a zero-thickness shroud lip at $r = 30\;\mathrm{cm}$ and a homogeneous Neumann boundary condition on the upstream plane $z = 0$ for $r \in [30, 84]\;\mathrm{cm}$, yielding $\Cvac = 22.63\;\mathrm{pF}$ on a $169\times 71$ finite-volume grid) gives an unconverged discrete chamber \emph{estimate} of $298.5\text{--}385.2\;\mathrm{kA}$: because the idealized zero-thickness shroud lip produces a continuum $\rho^{-1/2}$ field singularity, finite-volume grid maxima underestimate the continuum $M(t)$ and the discrete ceiling rises monotonically with mesh refinement (at $3.80\;\mathrm{MV}$, $\Cvac$ converges within $0.4\%$ [$22.63 \to 22.54\;\mathrm{pF}$] while the discrete coarea estimate rises from $379.9$ to $432.5\;\mathrm{kA}$ on a $337\times 141$ mesh; for reference, an idealized planar shroud of area $\pi R_{\mathrm{shroud}}^2$ has exact Theorem~\ref{thm:relativistic}(b) ceiling $100.2\text{--}131.1\;\mathrm{kA}$).
+
+To compare Theorem~\ref{thm:relativistic}(b) quantitatively against Creedon's~\cite{Creedon1975} analytical thin-gap parapotential model $I_{\mathrm{pp}} = \frac{I_0}{2}(R/d)\gamma\operatorname{arccosh}\gamma$ ($I_0 = 17.045\;\mathrm{kA}$) on wide planar circular diodes ($R/d \in \{5, 10, 20\}$, $\psi_V \in \{1, 3, 7.436, 10, 20\}$): self-magnetic pinching occurs only once the unpinched space-charge current exceeds the pinch current ($I_{\mathrm{pp}} < \IJT^{\mathrm{1D}}$), so $I_{\mathrm{pp}} < \IJT^{\mathrm{1D}} \le I_{\mathrm{rel}}^{\mathrm{3D}}$ already holds identically throughout the pinched regime. At $R/d = 5$, $I_{\mathrm{pp}}/\IJT^{\mathrm{1D}} \in [1.116, 1.838] > 1$ (unpinched), whereas across the genuinely pinched wide-diode set ($R/d \in \{10, 20\}$, all $\psi_V \ge 1$), Creedon's model gives $I_{\mathrm{pp}}/I_{\mathrm{rel}}^{\mathrm{3D}} \in [0.224, 0.861]$, illustrating quantitatively how deeply pinched relativistic flows sit below Theorem~\ref{thm:relativistic}(b).
+
+\begin{table}[t]
+\centering
+\caption{LANL DARHT Axis-I relativistic electron injector measurements~\cite{Kallas2017,Moir2020} ($d_{AK} = 17.54\;\mathrm{cm}$, $r_c = 2.54\;\mathrm{cm}$, $a/d_{AK} = 0.1448$, continuum-certified $\mathcal{C}_{1/6}^{\mathrm{cert}} = 3.6399$; both 3D columns classified as \emph{estimate}). Real shots exceed 1D Jory--Trivelpiece over the emitting patch by $2.38\times\text{--}2.45\times$, sit at $53.9\%\text{--}54.9\%$ of the heuristic 3D finite-disk relativistic estimate ($\mathcal{C}_{1/6}^{\mathrm{cert}} I_{\mathrm{rel}}^{\mathrm{3D}}$, which pairs a non-relativistic $p=1/2$, strictly collimated $B_z\to\infty$ Theorem~\ref{thm:patch} factor with planar relativistic Theorem~\ref{thm:relativistic}(b) at $p_*\approx 0.30\text{--}0.33$), and lie far below the unconverged discrete axisymmetric chamber estimate ($I_{\mathrm{chamber}}^{\mathrm{est}}$, $169\times 71$ grid with zero-thickness shroud lip and Neumann $z=0$ wall on $r\in[30,84]\;\mathrm{cm}$; rises with mesh refinement, see text).}
+\label{tab:darht}
+\small
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Shot & $V$ & $\psi_V$ & $I_{\mathrm{exp}}$ & $I_{\mathrm{JT}}^{\mathrm{1D}}$ & $I_{\mathrm{exp}}/I_{\mathrm{JT}}^{\mathrm{1D}}$ & $p_*$ & $I_{\mathrm{3D,disk}}^{\mathrm{est}}$ & $I_{\mathrm{exp}}/I_{\mathrm{3D,disk}}^{\mathrm{est}}$ & $I_{\mathrm{chamber}}^{\mathrm{est}}$ \\
+ & (MV) & & (kA) & (kA) & & & (kA) & & (kA) \\
+\midrule
+30575~\cite{Moir2020} & $3.135$ & $6.135$ & $1.41$ & $0.592$ & $2.383$ & $0.332$ & $2.615$ & $0.539$ & $298.5$ \\
+30580~\cite{Moir2020} & $3.365$ & $6.585$ & $1.56$ & $0.647$ & $2.411$ & $0.322$ & $2.873$ & $0.543$ & $326.4$ \\
+30590~\cite{Moir2020} & $3.622$ & $7.088$ & $1.72$ & $0.710$ & $2.423$ & $0.311$ & $3.165$ & $0.543$ & $357.9$ \\
+30591~\cite{Moir2020} & $3.843$ & $7.521$ & $1.87$ & $0.765$ & $2.446$ & $0.302$ & $3.420$ & $0.547$ & $385.2$ \\
+Nominal~\cite{Kallas2017} & $3.800$ & $7.436$ & $1.85$ & $0.754$ & $2.454$ & $0.304$ & $3.370$ & $0.549$ & $379.9$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{NASA NSTAR (30~cm) and NEXT (40~cm) Gridded Xenon Ion Thrusters (\emph{estimate}).}
+Gridded electrostatic ion thrusters extract $\mathrm{Xe}^+$ beams through thousands of circular two-grid apertures whose perveance limit is governed by non-relativistic 3D space charge~\cite{GoebelKatz2008}. Table~\ref{tab:nasa} evaluates published operating points and interelectrode gaps for NASA's NSTAR thruster (\texttt{TH0}, \texttt{TH8}, \texttt{TH15}; $d_s = 1.91\;\mathrm{mm}$, $t_s = 0.38\;\mathrm{mm}$, $d_a = 1.14\;\mathrm{mm}$, $t_a = 0.51\;\mathrm{mm}$, $l_{g,\mathrm{cold}} = 0.66\;\mathrm{mm}$, directly measured hot gaps $l_{\mathrm{hot}}$ and perveance voltages $V_{T,\mathrm{perv}}$, active beam diameter $28.6\;\mathrm{cm}$, $\sim 15{,}197$ apertures)~\cite{Patterson1999,DiazSoulas2006} and NEXT prototype model (\texttt{TL40}; shared screen-grid diameter $d_s = 1.91\;\mathrm{mm}$, thickness $t_s = 0.38\;\mathrm{mm}$, and pitch $2.21\;\mathrm{mm}$ [$67\%$ open area], accelerator $d_a = 1.27\;\mathrm{mm}$, $t_a = 0.765\;\mathrm{mm}$, $l_{g,\mathrm{cold}} = 0.71\;\mathrm{mm}$, active beam diameter $36.0\;\mathrm{cm}$, $\sim 24{,}078$ apertures~\cite{Soulas2004,SoulasShastry2017}; $l_{\mathrm{hot}} \approx 0.35\;\mathrm{mm}$ and $V_{T,\mathrm{perv}} \approx 1240\;\mathrm{V}$ read from Figs.~8 and~46 of~\cite{Herman2010}, consistent with NSTAR thermal-deflection scaling)~\cite{Soulas2004,Herman2010,SoulasShastry2017}. We solve the axisymmetric 3D single-aperture unit-cell Laplace problem on a cylindrical cell of radius $R_{\mathrm{cell}} = 1.160\;\mathrm{mm}$ (matching the $2.21\;\mathrm{mm}$ hexagonal pitch) with insulated outer boundary $\partial_r h = 0$, flat Dirichlet boundaries $h = 0$ on the upstream screen plane ($z = 0$) and screen metal, and $h = 1$ on the accelerator metal and downstream exit plane ($z = z_{\max}$), using a fine $117\times 181$ finite-volume grid with exact analytical bin antiderivative in Theorem~\ref{thm:curved}(a) (a $59\times 91$ mesh check confirms unit-cell capacitance converges to $0.1\%\text{--}1.1\%$ [$47.05$ vs.\ $46.52\;\mathrm{fF}$ for NSTAR; $43.33$ vs.\ $43.38\;\mathrm{fF}$ for NEXT], while sharper resolution of the idealized $90^\circ$ metal aperture lips increases the conservative coarea ceiling by $\sim 25\%$). This provides a 3D \emph{estimate} (explicitly noting two physical deviations from an ideal rigid-metal vacuum diode: the upstream ion emitter is a curved discharge-chamber plasma meniscus rather than a flat metal surface, and radial plasma density peaking makes center beamlets carry $\sim 2\times$ the thruster average). Across all four operating points, measured beam currents ($0.51\text{--}3.52\;\mathrm{A}$) sit at $3.4\%\text{--}5.8\%$ of the nominal-voltage cold-gap 3D coarea ceiling and $5.0\%\text{--}9.1\%$ at $V_{T,\mathrm{perv}}$. Thermal grid shrinkage \emph{increases} the rigid-diode 3D space-charge ceiling (to $18.3\text{--}117.4\;\mathrm{A}$ at hot gap and $V_{T,\mathrm{perv}}$), while plasma-sheath meniscus standoff, $\sim 2\times$ radial peaking, and optics defocusing govern the practical accelerator-impingement limit (cf.\ effective-sheath-length estimates~\cite{GoebelKatz2008} $I_{\mathrm{GK}} = 1.96\text{--}9.83\;\mathrm{A}$).
+
+\begin{table}[t]
+\centering
+\caption{NASA NSTAR~\cite{Patterson1999,DiazSoulas2006} and NEXT~\cite{Soulas2004,Herman2010,SoulasShastry2017} gridded $\mathrm{Xe}^+$ ion-thruster benchmarks (classified as \emph{estimate}: unconverged discrete 3D axisymmetric unit-cell Theorem~\ref{thm:curved}(a) coarea estimate on a $117\times 181$ grid, $R_{\mathrm{cell}} = 1.160\;\mathrm{mm}$, rising $\sim 25\%$ on one mesh doubling due to the idealized $90^\circ$ metal aperture lips; NSTAR values verbatim from Tables~1--3 of~\cite{DiazSoulas2006}, while asterisk denotes NEXT values read from Figs.~8 and~46 of~\cite{Herman2010}). All operating points sit well below nominal ($V_T$), cold perveance ($V_{T,\mathrm{perv}}$), and hot perveance 3D coarea estimates.}
+\label{tab:nasa}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Thruster / Level & $V_T$ & $V_{T,\mathrm{perv}}$ & $l_{\mathrm{cold}}$ ($l_{\mathrm{hot}}$) & $I_b$ & $I_{\mathrm{GK}}^{\mathrm{hot,perv}}$ & $I_{\mathrm{3D}}^{\mathrm{cold,nom}}$ & $I_{\mathrm{3D}}^{\mathrm{cold,perv}}$ & $I_{\mathrm{3D}}^{\mathrm{hot,perv}}$ & $I_b/I_{\mathrm{3D}}^{\mathrm{cold,perv}}$ \\
+ & (V) & (V) & (mm) & (A) & (A) & (A) & (A) & (A) & \\
+\midrule
+NSTAR TH0 & $800$ & $620$ & $0.66$ ($0.46$) & $0.51$ & $1.96$ & $14.88$ & $10.15$ & $18.34$ & $0.0502$ \\
+NSTAR TH8 & $1280$ & $820$ & $0.66$ ($0.31$) & $1.10$ & $3.47$ & $30.11$ & $15.44$ & $50.03$ & $0.0712$ \\
+NSTAR TH15 & $1280$ & $980$ & $0.66$ ($0.30$) & $1.76$ & $4.58$ & $30.11$ & $20.17$ & $67.78$ & $0.0872$ \\
+NEXT TL40 & $2010$ & $1240^*$ & $0.71$ ($0.35^*$) & $3.52$ & $9.83$ & $79.78$ & $38.66$ & $117.44$ & $0.0911$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Metallic nanogap diodes: classical-to-quantum boundary (\emph{scale}).}
+At the low-voltage, nanoscale end of the parameter space, Bhattacharjee and Chowdhury~\cite{BhattacharjeeChowdhury2009} measured vacuum electron transport across $30\text{--}70\;\mathrm{nm}$ metallic nanogaps at $5\text{--}15\;\mathrm{V}$, observing a crossover from Fowler--Nordheim field emission into space-charge-limited transport and the quantum Child--Langmuir ($V^{1/2}$) regime as the electron de~Broglie wavelength becomes comparable to the gap spacing. This dataset marks the exact physical \emph{scale} boundary where classical Vlasov--Poisson transport ceases to apply and quantum tunneling / exchange-correlation effects enter.
+
+
+\section{Scope Boundaries, Counterexamples, and Open Questions}
+\label{sec:scope}
+
+Relaxing the steady-state, unipolarity, energy-cap, insulated-sidewall, or crossed-field canonical-momentum ($p_y$) hypotheses admits explicit physical or mathematical counterexamples, while the remaining hypotheses mark exact boundaries of our proofs:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{Unsteady / time-periodic flows:} All five theorems assume steady fields ($\partial_t\phi = 0$, $\partial_t\bB = \mathbf{0}$). When $\partial_t\phi \ne 0$, time-varying electric fields can pump particle kinetic energy above $e\phi(\bx,t)$ and displacement current $\epsz\partial_t\bE$ enters charge continuity. Caflisch and Rosin~\cite{CaflischRosin2012} constructed time-varying 1D diode solutions whose time-averaged current exceeds the adiabatic time-average of the steady space-charge limit (see also the transient short-pulse regime~\cite{GriswoldFischWurtele2010}).
+\item \textbf{Bipolar (electron--ion) flows and energy-exchanging collisions:} All five theorems assume a unipolar charge density ($\Delta\phi \ge 0$) and the per-particle energy cap (H3). If an oppositely charged mobile or trapped background species is present, $\Delta\phi = (e/\epsz)(n_e - n_i)$ can vanish identically in a quasineutral plasma ($n_i(\bx) \equiv n_e(\bx) = J/(e\sqrt{2e\phi(\bx)/m})$ with linear potential $\phi = V z/d$ and steady $\nabla\cdot\bJ = 0$), allowing arbitrarily large electron current $I = J A \to \infty$ as $J \to \infty$. Likewise, while energy-non-increasing dissipative or radiative processes (such as inelastic drag against cold neutrals) preserve (H3), elastic electron--electron collisions can transfer energy from one particle to another and upscatter individual particles above $\mathcal{E}_{\mathrm{kin}} = e\phi + E_0$, violating (H3).
+\item \textbf{Re-entrant insulated sidewalls ($\Gamma_N$) in coarea ceilings:} Proposition~\ref{prop:master} holds on arbitrary bounded connected Lipschitz domains, and Theorems~\ref{thm:planar}, \ref{thm:curved}(b), \ref{thm:relativistic}(b), and~\ref{thm:hull_jaffe}(b) require no extra regularity condition on $\Gamma_N$ on their respective planar, spherical, or coaxial domains (up to $R_{\mathrm{conj}}$ for diverging cylinders). By contrast, the equipotential coarea ceilings of Theorems~\ref{thm:curved}(a) and~\ref{thm:relativistic}(a) require $|\nabla h| \in L^\infty_{\mathrm{loc}}(\overline{\Omega}\setminus(\overline{\Gamma_0}\cup\overline{\Gamma_1}))$ (e.g., $\Gamma_N = \emptyset$, or locally $C^{1,\alpha}$ or convex $\Gamma_N$). When $\Gamma_N$ contains a re-entrant edge (e.g., interior angle $3\pi/2$) meeting interior level sets $\Sigma_t$, the harmonic gradient diverges as $|\nabla h| \sim \rho^{-1/3} \to \infty$ along $\overline{\Sigma_t}\cap\Gamma_N$, which can render $M(t) = +\infty$ on a set of full measure and make the coarea denominator vanish. Arbitrary sharp tips, knife edges, and re-entrant corners on the \emph{electrodes} $\Gamma_0$ and $\Gamma_1$ remain strictly bounded when $\Gamma_N = \emptyset$ or smooth/convex.
+\item \textbf{Uncollimated or unbounded-potential finite patches in an infinite planar gap:} Theorem~\ref{thm:patch} requires both a far-field boundedness condition (or two-sided sub-threshold growth $\sup_{|\bx_\perp|=R}|\phi(\bx_\perp,\cdot)| = O(e^{\gamma R/d})$ for some $\gamma < \pi$) as $|\bx_\perp| \to \infty$---without which growing slab harmonic modes $\phi_{\mathrm{vac}} = V z/d \pm M I_0(\pi|\bx_\perp|/d)\sin(\pi z/d)$ violate $0 \le \phi \le V$ and outgrow $W_\rho$'s decay rate $j_{1/6,1}/d < \pi/d$---and strictly axial current supported on $S_0\times(0,d)$ ($B_z \to \infty$). In an unbounded planar gap with $\bB = \mathbf{0}$, lateral space-charge expansion carries current outside the exponential decay zone ($\sim 0.3763\,d$) of $W_\rho$; in any finite chamber $\Omega$, Theorems~\ref{thm:planar} and~\ref{thm:curved} apply directly without collimation.
+\item \textbf{Crossed-field $y$-translation invariance, self-magnetic fields, and $p_y$-scattering:} While Theorems~\ref{thm:planar}, \ref{thm:curved}, \ref{thm:relativistic}, and~\ref{thm:hull_jaffe}(b) (under their stated geometric hypotheses) remain valid under arbitrary 3D symmetry breaking, self-consistent static $\bB_{\mathrm{self}}(\bx)$, and energy-non-increasing dissipative processes, the stricter $B_0$-dependent ceiling $\mathcal{M}(b) < 1$ and Hull cutoff $I = 0$ ($b > 1$) in Theorem~\ref{thm:hull_jaffe}(a) require collisionless, $y$-translation-invariant dynamics ($\partial_y\phi = 0$), a strictly uniform external field with negligible self-magnetic field ($\bB_{\mathrm{self}} = \mathbf{0}$, so $A_y = B_0 x$), and cathode-originating particles ($p_y = 0$). Finite $\bB_{\mathrm{self}}$, collisions, or steady symmetry breaking ($\partial_y\phi \ne 0$) scatter $p_y$ and can permit leakage above the vacuum Hull field $B_H$ (while still obeying Theorem~\ref{thm:planar}, $I \le \ICL$, provided the flow remains steady, cold, and satisfies (H3)); time-dependent diocotron spokes violate $\partial_t\phi = 0$ and fall under Item~1, while magnetic-mirror enhancement proposals above $\JCL$ rely on nonzero initial perpendicular kinetic energy ($E_0 > 0$, governed by Theorem~\ref{thm:hull_jaffe}(b)) rather than contradicting cold-emission Theorem~\ref{thm:planar}.
+\item \textbf{Diverging coaxial cylinders beyond the singular Sturm conjugate point:} In Theorem~\ref{thm:curved}(b), exact $1.000$ 3D Langmuir--Blodgett optimality is proved for all concentric spheres, all converging coaxial cylinders, and diverging coaxial cylinders with $1 < r_1/r_0 \le R_{\mathrm{conj}} \approx 333.3773$, where $R_{\mathrm{conj}}$ is the first positive zero of the principal linearized solution $y_{\mathrm{sub}}$ (extending more than eightfold beyond the scaling-eigenfunction zero $R_{\mathrm{crit}} \approx 41.5374$). Beyond $R_{\mathrm{conj}}$, every solution of~\eqref{eq:lb-lin} vanishing at $r_1$ changes sign inside $(r_0, r_1)$ by singular Sturm separation, so the quadratic Sturm--Picone weight loses positivity; Theorem~\ref{thm:curved}(a) continues to provide a finite unconditional bound for all $r_1/r_0 \in (1,\infty)$.
+\end{enumerate}
+
+Four sharply posed mathematical problems remain open:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \textbf{Open Question 4.1 (Diverging coaxial cylinders beyond $R_{\mathrm{conj}} \approx 333.38$):} Does the exact 1D radial Langmuir--Blodgett current $\ILB^{\mathrm{cyl}}(r_0,r_1)$ remain the sharp 3D kinetic upper bound for diverging coaxial cylinders when $r_1/r_0 > R_{\mathrm{conj}} \approx 333.3773$, or can a non-axisymmetric 3D kinetic flow surpass $\ILB^{\mathrm{cyl}}$ once the true singular Sturm conjugate point is crossed?
+\item \textbf{Open Question 4.2 (Exact 3D relativistic constant at intermediate voltages):} Theorem~\ref{thm:relativistic}(b) matches the exact 1D Jory--Trivelpiece limit at both $\psi_V \to 0^+$ ($4/9$) and $\psi_V \to \infty$ ($2$), with at most a $25.5\%$ gap (numerically maximized at $1.25403\times$ near $\psi_V \approx 16.17$). Does a non-quadratic or convex-dual 3D functional close this gap to $1.000$ across all $\psi_V \in (0,\infty)$ for arbitrary 3D steady Vlasov--Maxwell beams?
+\item \textbf{Open Question 4.3 (Sharp 3D Bursian--Jaff\'e constant and $\Delta > 0$ periodic sheets):} Theorem~\ref{thm:hull_jaffe}(b) proves an unconditional 3D planar injected-beam ceiling numerically verified within $7.0\%$ of the exact 1D Bursian--Jaff\'e limit without virtual-cathode hypotheses (and within $2.2\%$ at $\Delta = E_0/(eV) = 10^{-3}$). Is the exact 1D Bursian--Jaff\'e constant $1.000$ (e.g., $8\ICL(V_0)$ at $V = 0$, and the exact $\Delta > 0$ periodic-sheet conjecture of~\cite{CherninLiLau2024}) attained as the sharp 3D kinetic supremum, or can 3D virtual-cathode corrugations surpass it?
+\item \textbf{Open Question 4.4 (Uncollimated 3D finite-patch ceiling at $\bB = \mathbf{0}$):} For an isolated circular emitting patch of radius $a$ embedded in an infinite grounded cathode plane opposite a parallel anode at distance $d$ with $\bB = \mathbf{0}$, what is the sharp universal upper bound on total current $I(a,d)$ accounting for self-consistent lateral beam spreading?
+\end{itemize}
+
+
+\appendix
+
+\section{Weak Boundary Regularization and Numerical Methodology}
+\label{app:methods}
+
+\subsection{Weak Cutoff Justification on Nonsmooth Lipschitz Boundaries}
+\label{app:weak-cutoff}
+
+In Step~3 of Proposition~\ref{prop:master}, when $\partial\Omega$ contains sharp tips, knife edges, or re-entrant corners, the pointwise normal derivative $\partial_n\phi|_{\Gamma_0}$ need not exist classically. Here we verify rigorously that the cathode boundary term still has the required non-positive sign in the weak $H^1(\Omega)$ formulation.
+
+Fix $\eps > 0$, $\delta > 0$, and $p \in [0, 1)$, and let $\chi_\tau(t) := \min(t/\tau, 1)$ and $\tilde{\chi}_\sigma(t) := \min((1-t)/\sigma, 1)$ for $\tau, \sigma \in (0, 1/2)$ with $\tau + \sigma < 1$. Then $\psi_{\tau,\sigma,\eps} := \chi_\tau(h)\tilde{\chi}_\sigma(h)\,W_\eps \in H^1(\Omega)$ vanishes identically on $\Gamma_0 \cup \Gamma_1$ (and satisfies $\partial_n\psi_{\tau,\sigma,\eps} = 0$ on $\Gamma_N$). Testing the weak equation for $\Delta(U_\delta^2) = (p+1)\phi_\delta^p\Delta\phi + \frac{4p}{p+1}|\nabla U_\delta|^2$ against $\psi_{\tau,\sigma,\eps}$ gives
+\[
+-\int_\Omega \nabla\psi_{\tau,\sigma,\eps}\cdot\nabla(U_\delta^2)\dd V = \int_\Omega \psi_{\tau,\sigma,\eps}\left[(p+1)\phi_\delta^p\Delta\phi + \frac{4p}{p+1}|\nabla U_\delta|^2\right]\dd V.
+\]
+Expanding $\nabla\psi_{\tau,\sigma,\eps} = \chi_\tau(h)\tilde{\chi}_\sigma(h)\nabla W_\eps + \frac{1}{\tau}\mathbf{1}_{\{h<\tau\}}W_\eps\nabla h - \frac{1}{\sigma}\mathbf{1}_{\{h>1-\sigma\}}W_\eps\nabla h$ (noting that $\tilde{\chi}_\sigma \equiv 1$ on $\{h<\tau\}$ and $\chi_\tau \equiv 1$ on $\{h>1-\sigma\}$, while on $\{h > 1-\sigma\}$ we have $0 \le W_\eps(h)/\sigma \le (1-\sigma+\eps)^{-\alpha-1}$, so the third term is bounded by $(1-\sigma+\eps)^{-\alpha-1}\int_{\{h>1-\sigma\}}|\nabla h||\nabla(U_\delta^2)|\dd V \to 0$ as $\sigma \downarrow 0$ by dominated convergence):
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item In the cathode boundary layer $\{h < \tau\}$ (taking regular values $\tau \downarrow 0$), write $W_\eps(h) = W_\eps(0) + (W_\eps(h) - W_\eps(0))$ with $|W_\eps(h) - W_\eps(0)|/\tau \le |w_{p,\eps}'(0)|$ on $\{h < \tau\}$. Since $\Delta h = 0$ and $\partial_n h = 0$ on $\Gamma_N$, for every $U_\delta^2 \in C^0(\overline{\Omega})\cap H^1(\Omega)$ with $U_\delta^2|_{\Gamma_0} = \delta^{p+1}$ and $U_\delta^2 \ge \delta^{p+1}$ in $\Omega$, Green's identity on $\{h < \tau\}$ yields
+\[
+\int_{\{h < \tau\}} \nabla h\cdot\nabla(U_\delta^2)\dd V = \int_{\{h = \tau\}} (U_\delta^2 - \delta^{p+1})|\nabla h|\dd A \ge 0.
+\]
+Dividing by $\tau$ and multiplying by $-W_\eps(0) < 0$ yields a strictly non-positive contribution to $-\int_\Omega \nabla\psi_{\tau,\sigma,\eps}\cdot\nabla(U_\delta^2)\dd V$, while the remainder is bounded by $|w_{p,\eps}'(0)|\int_{\{h<\tau\}}|\nabla h||\nabla(U_\delta^2)|\dd V$, which vanishes as $\tau \downarrow 0$ by dominated convergence since $|\nabla h||\nabla(U_\delta^2)| \in L^1(\Omega)$.
+\item To handle the remaining bulk term $-\int_\Omega \chi_\tau(h)\tilde{\chi}_\sigma(h)\nabla W_\eps\cdot\nabla(U_\delta^2)\dd V$ on arbitrary nonsmooth $\Gamma_1$ without invoking classical $\partial_n h|_{\Gamma_1}$, test $\int_\Omega \nabla h\cdot\nabla\zeta_{\tau,\sigma}\dd V = 0$ against $\zeta_{\tau,\sigma} := \chi_\tau(h)\tilde{\chi}_\sigma(h)\,w_{p,\eps}'(h)\,U_\delta^2 \in H^1_0(\Omega\cup\Gamma_N)$, yielding
+\begin{multline*}
+-\int_\Omega \chi_\tau(h)\tilde{\chi}_\sigma(h)\nabla W_\eps\cdot\nabla(U_\delta^2)\dd V
+= \int_\Omega \chi_\tau(h)\tilde{\chi}_\sigma(h)(\Delta W_\eps)\,U_\delta^2\dd V \\
++ \frac{1}{\tau}\int_{\{h<\tau\}} U_\delta^2\,w_{p,\eps}'(h)|\nabla h|^2\dd V
++ \frac{1}{\sigma}\int_{\{h>1-\sigma\}} \big(-w_{p,\eps}'(h)\big)\,U_\delta^2\,|\nabla h|^2\dd V.
+\end{multline*}
+Testing $\Delta h = 0$ against $h + \tilde{\chi}_\sigma(h) - 1 \in H^1_0(\Omega\cup\Gamma_N)$ yields the exact weak identity $\frac{1}{\sigma}\int_{\{h>1-\sigma\}}|\nabla h|^2\dd V = \int_\Omega|\nabla h|^2\dd V = \Cvac/\epsz$. Since $0 \le \phi \le V$ (Lemma~\ref{lem:kinetic}(i)) implies $U_\delta^2 \le (V+\delta)^{p+1}$ and $-w_{p,\eps}'(h) \le (1-\sigma+\eps)^{-\alpha-1}$ on $\{h > 1-\sigma\}$, the anode-layer term is bounded above by $(1-\sigma+\eps)^{-\alpha-1}(V+\delta)^{p+1}\Cvac/\epsz$, which converges to $(1+\eps)^{-\alpha-1}(V+\delta)^{p+1}\Cvac/\epsz$ as $\sigma \downarrow 0$, while the $\tau$-layer term is $\le 0$ because $w_{p,\eps}'(h) < 0$. (Symmetrically, $\frac{1}{\tau}\int_{\{h<\tau\}}|\nabla h|^2\dd V = \Cvac/\epsz$ handles the cathode term of Step~4 weakly with zero boundary regularity.)
+\end{enumerate}
+Letting $\sigma \downarrow 0$ and then $\tau \downarrow 0$ via monotone convergence on the nonnegative bulk integrals recovers Step~3 of Proposition~\ref{prop:master} for arbitrary bounded Lipschitz domains with zero $C^1$-boundary assumption on $\Gamma_0$, $\Gamma_1$, or $\Gamma_N$.
+
+\subsection{Exact Determination of $R_{\mathrm{crit}}$ and the Singular Conjugate Point $R_{\mathrm{conj}}$}
+\label{app:rcrit}
+
+For diverging coaxial cylinders ($\kappa = 1$, $r_1 > r_0$), introducing the logarithmic variable $s := \ln(r/r_0) \ge 0$ and dimensionless Langmuir--Blodgett potential $\Phi(s)$ satisfying $\Phi''(s) = \frac{4}{9}e^s\Phi(s)^{-1/2}$ with $\Phi(0) = \Phi'(0) = 0$ (Frobenius series $\Phi(s) = s^{4/3}(1 + \frac{2}{15}s + \frac{11}{450}s^2 + \cdots)$) gives Langmuir and Blodgett's~\cite{LangmuirBlodgett1923} standard normalization $I_{\mathrm{LB}}^{\mathrm{cyl}}/L_z = \frac{8\pi}{9}\epsz\sqrt{2e/m}\,V^{3/2}/(r_1 \beta^2(r_1/r_0))$, where $\beta^2(e^s) = e^{-s}\Phi(s)^{3/2}$. The linearized equation~\eqref{eq:lb-lin} becomes
+\[
+y''(s) + \frac{2}{9}e^s\Phi(s)^{-3/2}\,y(s) = 0, \qquad \frac{2}{9}e^s\Phi(s)^{-3/2} = \frac{2}{9}s^{-2}\!\left(1 + \frac{4}{5}s + \cdots\right),
+\]
+which has a regular singular point at $s = 0$ with indicial equation $\rho(\rho - 1) + \frac{2}{9} = 0$ and Frobenius roots $\rho_1 = 1/3$ (non-principal/dominant) and $\rho_2 = 2/3$ (principal/subdominant). The scaling symmetry generates the exact non-principal solution $g(s) := \Phi'(s) - \frac{2}{3}\Phi(s) \sim \frac{4}{3}s^{1/3}$ satisfying $\frac{\dd}{\dd r}(r^{-2/3}\Phi(\ln(r/r_0))) = r^{-5/3}g(\ln(r/r_0))$, whose first positive zero is $s_{\mathrm{crit}} = 3.726594$ ($R_{\mathrm{crit}} = e^{s_{\mathrm{crit}}} = 41.5374$, where $\beta^2$ attains its numerical global maximum $\beta^2_{\max} = 1.09467$). The principal solution $y_{\mathrm{sub}}(s) = s^{2/3}(1 - \frac{2}{15}s + \cdots)$ satisfies the exact constant Wronskian $g(s)y_{\mathrm{sub}}'(s) - g'(s)y_{\mathrm{sub}}(s) \equiv \frac{4}{9}$. By singular Sturm--Liouville disconjugacy theory~\cite{Hartman2002}, the true first conjugate point of $s = 0$ is the first positive zero of $y_{\mathrm{sub}}$, which high-order Runge--Kutta integration from $s_0 = 10^{-7}$ (relative tolerance $10^{-13}$) locates at $s_{\mathrm{conj}} = 5.809275$, i.e., $R_{\mathrm{conj}} = e^{s_{\mathrm{conj}}} = 333.3773$ (with $y_{\mathrm{sub}}(s_{\mathrm{crit}}) = +0.907687 > 0$). For every $s_1 \in (0, s_{\mathrm{conj}})$, $y(s) = y_{\mathrm{sub}}(s_1)g(s) - g(s_1)y_{\mathrm{sub}}(s)$ stays strictly positive on $(0, s_1)$ with $y(s) \sim \frac{4}{3}y_{\mathrm{sub}}(s_1)s^{1/3} > 0$, yielding a strictly positive Sturm--Picone weight $W_{\mathrm{cyl}}(r) = \Phi^{-1/2}y$ throughout $1 < r_1/r_0 < R_{\mathrm{conj}}$.
+
+\subsection{Direct 2D3V Particle-in-Cell Solver and Discrete Cathode Balance}
+\label{app:pic}
+
+To test Theorems~\ref{thm:planar}--\ref{thm:hull_jaffe} directly on fully self-consistent multi-stream kinetic dynamics without steady-fluid closures, we implemented a 64-bit floating-point (\texttt{float64}) 2D3V electrostatic and relativistic particle-in-cell (PIC) solver in dimensionless units $\epsz = e = m = V = d = 1$ (so $\sqrt{2e/m} = \sqrt{2}$ and $\JCL = \frac{4}{9}\sqrt{2} \approx 0.628539$, distinct from Table~\ref{tab:lb}'s $\sqrt{2e/m} = 1$ normalization; in relativistic Suite~A5 we set $\epsz = e = m = c = d = 1$ and $V = \psi_V$) on a uniform Cartesian grid of $n_x \times n_y$ cells over $(x,y) \in [0,d]\times[0,L_y]$, with Dirichlet electrodes at $x = 0$ ($\phi = 0$) and $x = d$ ($\phi = V$) and periodic boundary conditions in $y$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Exact spectral Poisson solver:} At every time step, charge density $\rho$ is deposited via bilinear cloud-in-cell (CIC) weighting, and the discrete 5-point Laplacian is inverted to machine precision using a 1D Fast Fourier Transform (FFT) along the periodic $y$ direction coupled with a Type-I Discrete Sine Transform (DST-I) along $x$.
+\item \emph{Particle pusher:} Particles advance under the full 3D velocity (or relativistic proper-velocity $\mathbf{u} = \gamma\bv$) Boris pusher with bilinear electric-field interpolation, supporting arbitrary static magnetic fields $\bB = (B_x, 0, B_z)$ (axial collimation, transverse crossed fields, and oblique fields).
+\item \emph{Cold space-charge-limited cathode emission and averaging:} For cold emission ($E_0 = 0$), new macroparticles ($6$ per emitting cell per step, fixed random seed $42$) are injected across the emitting cathode cells inside $x \in [0, 0.04\,\Delta x]$ with negligible launch speed ($v_{\mathrm{inj}} = 10^{-5}$) and an under-relaxation factor of $0.65$ to enforce the discrete Gauss balance $\phi_{1,j}/\Delta x = \int_0^{\Delta x}(1 - x/\Delta x)\,n(x,y_j)\dd x$, which satisfies the exact analytical Child--Langmuir identity $\int_0^{\Delta x}(1 - x/\Delta x)\,\frac{4}{9}x^{-2/3}\dd x = \Delta x^{1/3} = \phi_{\mathrm{CL}}(\Delta x)/\Delta x$ identically for every $\Delta x > 0$. Full grid, time-step, run-length, and averaging parameters for all seven PIC suites ($48$ runs total) are listed in Table~\ref{tab:pic-params}. Because finite-cell CIC deposition across the singular cold-cathode boundary layer ($\phi(x) \propto x^{4/3}$, $\phi''(x) \propto x^{-2/3}$) introduces an $O(\Delta x^{2/3})$ near-cathode discretization bias (yielding raw $\bar{J}/\JCL = 1.04802, 1.03679, 1.03030, 1.02316 \pm 0.00013, 1.01920 \pm 0.00008$ across five grids $n_x = 64, 96, 128, 192, 256$, fitting $\Delta x^{2/3}$ to intercept $1.00018$ with RMSE $4.5\times 10^{-5}$, $7.6\times$ lower than $\Delta x^{1/2}$), we report both grid-normalized and raw PIC currents explicitly in Section~\ref{sec:numerics} together with targeted $n_x = 192/256$ refinement checks (Suite~A7).
+\item \emph{Injected-beam virtual-cathode emission (Suite A6):} For nonzero monoenergetic injection energy $E_0 = e V_0 > 0$, particles are launched inside $x \in [0, \min(v_{\mathrm{inj}}\Delta t, 0.5\,\Delta x)]$ at fixed velocity $v_{\mathrm{inj}} = \sqrt{2eV_0/m}$ with an excess source current equal to twice the exact 1D Jaff\'e current so that a self-consistent 2D oscillating virtual cathode forms dynamically (producing $31\%\text{--}41\%$ relative RMS current oscillations and transient $\phi_{\min} < -V_0$ dips while reflecting excess charge back to $x = 0$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Simulation parameters for all 48 \texttt{float64} 2D3V GPU PIC runs (Suites~A1--A7; dimensionless units $\epsz = e = m = V = d = 1$ [Suite~A5: $c = 1, V = \psi_V$], $6$ macroparticles injected per emitting cell per step, fixed seed $42$).}
+\label{tab:pic-params}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Suite & Purpose & Runs & $n_x$ & $n_y$ ($L_y/d$) & $\Delta t$ & Steps & Avg.\ win. \\
+\midrule
+A1 & 5-grid planar conv. & $5$ & $64,96,128,192,256$ & $32$ ($2$) & $0.010\text{--}0.003$ & $2200\text{--}6400$ & $600\text{--}1600$ \\
+A2 & Periodic patches (Thm~\ref{thm:planar}) & $10$ & $96$ & $64$ ($2$); $128$ ($4$) & $0.008$ & $2600$ & $600$ \\
+A3 & Collimated strips (Thm~\ref{thm:patch}) & $5$ & $96$ & $128$ ($8$) & $0.008$ & $2800$ & $600$ \\
+A4 & Crossed-field Hull (Thm~\ref{thm:hull_jaffe}a) & $10$ & $96$ & $32$ ($2$) & $0.008$ & $3200$ & $800$ \\
+A5 & Relativistic diodes (Thm~\ref{thm:relativistic}) & $9$ & $96$ & $32$ ($2$); $64$ ($2$) & $0.012\text{--}0.006$ & $2000\text{--}2400$ & $600$ \\
+A6 & Injected virtual cath. (Thm~\ref{thm:hull_jaffe}b) & $4$ & $96$ & $32$ ($2$) & $0.006$ & $3000$ & $800$ \\
+A7 & Targeted refinement & $5$ & $192$ ($4$); $256$ ($1$) & $128$ ($8$); $32$ ($2$) & $0.003\text{--}0.006$ & $4400\text{--}6800$ & $1000\text{--}1600$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Truncation-Free Modified-Bessel-$\frac{1}{6}$ Linear-Programming Protocol}
+\label{app:bessel-lp}
+
+For any finite emitting patch $S_0$ (a 2D strip $|x| \le W/2$ or 3D circular disk $r \le a$) in Theorem~\ref{thm:patch}, any nonnegative measure $\rho \ge 0$ whose convolution $K_d * \rho$ exceeds $\frac{1}{2}d^{2/3}$ everywhere on $S_0$ yields a rigorous upper bound $\mathcal{C}_{1/6}(S_0;d) \le M[\rho]/A_0$. To eliminate both point-mass oscillation and high-wavevector truncation error ($k_{\max} = \infty$), we decompose the Fourier symbol~\eqref{eq:bessel-kernel} by analytic singular subtraction, $\widehat{K}_d(k) = C_\infty k^{-2/3} + \Delta\widehat{K}_d(k)$, where the exact $k \to \infty$ asymptote $C_\infty = 2^{-1/3}\sqrt{\pi}\,\Gamma(1/3)/\Gamma(1/6) \approx 0.677059$ (in units $d = 1$) is integrated analytically to $k_{\max} = \infty$ in real space (yielding an exact $|y - y'|^{-1/3}$ antiderivative for strips and azimuthal Gauss hypergeometric ${}_2F_1(\frac{2}{3},\frac{2}{3};1;q^2)$ integrals with $u^{3/2}$ Gauss--Legendre quadrature for annuli), while the exponentially decaying smooth remainder ($|\Delta\widehat{K}_d(k)| < 10^{-18}$ for $k > 50/d$) is integrated on $k \in [0, 60/d]$ via $k = 60 u^3/d$ ($2401$-point quadrature, with $\widehat{K}_d(k)$ itself evaluated via $z = d t^3$ and exact $I_{1/6}, K_{1/6}$). We expand $\rho$ over smooth cosine-clustered symmetric piecewise-constant strips or concentric annuli ($16\text{--}64$ bins, zero boundary point masses), solve the linear program via HiGHS with one adaptive cutting-plane pass, and perform \emph{continuum inter-grid certification} on every subinterval of an adaptive bin-aligned verification mesh: for strips, exact concavity of the self-bin $|y-y'|^{-1/3}$ antiderivative and exact monotonicity of all exterior/mirror bins bound the singular part analytically at subinterval endpoints; for circular disks, exact monotonicity of the nonnegative ${}_2F_1(\frac{2}{3},\frac{2}{3};1;q^2)$ power series bounds all non-self annuli while the exact analytic H\"older oscillation constant $C_{\mathrm{2D,osc}} = 9\pi(4/3)^{2/3}$ on micro-refined self-annulus subintervals bounds the singular self-term; and the smooth remainder is lower-bounded across every subinterval of half-width $\delta$ by $-L_{\mathrm{smooth}}\,\delta$ using its global Lipschitz constant $L_{\mathrm{smooth}}$. Rescaling $\rho \mapsto \rho / \min_{\mathrm{cont}}\!\big((K_d*\rho)/(\frac{1}{2}d^{2/3})\big)$ certifies $(K_d*\rho)(\bx_\perp) \ge \frac{1}{2}d^{2/3}$ at every continuum point $\bx_\perp \in S_0$ up to standard IEEE-754 \texttt{float64} quadrature and rounding precision (the $< 0.81\%$ slack quoted in Table~\ref{tab:bessel} is this inter-grid rescaling factor, not the full gap to the infimum $\mathcal{C}_{1/6}$; independent $k_{\max} = 2000/d$ Fourier cross-checks match to $< 10^{-4}$).
+
+\subsection{Positivity of Spectral Coefficients for the 1D Strip Kernel ($m_{\mathrm{s}} = 1/j_{1/6,1}$)}
+\label{app:ms-proof}
+
+In Corollary~\ref{cor:patch-scaling}(i), expanding $-\partial_z(z^{4/3}\partial_z)$ on $L^2((0,1), z^{4/3}\dd z)$ in orthonormal eigenfunctions $\phi_n(z) = C_n z^{-1/6}J_{1/6}(\lambda_n z)$ ($\lambda_n = j_{1/6,n}$, $C_n > 0$) gives
+\[
+K_d^{\mathrm{1D}}(u) = d^{-1/3}\sum_{n=1}^\infty c_n e^{-\lambda_n|u|/d} \quad (u \ne 0), \qquad c_n = \frac{\phi_n(0)}{6\lambda_n}\int_0^1 \phi_n(z)\dd z.
+\]
+Since $\phi_n(0) > 0$, $\sgn(c_n) = \sgn(I_n)$, where $I_n := \int_0^{\lambda_n} v(t)\dd t$ and $v(t) := t^{-1/6}J_{1/6}(t)$ satisfies $v'' + \frac{4}{3t}v' + v = 0$, $v(0) > 0$, $v'(0) = 0$, with positive zeros $z_m = j_{1/6,m}$ ($z_1 \approx 2.6575$). Write $I_n = \sum_{m=1}^n (-1)^{m-1} A_m$, where $A_m := \int_{z_{m-1}}^{z_m}|v(t)|\dd t$ ($z_0 := 0$). We prove $A_1 > A_2 > A_3 > \cdots$, which forces $I_n > 0$ and $c_n > 0$ for every $n \ge 1$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+\item Set $u(t) := t^{2/3}v(t) = t^{1/2}J_{1/6}(t)$, which satisfies $u'' + p(t)u = 0$ with $p(t) := 1 + \frac{2}{9t^2}$ ($p'(t) < 0$). Because $(u'^2 + p u^2)' = p' u^2 < 0$, the values $|u'(z_m)| = z_m^{2/3}|v'(z_m)|$ are strictly decreasing in $m$. Moreover, on $[z_1,\infty)$ ($z_1 > 2.65$), $p(t) \le 1 + \frac{2}{9(2.65)^2} < (\pi/3)^2$, so Sturm comparison against $w'' + (\pi/3)^2 w = 0$ gives $z_k - z_{k-1} > 3$ for all $k \ge 2$.
+\item For $m \ge 2$, integrating $v = -v'' - \frac{4}{3t}v'$ over $(z_{m-1}, z_m)$ (where $v$ has constant sign and vanishes at both endpoints) and integrating $-\frac{4}{3}\int (v'/t)\dd t = -\frac{4}{3}\int (v/t^2)\dd t$ by parts gives $\int_{z_{m-1}}^{z_m}(1 + \frac{4}{3t^2})|v(t)|\dd t = |v'(z_{m-1})| + |v'(z_m)|$, hence
+\[
+\frac{|v'(z_{m-1})| + |v'(z_m)|}{1 + 4/(3 z_{m-1}^2)} \le A_m \le |v'(z_{m-1})| + |v'(z_m)|.
+\]
+Using $|v'(z_k)| = a_k z_k^{-2/3}$ with $a_{m-1} > a_m > a_{m+1}$, we have $A_m > A_{m+1}$ whenever $z_{m-1}^{-2/3} - z_{m+1}^{-2/3} > \frac{4}{3 z_{m-1}^2}(z_m^{-2/3} + z_{m+1}^{-2/3})$. Since $z_{m+1} > z_m + 3 > z_{m-1} + 6$, Jensen's inequality on convex $t^{-5/3}$ gives $z_{m-1}^{-2/3} - z_{m+1}^{-2/3} > \frac{2}{3}\int_{z_{m-1}}^{z_{m-1}+6} t^{-5/3}\dd t > 4(z_{m-1}+3)^{-5/3}$, while the right-hand side is $< \frac{8}{3 z_{m-1}^2}(z_{m-1}+3)^{-2/3}$; their ratio exceeds $\frac{3 z_{m-1}^2}{2(z_{m-1}+3)} > 1.86 > 1$ for all $z_{m-1} \ge z_1 > 2.65$. Thus $A_m > A_{m+1}$ for all $m \ge 2$.
+\item For $m = 1$, $(t^{4/3}v')' = -t^{4/3}v < 0$ on $(0,z_1)$ gives $v' < 0$ and $0 < v(t) \le v(0)$. Integrating twice yields $v(t) \ge v(0)(1 - \frac{3}{14}t^2) > 0$ on $[0, 2] \subset [0, z_1]$, and substituting this back into $(t^{4/3}v')' = -t^{4/3}v$ gives $-v'(t)/t \ge v(0)(\frac{3}{7} - \frac{9}{182}t^2)$ on $[0,2]$. Integrating $v = -v'' - \frac{4}{3t}v'$ over $(0, z_1)$ then yields
+\[
+A_1 = |v'(z_1)| + \frac{4}{3}\int_0^{z_1}\frac{-v'(t)}{t}\dd t > |v'(z_1)| + \frac{88}{91}v(0).
+\]
+Because $(v^2 + v'^2)' = -\frac{8}{3t}v'^2 < 0$ implies $|v'(z_1)| < v(0)$ and $z_2 > z_1 + 3$, we have $|v'(z_2)| < (z_1/z_2)^{2/3}|v'(z_1)| < (z_1/z_2)^{2/3}v(0) < 0.61\,v(0) < \frac{88}{91}v(0)$, so $A_1 > |v'(z_1)| + |v'(z_2)| \ge A_2$.
+\end{enumerate}
+Hence $A_1 > A_2 > A_3 > \cdots$, proving $I_n > 0$ and $c_n > 0$ for all $n \ge 1$.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begingroup\raggedright
+\bibliographystyle{unsrt}
+\begin{thebibliography}{99}
+\bibitem{Child1911}
+C.~D. Child, ``Discharge from hot CaO,'' \emph{Phys. Rev. (Series I)} \textbf{32}, 492--511 (1911). \href{https://doi.org/10.1103/PhysRevSeriesI.32.492}{doi:10.1103/PhysRevSeriesI.32.492}
+\bibitem{Langmuir1913}
+I.~Langmuir, ``The effect of space charge and residual gases on thermionic currents in high vacuum,'' \emph{Phys. Rev.} \textbf{2}, 450--486 (1913). \href{https://doi.org/10.1103/PhysRev.2.450}{doi:10.1103/PhysRev.2.450}
+\bibitem{LangmuirBlodgett1923}
+I.~Langmuir and K.~B. Blodgett, ``Currents limited by space charge between coaxial cylinders,'' \emph{Phys. Rev.} \textbf{22}, 347--356 (1923). \href{https://doi.org/10.1103/PhysRev.22.347}{doi:10.1103/PhysRev.22.347}
+\bibitem{LangmuirBlodgett1924}
+I.~Langmuir and K.~B. Blodgett, ``Currents limited by space charge between concentric spheres,'' \emph{Phys. Rev.} \textbf{24}, 49--59 (1924). \href{https://doi.org/10.1103/PhysRev.24.49}{doi:10.1103/PhysRev.24.49}
+\bibitem{Bursian1923}
+V.~R. Bursian and V.~I. Pavlov, ``On a particular case of the effect of space charge on the flow of electrons in vacuum,'' \emph{Zh. Russ. Fiz.-Khim. Obshch.} \textbf{55}, 71--80 (1923).
+\bibitem{Jaffe1944}
+G.~Jaff\'e, ``On the currents carried by electrons of uniform initial velocity,'' \emph{Phys. Rev.} \textbf{65}, 91--98 (1944). \href{https://doi.org/10.1103/PhysRev.65.91}{doi:10.1103/PhysRev.65.91}
+\bibitem{JoryTrivelpiece1969}
+H.~R. Jory and A.~W. Trivelpiece, ``Exact relativistic solution for the one-dimensional diode,'' \emph{J. Appl. Phys.} \textbf{40}, 3924--3926 (1969). \href{https://doi.org/10.1063/1.1657117}{doi:10.1063/1.1657117}
+\bibitem{Hull1921}
+A.~W. Hull, ``The effect of a uniform magnetic field on the motion of electrons between coaxial cylinders,'' \emph{Phys. Rev.} \textbf{18}, 31--57 (1921). \href{https://doi.org/10.1103/PhysRev.18.31}{doi:10.1103/PhysRev.18.31}
+\bibitem{LauChristensonChernin1993}
+Y.~Y. Lau, P.~J. Christenson, and D.~Chernin, ``Limiting current in a crossed-field gap,'' \emph{Phys. Fluids B} \textbf{5}, 4486--4489 (1993). \href{https://doi.org/10.1063/1.860563}{doi:10.1063/1.860563}
+\bibitem{GreengardRaviart1990}
+C.~Greengard and P.-A. Raviart, ``A boundary-value problem for the stationary Vlasov--Poisson equations: The plane diode,'' \emph{Commun. Pure Appl. Math.} \textbf{43}, 473--507 (1990). \href{https://doi.org/10.1002/cpa.3160430404}{doi:10.1002/cpa.3160430404}
+\bibitem{DegondRaviart1991}
+P.~Degond and P.-A. Raviart, ``An asymptotic analysis of the one-dimensional Vlasov--Poisson system: The Child--Langmuir law,'' \emph{Asymptot. Anal.} \textbf{4}, 187--214 (1991). \href{https://doi.org/10.3233/asy-1991-4301}{doi:10.3233/asy-1991-4301}
+\bibitem{BenAbdallah1994}
+N.~Ben~Abdallah, ``The Child--Langmuir regime for electron transport in a plasma including a background of positive ions,'' \emph{Math. Models Methods Appl. Sci.} \textbf{4}, 409--438 (1994). \href{https://doi.org/10.1142/S0218202594000236}{doi:10.1142/S0218202594000236}
+\bibitem{BenAbdallahDegond1996}
+N.~Ben~Abdallah, P.~Degond, and A.~Yamnahakki, ``The Child--Langmuir law as a model for electron transport in semiconductors,'' \emph{Solid-State Electron.} \textbf{39}, 737--744 (1996). \href{https://doi.org/10.1016/0038-1101(95)00149-2}{doi:10.1016/0038-1101(95)00149-2}
+\bibitem{BenAbdallahDegondMehats1998}
+N.~Ben~Abdallah, P.~Degond, and F.~M\'ehats, ``Mathematical models of magnetic insulation,'' \emph{Phys. Plasmas} \textbf{5}, 1522--1534 (1998). \href{https://doi.org/10.1063/1.872810}{doi:10.1063/1.872810}
+\bibitem{BenAbdallahDegondMehats1999}
+N.~Ben~Abdallah, P.~Degond, and F.~M\'ehats, ``The Child--Langmuir asymptotics for magnetized flows,'' \emph{Asymptot. Anal.} \textbf{20}, 97--132 (1999). \href{https://doi.org/10.3233/asy-1999-323}{doi:10.3233/asy-1999-323}
+\bibitem{Luginsland1996}
+J.~W. Luginsland, Y.~Y. Lau, and R.~M. Gilgenbach, ``Two-dimensional Child--Langmuir law,'' \emph{Phys. Rev. Lett.} \textbf{77}, 4668--4670 (1996). \href{https://doi.org/10.1103/PhysRevLett.77.4668}{doi:10.1103/PhysRevLett.77.4668}
+\bibitem{Lau2001}
+Y.~Y. Lau, ``Simple theory for the two-dimensional Child--Langmuir law,'' \emph{Phys. Rev. Lett.} \textbf{87}, 278301 (2001). \href{https://doi.org/10.1103/PhysRevLett.87.278301}{doi:10.1103/PhysRevLett.87.278301}
+\bibitem{UmstattdLuginsland2001}
+R.~J. Umstattd and J.~W. Luginsland, ``Two-dimensional space-charge-limited emission: Beam-edge characteristics and applications,'' \emph{Phys. Rev. Lett.} \textbf{87}, 145002 (2001). \href{https://doi.org/10.1103/PhysRevLett.87.145002}{doi:10.1103/PhysRevLett.87.145002}
+\bibitem{RokhlenkoLebowitz2003}
+A.~Rokhlenko and J.~L. Lebowitz, ``Space-charge-limited 2D electron flow between two flat electrodes in a strong magnetic field,'' \emph{Phys. Rev. Lett.} \textbf{91}, 085002 (2003). \href{https://doi.org/10.1103/PhysRevLett.91.085002}{doi:10.1103/PhysRevLett.91.085002}
+\bibitem{RokhlenkoLebowitz2010}
+A.~Rokhlenko and J.~L. Lebowitz, ``Two-dimensional spatially periodic electron flow in various emission regimes,'' \emph{J. Appl. Phys.} \textbf{107}, 103301 (2010). \href{https://doi.org/10.1063/1.3371261}{doi:10.1063/1.3371261}
+\bibitem{RokhlenkoLebowitz2011}
+A.~Rokhlenko and J.~L. Lebowitz, ``Space charge limited electron flow in two dimensions without magnetic field,'' \emph{J. Appl. Phys.} \textbf{110}, 033306 (2011). \href{https://doi.org/10.1063/1.3622152}{doi:10.1063/1.3622152}
+\bibitem{LauLiChernin2023}
+Y.~Y. Lau, D.~Li, and D.~P. Chernin, ``On the Child--Langmuir law in one, two, and three dimensions,'' \emph{Phys. Plasmas} \textbf{30}, 093104 (2023). \href{https://doi.org/10.1063/5.0169276}{doi:10.1063/5.0169276}
+\bibitem{CherninLiLau2024}
+D.~Chernin, D.~Li, and Y.~Y. Lau, ``Limiting current on periodic electron sheets in a planar diode,'' \emph{Phys. Plasmas} \textbf{31}, 022103 (2024). \href{https://doi.org/10.1063/5.0187220}{doi:10.1063/5.0187220}
+\bibitem{DarrGarner2019}
+A.~M. Darr and A.~L. Garner, ``A coordinate system invariant formulation for space-charge limited current in vacuum,'' \emph{Appl. Phys. Lett.} \textbf{115}, 054101 (2019). \href{https://doi.org/10.1063/1.5115261}{doi:10.1063/1.5115261}
+\bibitem{SreeHarshaGarner2021}
+N.~R. Sree~Harsha, M.~Pearlman, J.~Browning, and A.~L. Garner, ``A multi-dimensional Child--Langmuir law for any diode geometry,'' \emph{Phys. Plasmas} \textbf{28}, 122103 (2021). \href{https://doi.org/10.1063/5.0071018}{doi:10.1063/5.0071018}
+\bibitem{SreeHarsha2022}
+N.~R. Sree~Harsha, J.~M. Halpern, A.~M. Darr, and A.~L. Garner, ``Space-charge-limited current density for nonplanar diodes with monoenergetic emission using Lie-point symmetries,'' \emph{Phys. Rev. E} \textbf{106}, L063201 (2022). \href{https://doi.org/10.1103/PhysRevE.106.L063201}{doi:10.1103/PhysRevE.106.L063201}
+\bibitem{WrightHarshaGarner2025}
+J.~K. Wright, N.~R. Sree~Harsha, and A.~L. Garner, ``A generalized framework for the critical current for a one-dimensional crossed-field gap in an orthogonal coordinate system,'' \emph{Phys. Plasmas} \textbf{32}, 072115 (2025). \href{https://doi.org/10.1063/5.0276244}{doi:10.1063/5.0276244}
+\bibitem{Creedon1975}
+J.~M. Creedon, ``Relativistic Brillouin flow in the high $\nu/\gamma$ diode,'' \emph{J. Appl. Phys.} \textbf{46}, 2946--2955 (1975). \href{https://doi.org/10.1063/1.322034}{doi:10.1063/1.322034}
+\bibitem{GilbargTrudinger2001}
+D.~Gilbarg and N.~S. Trudinger, \emph{Elliptic Partial Differential Equations of Second Order}, 2nd ed. (Springer, Berlin, 2001).
+\bibitem{Evans2010}
+L.~C. Evans, \emph{Partial Differential Equations}, 2nd ed. (American Mathematical Society, Providence, 2010).
+\bibitem{Lee2012}
+J.~M. Lee, \emph{Introduction to Smooth Manifolds}, 2nd ed. (Springer, New York, 2012).
+\bibitem{EvansGariepy2015}
+L.~C. Evans and R.~F. Gariepy, \emph{Measure Theory and Fine Properties of Functions}, rev. ed. (CRC Press, Boca Raton, 2015).
+\bibitem{Rudin1987}
+W.~Rudin, \emph{Real and Complex Analysis}, 3rd ed. (McGraw--Hill, New York, 1987).
+\bibitem{CoddingtonLevinson1955}
+E.~A. Coddington and N.~Levinson, \emph{Theory of Ordinary Differential Equations} (McGraw--Hill, New York, 1955).
+\bibitem{Hartman2002}
+P.~Hartman, \emph{Ordinary Differential Equations}, 2nd ed. (SIAM, Philadelphia, 2002).
+\bibitem{NISTDLMF}
+F.~W.~J. Olver \emph{et~al.}, \emph{NIST Digital Library of Mathematical Functions}, Release 1.2 (2024), \url{https://dlmf.nist.gov/}
+\bibitem{Moir2020}
+D.~C. Moir, T.~J. Burris-Mog, N.~Kallas, M.~A. Jaworski, and B.~T. McCuistian, ``Optimization of DARHT Axis 1 injector voltage,'' Los Alamos National Laboratory Report LA-UR-20-23236 (2020). \href{https://doi.org/10.2172/1648059}{doi:10.2172/1648059}
+\bibitem{Kallas2017}
+N.~D. Kallas, ``Trak investigation of focusing electrode geometries for the DARHT Axis-I diode,'' Los Alamos National Laboratory, OSTI Technical Report (2017). \href{https://doi.org/10.2172/1357108}{doi:10.2172/1357108}
+\bibitem{Plewa2018}
+J.-M. Plewa \emph{et~al.}, ``High power electron diode for linear induction accelerator at a flash radiographic facility,'' \emph{Phys. Rev. Accel. Beams} \textbf{21}, 070401 (2018). \href{https://doi.org/10.1103/PhysRevAccelBeams.21.070401}{doi:10.1103/PhysRevAccelBeams.21.070401}
+\bibitem{GoebelKatz2008}
+D.~M. Goebel and I.~Katz, \emph{Fundamentals of Electric Propulsion: Ion and Hall Thrusters} (Wiley, Hoboken, 2008). \href{https://doi.org/10.1002/9780470436448}{doi:10.1002/9780470436448}
+\bibitem{Patterson1999}
+M.~J. Patterson, ``Low-power ion thruster development status,'' NASA/TM--1999-208822, NTRS 19990019393 (1999).
+\bibitem{DiazSoulas2006}
+E.~M. Diaz and G.~C. Soulas, ``Grid gap measurement for an NSTAR ion thruster,'' NASA/TM--2006-214249, NTRS 20060012152 (2006).
+\bibitem{Soulas2004}
+G.~C. Soulas, H.~Kamhawi, M.~J. Patterson, M.~A. Britton, and M.~M. Frandina, ``NEXT ion engine 2000 hour wear test results,'' NASA/TM--2004-213222, NTRS 20050060719 (2004).
+\bibitem{SoulasShastry2017}
+G.~C. Soulas and R.~Shastry, ``Post-test inspection of NASA's Evolutionary Xenon Thruster long duration test hardware: Ion optics,'' NASA Glenn Research Center, NTRS 20170000951 (2017).
+\bibitem{Herman2010}
+D.~A. Herman, ``Status of the NASA's Evolutionary Xenon Thruster (NEXT) long-duration test after 30,352 hours of operation,'' NASA/TM--2010-216817, NTRS 20110000522 (2010).
+\bibitem{BhattacharjeeChowdhury2009}
+S.~Bhattacharjee and T.~Chowdhury, ``Experimental investigation of transition from Fowler--Nordheim field emission to space-charge-limited current in a nanogap,'' \emph{Appl. Phys. Lett.} \textbf{95}, 061501 (2009). \href{https://doi.org/10.1063/1.3194297}{doi:10.1063/1.3194297}
+\bibitem{CaflischRosin2012}
+R.~E. Caflisch and M.~S. Rosin, ``Beyond the Child--Langmuir limit,'' \emph{Phys. Rev. E} \textbf{85}, 056408 (2012). \href{https://doi.org/10.1103/PhysRevE.85.056408}{doi:10.1103/PhysRevE.85.056408}
+\bibitem{GriswoldFischWurtele2010}
+M.~E. Griswold, N.~J. Fisch, and J.~S. Wurtele, ``An upper bound to time-averaged space-charge limited diode currents,'' \emph{Phys. Plasmas} \textbf{17}, 114503 (2010). \href{https://doi.org/10.1063/1.3503661}{doi:10.1063/1.3503661}
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
