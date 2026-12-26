@@ -1,0 +1,182 @@
+version: v0.4
+project:
+  name: >-
+    Three-dimensional space-charge-limited current laws for smooth non-periodic kinetic flows
+  description: >-
+    Eight compared theorems formalizing Proposition 1, Theorem 1, Theorem 2(a), Theorem 4(a)–(b),
+    and Theorem 5(b) of Dave Goel's paper "The Child-Langmuir Law Caps Steady Cold Unipolar 3D
+    Parallel-Plate Current in Any Static Magnetic Field" (version 1) in Lean 4.37.1 from Lean's
+    three standard axioms and explicit typed inputs, for smooth non-periodic flows obeying Gauss's
+    law, continuity, and the kinetic energy cap (with phi, h in C^2(Omega), grad phi and grad h
+    continuous on closure Omega, J in C^1(Omega) cap C^0(closure Omega), d_n phi = 0 and J.nu = 0
+    on Gamma_N, I >= 0, pointwise boundary normal-derivative signs on Gamma_0/Gamma_1, and
+    Gauss-Green, mixed weak maximum principle, and coarea slicing carried explicitly as typed
+    structure fields).
+    Covers: (1) Proposition 1(1)–(2) (prop_1_master_weighted, prop_1_master_power_law): master 3D
+    Sturm-Picone / Hardy-Child-Langmuir identities for SturmPiconeFamily (including the extra
+    cathode outward normal-derivative sign d_n W_eps >= 0 on Gamma_0, d_n W_eps <= 0 on Gamma_1,
+    pointwise convergence on Omega, and limit flux S.anodeFlux) and the power-law family
+    p in [0, 1); (2) Theorem 1 (thm_1_planar_child_langmuir): 3D planar Child-Langmuir deficit
+    inequality, ceiling I <= I_CL for smooth non-periodic flows with h = x_2/d and C_vac = eps_0 A/d
+    (using CoareaSlicing), and one-way rigidity (I = I_CL implies phi = V(z/d)^(4/3),
+    J = J_CL e_3 a.e., ballistic velocity support a.e.); (3) Theorem 2(a) (thm_2a_curved_coarea):
+    arbitrary-3D coarea ceiling for any positive M(t) bounding ||grad h|| a.e. on Sigma_t
+    (bounded on some [t_1, t_2] subset (0, 1), with (t^(-1/3) - 1)/M(t) integrable and grad h
+    continuous on closure Omega); (4) Theorem 4(a)–(b) (thm_4a_relativistic_curved,
+    thm_4b_relativistic_planar): arbitrary-3D and non-periodic planar relativistic ceilings for
+    smooth flows obeying Gauss's law, continuity, and the relativistic energy cap across
+    p in [0, 1/2], yielding the bounds I <= I_CL at p = 1/2 and I < 2 eps_0 c V A / d^2 at p = 0
+    (no asymptotic limit psi_V -> 0 or psi_V -> infty is stated); (5) Theorem 5(b)
+    (thm_5b_optimized_family, thm_5b_universal_ceiling): optimized two-sided and universal
+    closed-form 1369/1440 (and grounded drift 1369/160 at V = 0) 3D non-periodic planar
+    Bursian-Jaffe injected-beam ceilings assuming SplitPlanarGreen at the split height z*.
+    Lemma 1, Theorem 5(a) (under hcanon with J.nu = 0 on side walls), phi + V_0 >= 0 of
+    Theorem 5(b), and supporting analytical components of Theorem 2(b), Theorem 3, Appendix A.5,
+    and Corollary 1 are proved in the library and not compared in RegistryChallenge.lean.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.AP, physics.plasm-ph]
+  msc2020: [35Q83, 35J05, 78A35, 34C10]
+sources:
+- title: "The Child-Langmuir Law Caps Steady Cold Unipolar 3D Parallel-Plate Current in Any Static Magnetic Field"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25639271
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25639271
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25639271 is the concept DOI for all versions; version 1 is
+    10.5281/zenodo.25639272 (December 25, 2026). All eight compared statements follow
+    Proposition 1, Theorem 1, Theorem 2(a), Theorem 4, and Theorem 5(b) with the numbering of
+    version 1, for smooth non-periodic flows. Lemma 1, Theorem 5(a), and supporting parts of
+    Theorem 2(b), Theorem 3, Appendix A.5, and Corollary 1 are proved in the library and not
+    compared.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Three-dimensional space-charge-limited current laws for smooth non-periodic kinetic flows
+  abstract: >-
+    Lean 4.37.1 formalization of Proposition 1, Theorem 1, Theorem 2(a), Theorem 4(a)–(b), and
+    Theorem 5(b) (version 1) of Dave Goel's paper on three-dimensional space-charge-limited
+    current, proved for smooth non-periodic flows obeying Gauss's law, continuity, and the kinetic
+    energy cap from Lean's three standard axioms and explicit typed inputs (Gauss-Green, mixed weak
+    maximum principle, and coarea slicing carried explicitly as typed structure fields). Additional
+    library modules prove Lemma 1, Theorem 5(a) (under hcanon with non-periodic walls),
+    phi + V_0 >= 0 of Theorem 5(b), and supporting analytical components of Theorem 2(b),
+    Theorem 3, Appendix A.5, and Corollary 1.
+status:
+  scope: >-
+    Compared in RegistryChallenge.lean (8 declarations): Proposition 1(1)–(2), Theorem 1 (deficit
+    inequality, ceiling, and one-way rigidity), Theorem 2(a), Theorem 4(a)–(b) (including the
+    bounds I <= I_CL and I < 2 eps_0 c V A / d^2; no limit psi_V -> 0 or psi_V -> infty is
+    stated), and Theorem 5(b) (optimized two-sided and universal 1369/1440 and 1369/160 ceilings
+    for each admissible split parameter), all for smooth non-periodic flows obeying Gauss's law,
+    continuity, and the energy cap. Proved in library only (not compared): Lemma 1 (potential
+    bounds, kinetic current bounds, equipotential flux for a.e. t in (0, 1)), phi + V_0 >= 0 of
+    Theorem 5(b), Theorem 5(a) (under hcanon with J.nu = 0 on side walls, plus hullCeiling
+    properties and Beta-Gamma value), 1D linearized ODE parts and an abstract Sturm-Picone ceiling
+    for Theorem 2(b), a conditional bounded-domain capacity bound and Bessel-1/6
+    Wronskian/slope/zero-mode identities for Theorem 3, partial-integral positivity for
+    Appendix A.5, and abstract tail and Steiner inequalities, covering for convex patches, and for
+    strips only the final lower-bound inequality without the convolution (Corollary 1). Not
+    formalized: periodic slabs/cells, flows with jumps of J or n inside Omega, converse rigidity
+    in Theorem 1, diodes with unbounded grad h (sharp tips, re-entrant corners, or electrode-wall
+    angles above 90 degrees) and weak H^1 Lipschitz traces (Appendix A.1), final 3D current bounds
+    I <= I_LB for spheres/cylinders and s_1 = s_conj in Theorem 2(b), slab Bessel kernel
+    construction in Theorem 3 and current bounds in Corollary 1, the ratio -> 1 limits in
+    Theorem 4(b) and the V_0 -> 0+ limit 4/9 in Theorem 5(b), the three remarks, Appendix A.2
+    numerical R_conj, Appendix A.3 2D3V particle simulations, Appendix A.4, numerical tables, and
+    Section 4 discussion/open problems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The eight compared statements follow Proposition 1, Theorem 1, Theorem 2(a), Theorem 4(a)–(b),
+    and Theorem 5(b) of version 1 with the following explicit differences documented in README.md
+    and WHAT_TO_READ.md: (1) flows are smooth and non-periodic: phi, h in C^2(Omega) with grad phi
+    and grad h continuous on closure Omega (excluding sharp tips and corners with unbounded
+    |grad h|), J in C^1(Omega) cap C^0(closure Omega) (excluding discontinuous jumps of J or n at
+    patch edges), and d_n phi = 0, J.nu = 0 on side walls (periodic slabs/cells are not
+    formalized); (2) geometric-analysis inputs (Gauss-Green on bounded and split-cylinder domains
+    for measurable subsets Gamma_0, Gamma_1, Gamma_N of closure Omega, mixed Dirichlet-Neumann
+    weak maximum principle, Federer coarea with grad h != 0 a.e., and vol_split) plus 0 < h < 1,
+    boundary normal-derivative signs on Gamma_0/Gamma_1, and the extra cathode outward
+    normal-derivative sign d_n W_eps >= 0 on Gamma_0 (and d_n W_eps <= 0 on Gamma_1) in
+    prop_1_master_weighted are carried explicitly as typed structure fields; (3) the Vlasov,
+    Maxwell, and magnetic-field equations are not stated — flows assume Gauss's law, div J = 0,
+    and the kinetic energy cap directly; (4) Theorem 1 rigidity is proved in the I = I_CL -> ...
+    direction only; (5) integrability of (t^(-1/3) - 1)/M(t) in Theorem 2(a) and
+    integrability/positivity of wp(p, t)/M(t) in Theorem 4(a) are assumed explicitly; (6) Lemma 1,
+    Theorem 5(a), and supporting analytical components of Theorem 2(b), Theorem 3, Appendix A.5,
+    and Corollary 1 remain proved in the library and are excluded from RegistryChallenge.lean;
+    (7) planar means h = x_2/d on closure Omega and C_vac = eps_0 A/d; (8) CoareaSlicing is
+    assumed also in the planar theorems, where the paper uses Fubini-Tonelli; (9) the
+    approximations W_eps, eta_eps, grad eta_eps in Proposition 1(2) converge at every point of
+    Omega rather than a.e., and the right side uses S.anodeFlux; (10) phi + V_0 >= 0 of
+    Theorem 5(b) is proved in the library only (thm_5b_potential_nonneg) and not compared.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: SpaceChargeLaw.Paper
+  statements:
+  - source: "Proposition 1(2), Section 2. Master 3D weighted Sturm-Picone / Hardy-Child-Langmuir identity for smooth non-periodic potentials and SturmPiconeFamily (including extra cathode outward normal-derivative sign d_n W_eps >= 0 on Gamma_0, d_n W_eps <= 0 on Gamma_1, pointwise convergence on Omega, and limit flux S.anodeFlux)."
+    lean: SpaceChargeLaw.Paper.prop_1_master_weighted
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 1(1), Section 2. Master 3D power-law Sturm-Picone identity for p in [0, 1) with exact weight integral (p+1)/(2(1-p)) for smooth non-periodic potentials."
+    lean: SpaceChargeLaw.Paper.prop_1_master_power_law
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1, Section 2. 3D planar Child-Langmuir deficit inequality, ceiling I <= I_CL for smooth non-periodic flows obeying Gauss's law, div J = 0, and the energy cap (with h = x_2/d, C_vac = eps_0 A/d, and CoareaSlicing), and one-way rigidity (I = I_CL -> Child-Langmuir profile, current density, and ballistic velocity support); periodic slabs and converse rigidity are not formalized."
+    lean: SpaceChargeLaw.Paper.thm_1_planar_child_langmuir
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2(a), Section 2. Arbitrary-3D coarea law with positive upper envelope M(t) of ||grad h|| on Sigma_t (bounded on some [t_1, t_2] subset (0, 1)) for smooth non-periodic diodes with grad h continuous on closure Omega and (t^(-1/3) - 1)/M(t) assumed integrable."
+    lean: SpaceChargeLaw.Paper.thm_2a_curved_coarea
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(a), Section 2. Arbitrary-3D relativistic ceiling for p in [0, 1/2] for smooth non-periodic flows obeying Gauss's law, continuity, and the relativistic energy cap, with grad h continuous on closure Omega and wp(p,t)/M(t) assumed integrable with positive integral."
+    lean: SpaceChargeLaw.Paper.thm_4a_relativistic_curved
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4(b), Section 2. 3D non-periodic planar relativistic ceiling for p in [0, 1/2] for smooth flows obeying Gauss's law, continuity, and the relativistic energy cap (with CoareaSlicing), yielding the bounds I <= I_CL at p = 1/2 and I < 2 eps_0 c V A / d^2 at p = 0 (no asymptotic limit stated)."
+    lean: SpaceChargeLaw.Paper.thm_4b_relativistic_planar
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5(b)(ii), Section 2. Optimized two-sided 3D non-periodic planar Bursian-Jaffe injected-beam ceiling for each admissible (z*, r_L, r_R), assuming SplitPlanarGreen at the split height z* (with measurable finite-measure split plane, normals +/- e_3, plate measures A, and vol_split); phi + V_0 >= 0 is proved in the library only."
+    lean: SpaceChargeLaw.Paper.thm_5b_optimized_family
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5(b)(i), Section 2. Universal closed-form 3D non-periodic planar Bursian-Jaffe ceiling (1369/1440) and grounded drift ceiling (1369/160) I_CL(V_0) at V = 0, assuming SplitPlanarGreen at z* = d V_0^(3/4)/(V_0^(3/4) + (V+V_0)^(3/4)); phi + V_0 >= 0 is proved in the library only."
+    lean: SpaceChargeLaw.Paper.thm_5b_universal_ceiling
+    module: RegistryChallenge
+    status: proved
