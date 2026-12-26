@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "SpaceChargeLaw.Paper.prop_1_master_weighted",
+    "SpaceChargeLaw.Paper.prop_1_master_power_law",
+    "SpaceChargeLaw.Paper.thm_1_planar_child_langmuir",
+    "SpaceChargeLaw.Paper.thm_2a_curved_coarea",
+    "SpaceChargeLaw.Paper.thm_4a_relativistic_curved",
+    "SpaceChargeLaw.Paper.thm_4b_relativistic_planar",
+    "SpaceChargeLaw.Paper.thm_5b_optimized_family",
+    "SpaceChargeLaw.Paper.thm_5b_universal_ceiling"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
