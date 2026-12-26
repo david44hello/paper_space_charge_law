@@ -21,7 +21,7 @@ The paper's link is on the [front page of this repository](https://github.com/da
 
 ## Exact Scope
 
-Every declaration below is proved in Lean 4.37.1 from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and the explicit typed structure inputs listed below, with zero custom axioms and zero `sorry`. All flow theorems assume smooth, non-periodic fields (`φ, h ∈ C²(Ω)` with `∇φ, ∇h` continuous on `cl Ω`; `J ∈ C¹(Ω) ∩ C⁰(cl Ω)`) obeying Gauss's law, `∇·J = 0`, and the kinetic energy cap `energy_cap`, with `∂_n φ = 0` and `J·ν = 0` on the side walls `Γ_N`, `I ≥ 0`, and, for cold flows, `∂_n φ ≤ 0` on `Γ₀`. Jumps of `J` or `n` inside `Ω` (for example at an emitter patch edge) are excluded, and the Vlasov, Maxwell, and magnetic-field equations are not stated in Lean.
+Every declaration below is proved in Lean 4.37.1 from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and the explicit typed structure fields and theorem hypotheses listed below, with zero custom axioms and zero `sorry`. All flow theorems assume smooth, non-periodic fields (`φ, h ∈ C²(Ω)` with `∇φ, ∇h` continuous on `cl Ω`; `J ∈ C¹(Ω) ∩ C⁰(cl Ω)`) obeying Gauss's law, `∇·J = 0`, and the kinetic energy cap `energy_cap`, with `∂_n φ = 0` and `J·ν = 0` on the side walls `Γ_N`, `I ≥ 0`, and, for cold flows, `∂_n φ ≤ 0` on `Γ₀`. Jumps of `J` or `n` inside `Ω` (for example at an emitter patch edge) are excluded, and the Vlasov, Maxwell, and magnetic-field equations are not stated in Lean.
 
 ### Compared theorems (`RegistryChallenge.lean`, 8 declarations)
 
