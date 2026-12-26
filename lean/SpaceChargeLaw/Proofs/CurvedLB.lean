@@ -35,97 +35,37 @@ open MeasureTheory Filter Topology
 
 /-! ### Theorem 2(a): Curved-3D Coarea Ceiling and Strict Finiteness -/
 
-/-- Theorem 2(a) (`eq:thm2a`): Curved-3D coarea ceiling and strict positivity of the
-coarea denominator whenever `M` is bounded on an interior compact subinterval `[t₁, t₂] ⊂ (0, 1)`. -/
+/-- Theorem 2(a) (`eq:thm2a`): Curved-3D coarea ceiling with the paper's equipotential peak vacuum
+field `M(t) = peakVacGrad D H t`, proving denominator integrability and strict positivity directly
+(zero envelope hypotheses). -/
 theorem thm_2a_curved_coarea (D : DiodeDomain) (P : PhysicalParams)
-    (H : VacuumPotential D P.ε₀) (C : CoareaSlicing D H) (F : ColdKineticFlow D P)
-    (M : ℝ → ℝ)
-    (hM_pos : ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < M t)
-    (hM_bound : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ᵐ x ∂(C.muSlice t), ‖grad3 H.h x‖ ≤ M t)
-    (hM_bdd : ∃ t₁ t₂ Mmax : ℝ, 0 < t₁ ∧ t₁ < t₂ ∧ t₂ < 1 ∧ 0 < Mmax ∧
-      ∀ t ∈ Set.Icc t₁ t₂, M t ≤ Mmax)
-    (hInt_den : IntervalIntegrable (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) volume 0 1) :
+    (H : VacuumPotential D P.ε₀) (C : CoareaSlicing D H) (F : ColdKineticFlow D P) :
+    let M : ℝ → ℝ := peakVacGrad D H
+    IntervalIntegrable (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) volume 0 1 ∧
     0 < (∫ t in (0 : ℝ)..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t) ∧
     F.I ≤ (2 / 9 : ℝ) * Real.sqrt (2 * P.e / P.m) *
       (H.Cvac * P.V ^ ((3 : ℝ) / 2) / ∫ t in (0 : ℝ)..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t) := by
-  -- 1. Prove strict positivity of the coarea denominator using the interior subinterval `[t₁, t₂]`
+  intro M
+  have ⟨hae_pos, hInt_wp, hden_wp_pos⟩ :=
+    peakVacGrad_wp_integrable_and_pos D P.hε₀ H C (p := 1 / 2) (by norm_num) le_rfl
+  have hwp_half : ∀ t : ℝ, wp (1 / 2) t = 3 * (t ^ (-(1 : ℝ) / 3) - 1) := fun t => by
+    unfold wp
+    rw [ite_eq_right (by norm_num : (1 / 2 : ℝ) ≠ 1 / 3)]
+    have h1 : (3 * (1 / 2 : ℝ) - 1) / ((1 / 2 : ℝ) + 1) = (1 : ℝ) / 3 := by norm_num
+    rw [h1]
+    have h2 : -((1 : ℝ) / 3) = -(1 : ℝ) / 3 := by ring
+    rw [h2]; ring
+  have hfun_eq : (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) =
+      fun t => (1 / 3 : ℝ) * (wp (1 / 2) t / M t) := by
+    ext t; rw [hwp_half t]; ring
+  have hInt_den : IntervalIntegrable (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) volume 0 1 := by
+    rw [hfun_eq]; exact hInt_wp.const_mul (1 / 3 : ℝ)
   have hden_pos : 0 < ∫ t in (0 : ℝ)..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t := by
-    rcases hM_bdd with ⟨t₁, t₂, Mmax, ht₁_pos, ht₁₂, ht₂_lt, hMmax_pos, hM_le⟩
-    have hnonneg : ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 ≤ (t ^ (-(1 : ℝ) / 3) - 1) / M t := by
-      intro t ht
-      have h1 : (1 : ℝ) ≤ t ^ (-(1 : ℝ) / 3) := by
-        rw [show -(1 : ℝ) / 3 = -((1 : ℝ) / 3) by ring, Real.rpow_neg ht.1.le]
-        exact (one_le_inv₀ (Real.rpow_pos_of_pos ht.1 _)).mpr
-          (Real.rpow_le_one ht.1.le ht.2.le (by norm_num))
-      exact div_nonneg (by linarith) (hM_pos t ht).le
-    have hsplit1 : ∫ t in (0 : ℝ)..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t =
-        (∫ t in (0 : ℝ)..t₁, (t ^ (-(1 : ℝ) / 3) - 1) / M t) +
-        (∫ t in t₁..t₂, (t ^ (-(1 : ℝ) / 3) - 1) / M t) +
-        (∫ t in t₂..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t) := by
-      have hi01 : IntervalIntegrable (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) volume 0 t₁ :=
-        hInt_den.mono_set (by
-          rw [Set.uIcc_of_le ht₁_pos.le, Set.uIcc_of_le zero_le_one]
-          exact fun t ht => ⟨ht.1, le_trans ht.2 (lt_trans ht₁₂ ht₂_lt).le⟩)
-      have hi12 : IntervalIntegrable (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) volume t₁ t₂ :=
-        hInt_den.mono_set (by
-          rw [Set.uIcc_of_le ht₁₂.le, Set.uIcc_of_le zero_le_one]
-          exact fun t ht => ⟨le_trans ht₁_pos.le ht.1, le_trans ht.2 ht₂_lt.le⟩)
-      have hi21 : IntervalIntegrable (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) volume t₂ 1 :=
-        hInt_den.mono_set (by
-          rw [Set.uIcc_of_le ht₂_lt.le, Set.uIcc_of_le zero_le_one]
-          exact fun t ht => ⟨le_trans (lt_trans ht₁_pos ht₁₂).le ht.1, ht.2⟩)
-      have hi02 : IntervalIntegrable (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) volume 0 t₂ :=
-        hi01.trans hi12
-      rw [← intervalIntegral.integral_add_adjacent_intervals hi02 hi21,
-        ← intervalIntegral.integral_add_adjacent_intervals hi01 hi12]
-    have hnn01 : 0 ≤ ∫ t in (0 : ℝ)..t₁, (t ^ (-(1 : ℝ) / 3) - 1) / M t := by
-      refine intervalIntegral.integral_nonneg_of_ae_restrict ht₁_pos.le ?_
-      rw [Measure.restrict_congr_set Ioo_ae_eq_Icc.symm]
-      filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-      exact hnonneg t ⟨ht.1, lt_trans ht.2 (lt_trans ht₁₂ ht₂_lt)⟩
-    have hnn21 : 0 ≤ ∫ t in t₂..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t := by
-      refine intervalIntegral.integral_nonneg_of_ae_restrict ht₂_lt.le ?_
-      rw [Measure.restrict_congr_set Ioo_ae_eq_Icc.symm]
-      filter_upwards [ae_restrict_mem measurableSet_Ioo] with t ht
-      exact hnonneg t ⟨lt_trans (lt_trans ht₁_pos ht₁₂) ht.1, ht.2⟩
-    have hpos12 : 0 < ∫ t in t₁..t₂, (t ^ (-(1 : ℝ) / 3) - 1) / M t := by
-      set c_lb : ℝ := (t₂ ^ (-(1 : ℝ) / 3) - 1) / Mmax
-      have hc_lb_pos : 0 < c_lb := by
-        have h1 : (1 : ℝ) < t₂ ^ (-(1 : ℝ) / 3) := by
-          have ht₂_pos : 0 < t₂ := lt_trans ht₁_pos ht₁₂
-          rw [show -(1 : ℝ) / 3 = -((1 : ℝ) / 3) by ring, Real.rpow_neg ht₂_pos.le]
-          exact (one_lt_inv₀ (Real.rpow_pos_of_pos ht₂_pos _)).mpr
-            (Real.rpow_lt_one ht₂_pos.le ht₂_lt (by norm_num))
-        exact div_pos (by linarith) hMmax_pos
-      have hi12 : IntervalIntegrable (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) volume t₁ t₂ :=
-        hInt_den.mono_set (by
-          rw [Set.uIcc_of_le ht₁₂.le, Set.uIcc_of_le zero_le_one]
-          exact fun t ht => ⟨le_trans ht₁_pos.le ht.1, le_trans ht.2 ht₂_lt.le⟩)
-      have hge : ∫ _t in t₁..t₂, c_lb ≤ ∫ t in t₁..t₂, (t ^ (-(1 : ℝ) / 3) - 1) / M t := by
-        refine intervalIntegral.integral_mono_on ht₁₂.le intervalIntegrable_const hi12 fun t ht => ?_
-        have ht_oo : t ∈ Set.Ioo (0 : ℝ) 1 := ⟨lt_of_lt_of_le ht₁_pos ht.1, lt_of_le_of_lt ht.2 ht₂_lt⟩
-        have ht_pos : 0 < t := ht_oo.1
-        have ht₂_pos : 0 < t₂ := lt_trans ht₁_pos ht₁₂
-        have hpow : t₂ ^ (-(1 : ℝ) / 3) ≤ t ^ (-(1 : ℝ) / 3) := by
-          rw [show -(1 : ℝ) / 3 = -((1 : ℝ) / 3) by ring, Real.rpow_neg ht₂_pos.le,
-            Real.rpow_neg ht_pos.le]
-          exact inv_anti₀ (Real.rpow_pos_of_pos ht_pos _)
-            (Real.rpow_le_rpow ht_pos.le ht.2 (by norm_num))
-        have hnum_pos : 0 ≤ t₂ ^ (-(1 : ℝ) / 3) - 1 := by
-          have h1 : (1 : ℝ) ≤ t₂ ^ (-(1 : ℝ) / 3) := by
-            rw [show -(1 : ℝ) / 3 = -((1 : ℝ) / 3) by ring, Real.rpow_neg ht₂_pos.le]
-            exact (one_le_inv₀ (Real.rpow_pos_of_pos ht₂_pos _)).mpr
-              (Real.rpow_le_one ht₂_pos.le ht₂_lt.le (by norm_num))
-          linarith
-        calc c_lb = (t₂ ^ (-(1 : ℝ) / 3) - 1) / Mmax := rfl
-          _ ≤ (t ^ (-(1 : ℝ) / 3) - 1) / Mmax := div_le_div_of_nonneg_right (by linarith) hMmax_pos.le
-          _ ≤ (t ^ (-(1 : ℝ) / 3) - 1) / M t :=
-              div_le_div_of_nonneg_left (by linarith) (hM_pos t ht_oo) (hM_le t ht)
-      rw [intervalIntegral.integral_const, smul_eq_mul] at hge
-      have hprod : 0 < (t₂ - t₁) * c_lb := mul_pos (by linarith) hc_lb_pos
-      linarith
-    linarith
-  refine ⟨hden_pos, ?_⟩
+    rw [hfun_eq, intervalIntegral.integral_const_mul]; positivity
+  refine ⟨hInt_den, hden_pos, ?_⟩
+  have hM_bound : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ᵐ x ∂(C.muSlice t), ‖grad3 H.h x‖ ≤ M t := fun t ht =>
+    (C.supported_slice t ht).mono fun x hx => by
+      have := norm_grad3_le_peakVacGrad D H hx.1; rwa [hx.2] at this
   -- 2. Apply Lemma 1(ii) + Proposition 1(1) at `p = 1/2` + curved coarea slicing
   have hpot := lem_1_nonrel_potential_bounds D P H F
   have hJ_bd := lem_1_nonrel_J_bound D P H F
@@ -135,7 +75,7 @@ theorem thm_2a_curved_coarea (D : DiodeDomain) (P : PhysicalParams)
   have ⟨hInt1, _, hmaster⟩ := prop_1_master_half D P.hε₀ P.hV H
     F.contOn_φ F.contDiff_φ F.contOn_grad_φ
     (fun x hx => (hpot x hx).1) hlap_nonneg F.φ_Γ₀ (fun x hx => (F.φ_Γ₁ x hx).le) F.φ_ΓN
-    F.grad_φ_Γ₀_nonpos F.int_grad_φ_Γ₀ F.int_lap_φ F.int_grad_sq_φ
+    F.int_lap_φ F.int_grad_sq_φ
   have hdef_nonneg : 0 ≤ (8 / 9 : ℝ) * ∫ x in D.Ω, ((H.h x) ^ (-(1 : ℝ) / 3) - 1) * (H.h x) ^ 2 *
       ‖grad3 (fun y => (F.φ y) ^ ((3 : ℝ) / 4) / H.h y) x‖ ^ 2 := by
     refine mul_nonneg (by norm_num) (setIntegral_nonneg D.isOpen_Ω.measurableSet fun x hx => ?_)
@@ -179,7 +119,7 @@ theorem thm_2a_curved_coarea (D : DiodeDomain) (P : PhysicalParams)
         exact (one_le_inv₀ (Real.rpow_pos_of_pos ht.1 _)).mpr
           (Real.rpow_le_one ht.1.le ht.2.le (by norm_num))
       linarith)
-    hM_pos hM_bound hInt_wJ hInt_den
+    hae_pos hM_bound hInt_wJ hInt_den
   have hint_le : ∫ x in D.Ω, ((H.h x) ^ (-(1 : ℝ) / 3) - 1) * ‖F.J x‖ ≤
       (2 / 9 : ℝ) * Real.sqrt (2 * P.e / P.m) * (H.Cvac * P.V ^ ((3 : ℝ) / 2)) := by
     have h1 : ∫ x in D.Ω, ((H.h x) ^ (-(1 : ℝ) / 3) - 1) * ‖F.J x‖ ≤
@@ -1179,7 +1119,7 @@ theorem thm_2b_lb_3d_ceiling (D : DiodeDomain) (P : PhysicalParams)
   have ⟨hInt1, hInt2, hmaster⟩ := prop_1_master_weighted D P.hV S
     F.contOn_φ F.contDiff_φ F.contOn_grad_φ
     (fun x hx => (hpot x hx).1) hlap_nonneg F.φ_Γ₀ (fun x hx => (F.φ_Γ₁ x hx).le) F.φ_ΓN
-    F.grad_φ_Γ₀_nonpos F.int_grad_φ_Γ₀ F.int_lap_φ F.int_grad_sq_φ
+    F.int_grad_φ_Γ₀ F.int_lap_φ F.int_grad_sq_φ
   have hconst_pos : 0 < P.ε₀ * Real.sqrt (2 * P.e / P.m) := by
     have := P.hε₀; have := P.he; have := P.hm; positivity
   have hInt_wJ : IntegrableOn (fun x => S.W x * ‖F.J x‖) D.Ω volume := by

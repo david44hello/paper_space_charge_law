@@ -22,12 +22,12 @@ open MeasureTheory Filter Topology BigOperators
 On a bounded connected diode domain `D` (`DiodeDomain`, carrying the textbook Gauss–Green
 divergence theorem and weak maximum principle), for `V > 0`, a Sturm–Picone test family `S`
 (`SturmPiconeFamily D` with nonnegative `W`, positive `η`, smooth approximations `(Wε, ηε)`
-obeying `sturmPiconeOp (ηε ε) (Wε ε) ≤ 0`, `Wε ε = 0` on `Γ₁`, `∂_n Wε ≥ 0` on `Γ₀`,
-`∂_n Wε ≤ 0` on `Γ₁`, homogeneous Neumann conditions on `Γ_N`, and anode flux limit
-`S.anodeFlux`), and any potential `φ ∈ C⁰(closure Ω) ∩ C²(Ω)` with `grad3 φ` continuous on
-`closure Ω`, `φ ≥ 0` on `closure Ω`, `Δφ ≥ 0` in `Ω`, `φ = 0` on `Γ₀`, `φ ≤ V` on `Γ₁`,
-`∂_n φ = 0` on `Γ_N`, `∂_n φ ≤ 0` on `Γ₀`, and integrable `∂_n φ` on `Γ₀`, `Δφ` on `Ω`,
-and `‖∇φ‖²` on `Ω`: both bulk integrals are integrable on `Ω` and satisfy
+obeying `sturmPiconeOp (ηε ε) (Wε ε) ≤ 0`, `Wε ε = 0` on `Γ₁`, `∂_n Wε ≤ 0` on `Γ₁`,
+homogeneous Neumann conditions on `Γ_N`, and anode flux limit `S.anodeFlux`), and any potential
+`φ ∈ C⁰(closure Ω) ∩ C²(Ω)` with `grad3 φ` continuous on `closure Ω`, `φ ≥ 0` on `closure Ω`,
+`Δφ ≥ 0` in `Ω`, `φ = 0` on `Γ₀`, `φ ≤ V` on `Γ₁`, `∂_n φ = 0` on `Γ_N`, and integrable
+`∂_n φ` on `Γ₀`, `Δφ` on `Ω`, and `‖∇φ‖²` on `Ω` (with no pointwise cathode normal-derivative
+sign assumption on `φ` or `Wε`): both bulk integrals are integrable on `Ω` and satisfy
 `(3/2) ∫_Ω W √φ Δφ + (4/3) ∫_Ω W η² ‖∇(φ^(3/4)/η)‖² ≤ S.anodeFlux * V^(3/2)`. -/
 theorem prop_1_master_weighted (D : DiodeDomain) {V : ℝ} (hV : 0 < V)
     (S : SturmPiconeFamily D) {φ : Point3 → ℝ}
@@ -39,7 +39,6 @@ theorem prop_1_master_weighted (D : DiodeDomain) {V : ℝ} (hV : 0 < V)
     (hφ_Γ₀ : ∀ x ∈ D.Γ₀, φ x = 0)
     (hφ_Γ₁_le : ∀ x ∈ D.Γ₁, φ x ≤ V)
     (hφ_ΓN : ∀ x ∈ D.ΓN, inner ℝ (grad3 φ x) (D.ν x) = 0)
-    (hgrad_φ_Γ₀ : ∀ x ∈ D.Γ₀, inner ℝ (grad3 φ x) (D.ν x) ≤ 0)
     (hint_grad_φ_Γ₀ : IntegrableOn (fun x => inner ℝ (grad3 φ x) (D.ν x)) D.Γ₀ D.σ₀)
     (hint_lap_φ : IntegrableOn (laplacian3 φ) D.Ω volume)
     (hint_grad_sq_φ : IntegrableOn (fun x => ‖grad3 φ x‖ ^ 2) D.Ω volume) :
@@ -51,12 +50,14 @@ theorem prop_1_master_weighted (D : DiodeDomain) {V : ℝ} (hV : 0 < V)
         ‖grad3 (fun y => (φ y) ^ ((3 : ℝ) / 4) / S.η y) x‖ ^ 2) ≤
       S.anodeFlux * V ^ ((3 : ℝ) / 2) :=
   SpaceChargeLaw.prop_1_master_weighted D hV S hcontOn_φ hcontDiff_φ hcontOn_grad_φ
-    hφ_nonneg hlap_nonneg hφ_Γ₀ hφ_Γ₁_le hφ_ΓN hgrad_φ_Γ₀ hint_grad_φ_Γ₀ hint_lap_φ hint_grad_sq_φ
+    hφ_nonneg hlap_nonneg hφ_Γ₀ hφ_Γ₁_le hφ_ΓN hint_grad_φ_Γ₀ hint_lap_φ hint_grad_sq_φ
 
 /-- **Proposition 1(1) (Master 3D Power-Law Sturm–Picone Identity, `p ∈ [0, 1)`).**
 On a bounded connected diode domain `D` with `ε₀ > 0`, `V > 0`, vacuum harmonic potential `H`
-(`VacuumPotential D ε₀`), potential `φ` satisfying the same regularity, sign, boundary, and
-integrability hypotheses as Proposition 1(2), and any exponent `p ∈ [0, 1)`: the weight `wp p`
+(`VacuumPotential D ε₀`), potential `φ ∈ C⁰(closure Ω) ∩ C²(Ω)` with `grad3 φ` continuous on
+`closure Ω`, `φ ≥ 0` on `closure Ω`, `Δφ ≥ 0` in `Ω`, `φ = 0` on `Γ₀`, `φ ≤ V` on `Γ₁`,
+`∂_n φ = 0` on `Γ_N`, integrable `Δφ` and `‖∇φ‖²` on `Ω` (with no pointwise normal-derivative
+sign assumptions on `Γ₀` or `Γ₁`), and any exponent `p ∈ [0, 1)`: the weight `wp p`
 integrates to `(p + 1) / (2 (1 - p))` on `[0, 1]`, the bulk source term is integrable on `Ω`
 (and the Hardy gradient term is integrable for `p > 0`), and
 `(p + 1) ∫_Ω wp(p, h) φ^p Δφ + (4p/(p+1)) ∫_Ω wp(p, h) h² ‖∇(φ^((p+1)/2)/h)‖² ≤ V^(p+1) (C_vac/ε₀)`. -/
@@ -70,8 +71,6 @@ theorem prop_1_master_power_law (D : DiodeDomain) {ε₀ V : ℝ} (hε₀ : 0 < 
     (hφ_Γ₀ : ∀ x ∈ D.Γ₀, φ x = 0)
     (hφ_Γ₁_le : ∀ x ∈ D.Γ₁, φ x ≤ V)
     (hφ_ΓN : ∀ x ∈ D.ΓN, inner ℝ (grad3 φ x) (D.ν x) = 0)
-    (hgrad_φ_Γ₀ : ∀ x ∈ D.Γ₀, inner ℝ (grad3 φ x) (D.ν x) ≤ 0)
-    (hint_grad_φ_Γ₀ : IntegrableOn (fun x => inner ℝ (grad3 φ x) (D.ν x)) D.Γ₀ D.σ₀)
     (hint_lap_φ : IntegrableOn (laplacian3 φ) D.Ω volume)
     (hint_grad_sq_φ : IntegrableOn (fun x => ‖grad3 φ x‖ ^ 2) D.Ω volume)
     {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 1) :
@@ -84,8 +83,7 @@ theorem prop_1_master_power_law (D : DiodeDomain) {ε₀ V : ℝ} (hε₀ : 0 < 
         ‖grad3 (fun y => (φ y) ^ ((p + 1) / 2) / H.h y) x‖ ^ 2) ≤
       V ^ (p + 1) * (H.Cvac / ε₀) :=
   SpaceChargeLaw.prop_1_master_power_law D hε₀ hV H hcontOn_φ hcontDiff_φ hcontOn_grad_φ
-    hφ_nonneg hlap_nonneg hφ_Γ₀ hφ_Γ₁_le hφ_ΓN hgrad_φ_Γ₀ hint_grad_φ_Γ₀ hint_lap_φ hint_grad_sq_φ
-    hp0 hp1
+    hφ_nonneg hlap_nonneg hφ_Γ₀ hφ_Γ₁_le hφ_ΓN hint_lap_φ hint_grad_sq_φ hp0 hp1
 
 /-- **Theorem 1 (Exact 3D Planar Child–Langmuir Law, Deficit Inequality, and Full Rigidity).**
 For any bounded connected diode domain `D`, positive physical parameters `P`, vacuum harmonic
@@ -114,43 +112,38 @@ theorem thm_1_planar_child_langmuir (D : DiodeDomain) (P : PhysicalParams)
 
 /-- **Theorem 2(a) (Arbitrary-3D Coarea Law).**
 For any bounded connected diode domain `D`, positive parameters `P`, vacuum harmonic potential
-`H`, Federer coarea slicing `C`, cold kinetic flow `F`, and positive upper envelope `M(t)` on
-`(0, 1)` bounding `‖∇h‖ ≤ M(t)` a.e. on `Σ_t`, bounded above on some compact subinterval
-`[t₁, t₂] ⊂ (0, 1)` with `(t^(-1/3) - 1) / M(t)` integrable on `[0, 1]`:
-the denominator integral is strictly positive and
+`H` (with `grad3 H.h` continuous on `closure D.Ω`), Federer coarea slicing `C`, and smooth
+non-periodic cold kinetic flow `F`: with the equipotential peak vacuum field
+`M(t) = peakVacGrad D H t = sup_{x ∈ Ω, h(x) = t} ‖∇h(x)‖`, `(t^(-1/3) - 1) / M(t)` is
+interval-integrable on `[0, 1]`, its integral is strictly positive, and
 `F.I ≤ (2/9) √(2e/m) C_vac V^(3/2) / ∫_0^1 (t^(-1/3) - 1) / M(t) dt`. -/
 theorem thm_2a_curved_coarea (D : DiodeDomain) (P : PhysicalParams)
-    (H : VacuumPotential D P.ε₀) (C : CoareaSlicing D H) (F : ColdKineticFlow D P)
-    (M : ℝ → ℝ)
-    (hM_pos : ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < M t)
-    (hM_bound : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ᵐ x ∂(C.muSlice t), ‖grad3 H.h x‖ ≤ M t)
-    (hM_bdd : ∃ t₁ t₂ Mmax : ℝ, 0 < t₁ ∧ t₁ < t₂ ∧ t₂ < 1 ∧ 0 < Mmax ∧
-      ∀ t ∈ Set.Icc t₁ t₂, M t ≤ Mmax)
-    (hInt_den : IntervalIntegrable (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) volume 0 1) :
+    (H : VacuumPotential D P.ε₀) (C : CoareaSlicing D H) (F : ColdKineticFlow D P) :
+    let M : ℝ → ℝ := peakVacGrad D H
+    IntervalIntegrable (fun t => (t ^ (-(1 : ℝ) / 3) - 1) / M t) volume 0 1 ∧
     0 < (∫ t in (0 : ℝ)..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t) ∧
     F.I ≤ (2 / 9 : ℝ) * Real.sqrt (2 * P.e / P.m) *
       (H.Cvac * P.V ^ ((3 : ℝ) / 2) / ∫ t in (0 : ℝ)..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t) :=
-  SpaceChargeLaw.thm_2a_curved_coarea D P H C F M hM_pos hM_bound hM_bdd hInt_den
+  SpaceChargeLaw.thm_2a_curved_coarea D P H C F
 
 /-- **Theorem 4(a) (Arbitrary-3D Relativistic Space-Charge Law with Self-Magnetic Fields).**
 For any bounded connected diode domain `D`, positive parameters `P`, speed of light `c`,
-vacuum harmonic potential `H`, Federer coarea slicing `C`, steady cold relativistic kinetic
-flow `F` (`RelKineticFlow D P c`), positive upper envelope `M(t)` bounding `‖∇h‖ ≤ M(t)` a.e.
-on `Σ_t`, and exponent `p ∈ [0, 1/2]` with `wp p t / M t` integrable and positively integrated
-on `[0, 1]`:
+vacuum harmonic potential `H` (with `grad3 H.h` continuous on `closure D.Ω`), Federer coarea
+slicing `C`, smooth non-periodic steady cold relativistic kinetic flow `F`
+(`RelKineticFlow D P c`), and exponent `p ∈ [0, 1/2]`: with the equipotential peak vacuum field
+`M(t) = peakVacGrad D H t = sup_{x ∈ Ω, h(x) = t} ‖∇h(x)‖`, `wp p t / M t` is
+interval-integrable on `[0, 1]`, its integral is strictly positive, and
 `F.I ≤ ε₀ c (m c² / e) (C_vac / ε₀) (relCp p ψV * ψV^(p+1)) / ((p+1) ∫_0^1 wp p t / M t dt)`. -/
 theorem thm_4a_relativistic_curved (D : DiodeDomain) (P : PhysicalParams) (c : ℝ)
     (H : VacuumPotential D P.ε₀) (C : CoareaSlicing D H) (F : RelKineticFlow D P c)
-    (M : ℝ → ℝ)
-    (hM_pos : ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < M t)
-    (hM_bound : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ᵐ x ∂(C.muSlice t), ‖grad3 H.h x‖ ≤ M t)
-    {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2)
-    (hInt_wpM : IntervalIntegrable (fun t => wp p t / M t) volume 0 1)
-    (hden_pos : 0 < ∫ t in (0 : ℝ)..1, wp p t / M t) :
+    {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) :
     let ψV : ℝ := P.e * P.V / (P.m * c ^ 2)
+    let M : ℝ → ℝ := peakVacGrad D H
+    IntervalIntegrable (fun t => wp p t / M t) volume 0 1 ∧
+    0 < (∫ t in (0 : ℝ)..1, wp p t / M t) ∧
     F.I ≤ P.ε₀ * c * (P.m * c ^ 2 / P.e) * (H.Cvac / P.ε₀) *
       (relCp p ψV * ψV ^ (p + 1) / ((p + 1) * ∫ t in (0 : ℝ)..1, wp p t / M t)) :=
-  SpaceChargeLaw.thm_4a_relativistic_curved D P c H C F M hM_pos hM_bound hp0 hp1 hInt_wpM hden_pos
+  SpaceChargeLaw.thm_4a_relativistic_curved D P c H C F hp0 hp1
 
 /-- **Theorem 4(b) (Exact 3D Planar Relativistic Space-Charge Law, `I_CL` Limit, and Jory–Trivelpiece Limit).**
 For any bounded connected diode domain `D`, positive parameters `P`, speed of light `c`,

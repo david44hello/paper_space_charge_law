@@ -690,7 +690,7 @@ theorem thm_1_planar_child_langmuir (D : DiodeDomain) (P : PhysicalParams)
   have ⟨hInt1, hInt2, hmaster⟩ := prop_1_master_half D P.hε₀ P.hV H
     F.contOn_φ F.contDiff_φ F.contOn_grad_φ
     (fun x hx => (hpot x hx).1) hlap_nonneg F.φ_Γ₀ (fun x hx => (F.φ_Γ₁ x hx).le) F.φ_ΓN
-    F.grad_φ_Γ₀_nonpos F.int_grad_φ_Γ₀ F.int_lap_φ F.int_grad_sq_φ
+    F.int_lap_φ F.int_grad_sq_φ
   have hconst_pos : 0 < P.ε₀ * Real.sqrt (2 * P.e / P.m) := by
     have := P.hε₀; have := P.he; have := P.hm; positivity
   -- Integrability of `(h^(-1/3) - 1) * ‖J‖` bounded by `ε₀ √(2e/m) * (h^(-1/3) - 1) √φ Δφ`

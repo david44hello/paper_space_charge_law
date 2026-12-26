@@ -506,7 +506,7 @@ theorem thm_5a_hull_insulated (D : DiodeDomain) (P : PhysicalParams)
   have ⟨hInt1, _, hmaster⟩ := prop_1_master_half D P.hε₀ P.hV H
     F.contOn_φ F.contDiff_φ F.contOn_grad_φ
     (fun x hx => (hpot x hx).1) hlap_nonneg F.φ_Γ₀ (fun x hx => (F.φ_Γ₁ x hx).le) F.φ_ΓN
-    F.grad_φ_Γ₀_nonpos F.int_grad_φ_Γ₀ F.int_lap_φ F.int_grad_sq_φ
+    F.int_lap_φ F.int_grad_sq_φ
   have hmaster1 : ∫ x in D.Ω, ((H.h x) ^ (-(1 : ℝ) / 3) - 1) * Real.sqrt (F.φ x) * laplacian3 F.φ x ≤
       (2 / 9 : ℝ) * P.V ^ ((3 : ℝ) / 2) * (G.A / G.d) := by
     have hdef_nn : 0 ≤ (8 / 9 : ℝ) * ∫ x in D.Ω, ((H.h x) ^ (-(1 : ℝ) / 3) - 1) * (H.h x) ^ 2 *

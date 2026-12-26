@@ -210,13 +210,15 @@ structure VacuumPotential (D : DiodeDomain) (ε₀ : ℝ) where
   h_Γ₀ : ∀ x ∈ D.Γ₀, h x = 0
   h_Γ₁ : ∀ x ∈ D.Γ₁, h x = 1
   h_ΓN : ∀ x ∈ D.ΓN, inner ℝ (grad3 h x) (D.ν x) = 0
-  grad_h_Γ₀_nonpos : ∀ x ∈ D.Γ₀, inner ℝ (grad3 h x) (D.ν x) ≤ 0
-  grad_h_Γ₁_nonneg : ∀ x ∈ D.Γ₁, 0 ≤ inner ℝ (grad3 h x) (D.ν x)
   int_grad_h_Γ₀ : IntegrableOn (fun x => inner ℝ (grad3 h x) (D.ν x)) D.Γ₀ D.σ₀
   int_grad_h_Γ₁ : IntegrableOn (fun x => inner ℝ (grad3 h x) (D.ν x)) D.Γ₁ D.σ₁
   int_grad_h_ΓN : IntegrableOn (fun x => inner ℝ (grad3 h x) (D.ν x)) D.ΓN D.σN
   Cvac_pos : 0 < Cvac
   Cvac_eq : Cvac = ε₀ * ∫ x in D.Γ₁, inner ℝ (grad3 h x) (D.ν x) ∂D.σ₁
+
+/-- Equipotential peak vacuum field `M(t) = sup_{x ∈ Ω, h(x) = t} ‖∇h(x)‖`. -/
+noncomputable def peakVacGrad (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀) (t : ℝ) : ℝ :=
+  sSup ((fun x => ‖grad3 H.h x‖) '' {x ∈ D.Ω | H.h x = t})
 
 /-! ### 4. Steady kinetic unipolar flows (H1)–(H3) -/
 
@@ -233,7 +235,6 @@ structure ColdKineticFlow (D : DiodeDomain) (P : PhysicalParams) where
   φ_Γ₀ : ∀ x ∈ D.Γ₀, φ x = 0
   φ_Γ₁ : ∀ x ∈ D.Γ₁, φ x = P.V
   φ_ΓN : ∀ x ∈ D.ΓN, inner ℝ (grad3 φ x) (D.ν x) = 0
-  grad_φ_Γ₀_nonpos : ∀ x ∈ D.Γ₀, inner ℝ (grad3 φ x) (D.ν x) ≤ 0
   int_grad_φ_Γ₀ : IntegrableOn (fun x => inner ℝ (grad3 φ x) (D.ν x)) D.Γ₀ D.σ₀
   int_grad_φ_Γ₁ : IntegrableOn (fun x => inner ℝ (grad3 φ x) (D.ν x)) D.Γ₁ D.σ₁
   int_grad_φ_ΓN : IntegrableOn (fun x => inner ℝ (grad3 φ x) (D.ν x)) D.ΓN D.σN
@@ -269,7 +270,6 @@ structure RelKineticFlow (D : DiodeDomain) (P : PhysicalParams) (c : ℝ) where
   φ_Γ₀ : ∀ x ∈ D.Γ₀, φ x = 0
   φ_Γ₁ : ∀ x ∈ D.Γ₁, φ x = P.V
   φ_ΓN : ∀ x ∈ D.ΓN, inner ℝ (grad3 φ x) (D.ν x) = 0
-  grad_φ_Γ₀_nonpos : ∀ x ∈ D.Γ₀, inner ℝ (grad3 φ x) (D.ν x) ≤ 0
   int_grad_φ_Γ₀ : IntegrableOn (fun x => inner ℝ (grad3 φ x) (D.ν x)) D.Γ₀ D.σ₀
   int_grad_φ_Γ₁ : IntegrableOn (fun x => inner ℝ (grad3 φ x) (D.ν x)) D.Γ₁ D.σ₁
   int_grad_φ_ΓN : IntegrableOn (fun x => inner ℝ (grad3 φ x) (D.ν x)) D.ΓN D.σN
@@ -380,7 +380,6 @@ structure SturmPiconeFamily (D : DiodeDomain) where
   Wε_nonneg : ∀ ε > 0, ∀ x ∈ closure D.Ω, 0 ≤ Wε ε x
   ηε_ge_eps : ∀ ε > 0, ∀ x ∈ closure D.Ω, ε ≤ ηε ε x
   Wε_Γ₁ : ∀ ε > 0, ∀ x ∈ D.Γ₁, Wε ε x = 0
-  grad_Wε_Γ₀_nonneg : ∀ ε > 0, ∀ x ∈ D.Γ₀, 0 ≤ inner ℝ (grad3 (Wε ε) x) (D.ν x)
   grad_Wε_Γ₁_nonpos : ∀ ε > 0, ∀ x ∈ D.Γ₁, inner ℝ (grad3 (Wε ε) x) (D.ν x) ≤ 0
   grad_Wε_ΓN : ∀ ε > 0, ∀ x ∈ D.ΓN, inner ℝ (grad3 (Wε ε) x) (D.ν x) = 0
   grad_ηε_ΓN : ∀ ε > 0, ∀ x ∈ D.ΓN, inner ℝ (grad3 (ηε ε) x) (D.ν x) = 0

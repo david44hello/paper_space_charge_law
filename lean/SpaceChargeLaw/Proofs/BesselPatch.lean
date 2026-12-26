@@ -252,7 +252,7 @@ theorem thm_3_patch_capacity_3d (D : DiodeDomain) (P : PhysicalParams)
   have ⟨hInt1, _, hmaster⟩ := prop_1_master_weighted D P.hV S
     F.contOn_φ F.contDiff_φ F.contOn_grad_φ
     (fun x hx => (hpot x hx).1) hlap_nn F.φ_Γ₀ (fun x hx => (F.φ_Γ₁ x hx).le) F.φ_ΓN
-    F.grad_φ_Γ₀_nonpos F.int_grad_φ_Γ₀ F.int_lap_φ F.int_grad_sq_φ
+    F.int_grad_φ_Γ₀ F.int_lap_φ F.int_grad_sq_φ
   have hdef_nn : 0 ≤ (4 / 3 : ℝ) * ∫ x in D.Ω, S.W x * (S.η x) ^ 2 *
       ‖grad3 (fun y => (F.φ y) ^ ((3 : ℝ) / 4) / S.η y) x‖ ^ 2 := by
     refine mul_nonneg (by norm_num) (setIntegral_nonneg D.isOpen_Ω.measurableSet fun x hx => ?_)

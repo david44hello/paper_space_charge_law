@@ -26,7 +26,7 @@ lemma curved_coarea_weight_ge (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotenti
     (hI_eq : I = ∫ x in D.Γ₁, inner ℝ (J x) (D.ν x) ∂D.σ₁)
     {g M : ℝ → ℝ}
     (hg_nonneg : ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 ≤ g t)
-    (hM_pos : ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < M t)
+    (hM_pos : ∀ᵐ t ∂(volume.restrict (Set.Ioo (0 : ℝ) 1)), 0 < M t)
     (hM_bound : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ᵐ x ∂(C.muSlice t), ‖grad3 H.h x‖ ≤ M t)
     (hInt_gJ : IntegrableOn (fun x => g (H.h x) * ‖J x‖) D.Ω volume)
     (hInt_gM : IntervalIntegrable (fun t => g t / M t) volume 0 1) :
@@ -56,14 +56,10 @@ lemma curved_coarea_weight_ge (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotenti
     ((hcontOn_J.norm.mul H.contOn_grad_h.norm).integrableOn_compact D.isCompact_closure_Ω).mono_set
       subset_closure
   have hJ_slice_int := (C.coarea_integrable_slice (fun x => ‖J x‖) hInt_normJ_gradh).1
-  have hne1 : ∀ᵐ t : ℝ ∂volume, t ≠ 1 := by
-    rw [ae_iff]
-    have : {t : ℝ | ¬t ≠ 1} = {(1 : ℝ)} := by ext t; simp
-    rw [this]; exact measure_singleton 1
   refine intervalIntegral.integral_mono_ae_restrict zero_le_one (hInt_gM.const_mul I) hslice_int ?_
   rw [Measure.restrict_congr_set Ioo_ae_eq_Icc.symm]
-  filter_upwards [hflux, hslice_ae_int, hJ_slice_int, C.ae_grad_h_ne_zero_slice,
-    ae_restrict_mem measurableSet_Ioo] with t ht_flux ht_q ht_J ht_gn ht_oo
+  filter_upwards [hflux, hslice_ae_int, hJ_slice_int, C.ae_grad_h_ne_zero_slice, hM_pos,
+    ae_restrict_mem measurableSet_Ioo] with t ht_flux ht_q ht_J ht_gn ht_Mpos ht_oo
   have h1 : (g t / M t) * ∫ x, ‖J x‖ ∂(C.muSlice t) ≤ ∫ x, q x ∂(C.muSlice t) := by
     rw [← integral_const_mul]
     refine integral_mono_ae (ht_J.const_mul _) ht_q ?_
@@ -76,16 +72,330 @@ lemma curved_coarea_weight_ge (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotenti
       _ ≤ g t * ‖J x‖ * (1 / ‖grad3 H.h x‖) :=
           mul_le_mul_of_nonneg_left hdiv (mul_nonneg (hg_nonneg t ht_oo) (norm_nonneg _))
       _ = g t * ‖J x‖ / ‖grad3 H.h x‖ := by ring
-  have hcoeff : 0 ≤ g t / M t := div_nonneg (hg_nonneg t ht_oo) (hM_pos t ht_oo).le
+  have hcoeff : 0 ≤ g t / M t := div_nonneg (hg_nonneg t ht_oo) ht_Mpos.le
   calc I * (g t / M t) = (g t / M t) * I := by ring
     _ ≤ (g t / M t) * ∫ x, ‖J x‖ ∂(C.muSlice t) := mul_le_mul_of_nonneg_left ht_flux.2 hcoeff
     _ ≤ ∫ x, q x ∂(C.muSlice t) := h1
 
-/-- Theorem 4(a) (`eq:thm4a`): Curved 3D relativistic space-charge ceiling for all `p ∈ [0, 1/2]`. -/
-theorem thm_4a_relativistic_curved (D : DiodeDomain) (P : PhysicalParams) (c : ℝ)
+/-! ### Equipotential peak vacuum field `peakVacGrad`: measurability, integrability, and positivity -/
+
+lemma peakVacGrad_nonneg (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀) (t : ℝ) :
+    0 ≤ peakVacGrad D H t :=
+  Real.sSup_nonneg fun _ ⟨_, _, hy⟩ => hy ▸ norm_nonneg _
+
+lemma exists_grad_h_upper_bound (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀) :
+    ∃ Gmax : ℝ, 0 < Gmax ∧ ∀ x ∈ closure D.Ω, ‖grad3 H.h x‖ ≤ Gmax := by
+  rcases D.isCompact_closure_Ω.exists_bound_of_continuousOn H.contOn_grad_h with ⟨G₀, hG₀⟩
+  exact ⟨max G₀ 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _),
+    fun x hx => le_trans (hG₀ x hx) (le_max_left _ _)⟩
+
+lemma bddAbove_peakVacGrad_set (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀) (t : ℝ) :
+    BddAbove ((fun x => ‖grad3 H.h x‖) '' {x ∈ D.Ω | H.h x = t}) := by
+  rcases exists_grad_h_upper_bound D H with ⟨Gmax, _, hGmax⟩
+  exact ⟨Gmax, fun _ ⟨x, hx, hy⟩ => hy ▸ hGmax x (subset_closure hx.1)⟩
+
+lemma norm_grad3_le_peakVacGrad (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀)
+    {x : Point3} (hx : x ∈ D.Ω) :
+    ‖grad3 H.h x‖ ≤ peakVacGrad D H (H.h x) :=
+  le_csSup (bddAbove_peakVacGrad_set D H (H.h x)) ⟨x, ⟨hx, rfl⟩, rfl⟩
+
+lemma peakVacGrad_le_of_bound (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀)
+    {Gmax : ℝ} (hGmax0 : 0 ≤ Gmax) (hGmax : ∀ x ∈ closure D.Ω, ‖grad3 H.h x‖ ≤ Gmax) (t : ℝ) :
+    peakVacGrad D H t ≤ Gmax :=
+  Real.sSup_le (fun _ ⟨x, hx, hy⟩ => hy ▸ hGmax x (subset_closure hx.1)) hGmax0
+
+lemma measurable_peakVacGrad (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀) :
+    Measurable (peakVacGrad D H) := by
+  refine measurable_of_Ioi fun c => ?_
+  by_cases hc : c < 0
+  · have hEq : peakVacGrad D H ⁻¹' Set.Ioi c = Set.univ := by
+      ext t
+      simp only [Set.mem_preimage, Set.mem_Ioi, Set.mem_univ, iff_true]
+      exact lt_of_lt_of_le hc (peakVacGrad_nonneg D H t)
+    rw [hEq]; exact MeasurableSet.univ
+  · push Not at hc
+    let U : Set Point3 := {x ∈ D.Ω | c < ‖grad3 H.h x‖}
+    have hU_open : IsOpen U :=
+      (H.contOn_grad_h.mono subset_closure).norm.isOpen_inter_preimage D.isOpen_Ω isOpen_Ioi
+    have hpre : peakVacGrad D H ⁻¹' Set.Ioi c = H.h '' U := by
+      ext t
+      simp only [Set.mem_preimage, Set.mem_Ioi, Set.mem_image, U, Set.mem_ofPred_eq]
+      constructor
+      · intro hlt
+        set S : Set ℝ := (fun x => ‖grad3 H.h x‖) '' {x ∈ D.Ω | H.h x = t}
+        have hne : S.Nonempty := by
+          by_contra hempty
+          rw [Set.not_nonempty_iff_eq_empty] at hempty
+          have : peakVacGrad D H t = 0 := by
+            change sSup S = 0
+            rw [hempty, Real.sSup_empty]
+          linarith
+        rcases (lt_csSup_iff (bddAbove_peakVacGrad_set D H t) hne).mp hlt with ⟨y, ⟨x, ⟨hxΩ, hht⟩, rfl⟩, hcy⟩
+        exact ⟨x, ⟨hxΩ, hcy⟩, hht⟩
+      · rintro ⟨x, ⟨hxΩ, hcx⟩, rfl⟩
+        exact lt_of_lt_of_le hcx (norm_grad3_le_peakVacGrad D H hxΩ)
+    rw [hpre]
+    -- Cover open `U ⊆ ℝ³` by a countable family of closed balls with rational centers and radii
+    let ratPt : (Fin 3 → ℚ) → Point3 := fun q =>
+      (EuclideanSpace.equiv (Fin 3) ℝ).symm (fun i => (q i : ℝ))
+    let Idx := {p : (Fin 3 → ℚ) × ℕ // Metric.closedBall (ratPt p.1) (1 / (p.2 + 1 : ℝ)) ⊆ U}
+    have hU_eq : U = ⋃ p : Idx, Metric.closedBall (ratPt p.1.1) (1 / (p.1.2 + 1 : ℝ)) := by
+      ext x
+      simp only [Set.mem_iUnion]
+      constructor
+      · intro hxU
+        rcases Metric.isOpen_iff.mp hU_open x hxU with ⟨ε, hε, hball⟩
+        rcases exists_nat_gt (2 / ε) with ⟨n, hn⟩
+        have hn_pos : (0 : ℝ) < n + 1 := by positivity
+        have hrad : 2 / (n + 1 : ℝ) < ε := by
+          have h1 : 2 / ε < (n + 1 : ℝ) := lt_trans hn (by linarith)
+          exact (div_lt_iff₀ hn_pos).mpr ((div_lt_iff₀ hε).mp h1 |> fun h => by linarith)
+        have hdelta : (0 : ℝ) < 1 / (2 * (n + 1 : ℝ)) := by positivity
+        have hex_q : ∀ i : Fin 3, ∃ q : ℚ, |(q : ℝ) - x i| < 1 / (2 * (n + 1 : ℝ)) := fun i => by
+          rcases exists_rat_btwn (show x i - 1 / (2 * (n + 1 : ℝ)) < x i + 1 / (2 * (n + 1 : ℝ)) by linarith)
+            with ⟨q, hq1, hq2⟩
+          exact ⟨q, abs_lt.mpr ⟨by linarith, by linarith⟩⟩
+        choose q hq using hex_q
+        have hdist : dist x (ratPt q) < 1 / (n + 1 : ℝ) := by
+          rw [EuclideanSpace.dist_eq]
+          have hsum : ∑ i : Fin 3, dist (x i) (ratPt q i) ^ 2 < (1 / (n + 1 : ℝ)) ^ 2 := by
+            have hterm : ∀ i : Fin 3, dist (x i) (ratPt q i) ^ 2 < (1 / (2 * (n + 1 : ℝ))) ^ 2 := by
+              intro i
+              have hdi : dist (x i) (ratPt q i) = |(q i : ℝ) - x i| := by
+                rw [Real.dist_eq, abs_sub_comm]; simp [ratPt]
+              rw [hdi]
+              exact sq_lt_sq' (by linarith [abs_nonneg ((q i : ℝ) - x i), hq i]) (hq i)
+            have h3 : ∑ i : Fin 3, dist (x i) (ratPt q i) ^ 2 <
+                ∑ _i : Fin 3, (1 / (2 * (n + 1 : ℝ))) ^ 2 :=
+              Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty fun i _ => hterm i
+            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h3
+            have hcmp : (3 : ℝ) * (1 / (2 * (n + 1 : ℝ))) ^ 2 < (1 / (n + 1 : ℝ)) ^ 2 := by
+              have hsq : 0 < (1 / (n + 1 : ℝ)) ^ 2 := by positivity
+              have : (3 : ℝ) * (1 / (2 * (n + 1 : ℝ))) ^ 2 = (3 / 4 : ℝ) * (1 / (n + 1 : ℝ)) ^ 2 := by
+                field_simp [hn_pos.ne']; ring
+              linarith
+            exact lt_trans h3 hcmp
+          calc Real.sqrt (∑ i : Fin 3, dist (x i) (ratPt q i) ^ 2)
+              < Real.sqrt ((1 / (n + 1 : ℝ)) ^ 2) := Real.sqrt_lt_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _) hsum
+            _ = 1 / (n + 1 : ℝ) := Real.sqrt_sq (by positivity)
+        have hsub : Metric.closedBall (ratPt q) (1 / (n + 1 : ℝ)) ⊆ U := by
+          intro y hy
+          apply hball
+          rw [Metric.mem_ball]
+          have hy' : dist y (ratPt q) ≤ 1 / (n + 1 : ℝ) := Metric.mem_closedBall.mp hy
+          have htri : dist y x ≤ dist y (ratPt q) + dist (ratPt q) x := dist_triangle y (ratPt q) x
+          rw [dist_comm (ratPt q) x] at htri
+          linarith [show (1 / (n + 1 : ℝ)) + (1 / (n + 1 : ℝ)) = 2 / (n + 1 : ℝ) by ring]
+        exact ⟨⟨(q, n), hsub⟩, Metric.mem_closedBall.mpr hdist.le⟩
+      · rintro ⟨p, hx_mem⟩
+        exact p.2 hx_mem
+    rw [hU_eq, Set.image_iUnion]
+    refine MeasurableSet.iUnion fun p => ?_
+    have hcomp : IsCompact (Metric.closedBall (ratPt p.1.1) (1 / (p.1.2 + 1 : ℝ))) :=
+      isCompact_closedBall _ _
+    have hsub_cl : Metric.closedBall (ratPt p.1.1) (1 / (p.1.2 + 1 : ℝ)) ⊆ closure D.Ω :=
+      subset_trans p.2 (subset_trans (fun _ hy => hy.1) subset_closure)
+    exact (hcomp.image_of_continuousOn (H.contOn_h.mono hsub_cl)).isClosed.measurableSet
+
+lemma intervalIntegrable_wp_sq {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) :
+    IntervalIntegrable (fun t => (wp p t) ^ 2) volume 0 1 := by
+  unfold wp
+  split_ifs with h13
+  · -- `p = 1/3`: `(-log t)² = (log t)² ≤ 16 * t^(-1/2)` on `(0, 1]`
+    have hdom : IntervalIntegrable (fun t : ℝ => (16 : ℝ) * t ^ (-(1 : ℝ) / 2)) volume 0 1 :=
+      (intervalIntegral.intervalIntegrable_rpow' (by norm_num)).const_mul 16
+    have hmeas : AEStronglyMeasurable (fun t : ℝ => (-Real.log t) ^ 2)
+        (volume.restrict (Set.uIoc 0 1)) :=
+      (Real.measurable_log.neg.pow_const 2).aestronglyMeasurable
+    rw [intervalIntegrable_iff] at hdom ⊢
+    refine hdom.mono' hmeas ?_
+    filter_upwards [ae_restrict_mem measurableSet_uIoc] with t ht
+    rw [Set.uIoc_of_le zero_le_one] at ht
+    have ht0 : 0 < t := ht.1
+    have ht1 : t ≤ 1 := ht.2
+    rw [Real.norm_of_nonneg (sq_nonneg _), neg_sq]
+    have hu_pos : 0 < t ^ (-(1 : ℝ) / 4) := Real.rpow_pos_of_pos ht0 _
+    have hlog_eq : -Real.log t = 4 * Real.log (t ^ (-(1 : ℝ) / 4)) := by
+      rw [Real.log_rpow ht0]; ring
+    have hlog_nn : 0 ≤ -Real.log t := neg_nonneg.mpr (Real.log_nonpos ht0.le ht1)
+    have hlog_le : -Real.log t ≤ 4 * t ^ (-(1 : ℝ) / 4) := by
+      rw [hlog_eq]
+      have := Real.log_le_sub_one_of_pos hu_pos
+      linarith
+    have hsq : (Real.log t) ^ 2 ≤ (4 * t ^ (-(1 : ℝ) / 4)) ^ 2 := by
+      rw [← neg_sq]
+      exact pow_le_pow_left₀ hlog_nn hlog_le 2
+    have hpow2 : (4 * t ^ (-(1 : ℝ) / 4)) ^ 2 = 16 * t ^ (-(1 : ℝ) / 2) := by
+      rw [mul_pow, ← Real.rpow_natCast (t ^ (-(1 : ℝ) / 4)) 2, ← Real.rpow_mul ht0.le]; norm_num
+    linarith
+  · set α : ℝ := (3 * p - 1) / (p + 1) with hα_def
+    have hp1' : 0 < p + 1 := by linarith
+    have hα_le : α ≤ 1 / 3 := by
+      rw [hα_def, div_le_iff₀ hp1']; linarith
+    have h1 : IntervalIntegrable (fun t : ℝ => t ^ (-2 * α)) volume 0 1 :=
+      intervalIntegral.intervalIntegrable_rpow' (by linarith)
+    have h2 : IntervalIntegrable (fun t : ℝ => t ^ (-α)) volume 0 1 :=
+      intervalIntegral.intervalIntegrable_rpow' (by linarith)
+    have hcomb : IntervalIntegrable (fun t : ℝ => (t ^ (-2 * α) - 2 * t ^ (-α) + 1) / α ^ 2)
+        volume 0 1 :=
+      ((h1.sub (h2.const_mul 2)).add intervalIntegrable_const).div_const (α ^ 2)
+    refine hcomb.congr_ae ?_
+    filter_upwards [ae_restrict_mem measurableSet_uIoc] with t ht
+    rw [Set.uIoc_of_le zero_le_one] at ht
+    have hsq : (t ^ (-α)) ^ 2 = t ^ (-2 * α) := by
+      rw [← Real.rpow_natCast (t ^ (-α)) 2, ← Real.rpow_mul ht.1.le]; congr 1; ring
+    symm; rw [div_pow, sub_sq, hsq]; ring
+
+/-- Key envelope theorem: for `p ∈ [0, 1/2]`, `peakVacGrad D H` is strictly positive a.e. on
+`(0, 1)`, `wp p / peakVacGrad D H` is `IntervalIntegrable` on `[0, 1]`, and its integral on
+`[0, 1]` is strictly positive (discharging all slice-envelope integrability/positivity hypotheses). -/
+lemma peakVacGrad_wp_integrable_and_pos (D : DiodeDomain) {ε₀ : ℝ} (hε₀ : 0 < ε₀)
+    (H : VacuumPotential D ε₀) (C : CoareaSlicing D H) {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) :
+    (∀ᵐ t ∂(volume.restrict (Set.Ioo (0 : ℝ) 1)), 0 < peakVacGrad D H t) ∧
+    IntervalIntegrable (fun t => wp p t / peakVacGrad D H t) volume 0 1 ∧
+    0 < ∫ t in (0 : ℝ)..1, wp p t / peakVacGrad D H t := by
+  have hflux_h := lem_1_equipotential_flux_general D H C (grad3 H.h) (H.Cvac / ε₀)
+    (contDiffOn_grad3 D.isOpen_Ω H.contDiff_h) H.contOn_grad_h
+    (fun x hx => by rw [div3_grad3]; exact H.harmonic_h x hx)
+    H.h_ΓN H.int_grad_h_Γ₁
+    (by rw [H.Cvac_eq]; field_simp [hε₀.ne'])
+  have hInt_inv_prod : IntegrableOn (fun x => (‖grad3 H.h x‖)⁻¹ * ‖grad3 H.h x‖) D.Ω volume := by
+    have h1 : IntegrableOn (fun _ : Point3 => (1 : ℝ)) D.Ω volume :=
+      (continuousOn_const.integrableOn_compact D.isCompact_closure_Ω).mono_set subset_closure
+    refine h1.congr_fun_ae ?_
+    filter_upwards [C.ae_grad_h_ne_zero] with x hx
+    exact (inv_mul_cancel₀ (norm_ne_zero_iff.mpr hx)).symm
+  have hInt_norm_prod : IntegrableOn (fun x => ‖grad3 H.h x‖ * ‖grad3 H.h x‖) D.Ω volume :=
+    ((H.contOn_grad_h.norm.mul H.contOn_grad_h.norm).integrableOn_compact
+      D.isCompact_closure_Ω).mono_set subset_closure
+  have hnorm_slice_int := (C.coarea_integrable_slice (fun x => ‖grad3 H.h x‖) hInt_norm_prod).1
+  have hinv_slice := C.coarea_integrable_slice (fun x => (‖grad3 H.h x‖)⁻¹) hInt_inv_prod
+  have hCvac_div_pos : 0 < H.Cvac / ε₀ := div_pos H.Cvac_pos hε₀
+  -- 1. Strict positivity a.e. on `(0, 1)` and pointwise AM-GM upper bound
+  have hae_pos_and_bd : ∀ᵐ t ∂(volume.restrict (Set.Ioo (0 : ℝ) 1)),
+      0 < peakVacGrad D H t ∧
+      wp p t / peakVacGrad D H t ≤
+        (Real.sqrt (ε₀ / H.Cvac) / 2) *
+          ((wp p t) ^ 2 + ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t)) := by
+    filter_upwards [hflux_h, hnorm_slice_int, hinv_slice.1, C.ae_grad_h_ne_zero_slice,
+      ae_restrict_mem measurableSet_Ioo] with t ht_flux ht_norm ht_inv ht_gn ht_oo
+    have hM_nn : 0 ≤ peakVacGrad D H t := peakVacGrad_nonneg D H t
+    have hM_pos : 0 < peakVacGrad D H t := by
+      by_contra hle
+      push Not at hle
+      have hM0 : peakVacGrad D H t = 0 := le_antisymm hle hM_nn
+      have hae0 : ∀ᵐ x ∂(C.muSlice t), ‖grad3 H.h x‖ = 0 := by
+        filter_upwards [C.supported_slice t ht_oo] with x hx
+        have h1 := norm_grad3_le_peakVacGrad D H hx.1
+        rw [hx.2, hM0] at h1
+        exact le_antisymm h1 (norm_nonneg _)
+      have hint0 : ∫ x, ‖grad3 H.h x‖ ∂(C.muSlice t) = 0 := by
+        rw [integral_congr_ae hae0, integral_zero]
+      linarith [ht_flux.2]
+    refine ⟨hM_pos, ?_⟩
+    -- On `Σ_t`, `‖∇h‖ ≤ M(t)² * ‖∇h‖⁻¹`, so `C_vac / ε₀ ≤ M(t)² * ∫_{Σ_t} ‖∇h‖⁻¹`
+    have hpt_slice : ∀ᵐ x ∂(C.muSlice t),
+        ‖grad3 H.h x‖ ≤ (peakVacGrad D H t) ^ 2 * (‖grad3 H.h x‖)⁻¹ := by
+      filter_upwards [C.supported_slice t ht_oo, ht_gn] with x hx hgn
+      have hpos : 0 < ‖grad3 H.h x‖ := norm_pos_iff.mpr hgn
+      have hle : ‖grad3 H.h x‖ ≤ peakVacGrad D H t := by
+        have := norm_grad3_le_peakVacGrad D H hx.1; rwa [hx.2] at this
+      have hsq : ‖grad3 H.h x‖ ^ 2 ≤ (peakVacGrad D H t) ^ 2 :=
+        pow_le_pow_left₀ hpos.le hle 2
+      have hmul := mul_le_mul_of_nonneg_right hsq (inv_nonneg.mpr hpos.le)
+      have hcancel : ‖grad3 H.h x‖ ^ 2 * (‖grad3 H.h x‖)⁻¹ = ‖grad3 H.h x‖ := by
+        field_simp [hpos.ne']
+      rwa [hcancel] at hmul
+    have hint_le : H.Cvac / ε₀ ≤
+        (peakVacGrad D H t) ^ 2 * ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t) := by
+      rw [← integral_const_mul]
+      exact le_trans ht_flux.2 (integral_mono_ae ht_norm (ht_inv.const_mul _) hpt_slice)
+    have hinv_int_nn : 0 ≤ ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t) :=
+      integral_nonneg fun _ => inv_nonneg.mpr (norm_nonneg _)
+    have hsq_inv : ((peakVacGrad D H t)⁻¹) ^ 2 ≤
+        (ε₀ / H.Cvac) * ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t) := by
+      have hM2 : 0 < (peakVacGrad D H t) ^ 2 := sq_pos_of_pos hM_pos
+      have h1 : (H.Cvac / ε₀) / (peakVacGrad D H t) ^ 2 ≤
+          ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t) :=
+        (div_le_iff₀ hM2).mpr (by linarith)
+      have h2 := mul_le_mul_of_nonneg_left h1 (div_nonneg hε₀.le H.Cvac_pos.le)
+      have hsimp : (ε₀ / H.Cvac) * ((H.Cvac / ε₀) / (peakVacGrad D H t) ^ 2) =
+          ((peakVacGrad D H t)⁻¹) ^ 2 := by
+        field_simp [hε₀.ne', H.Cvac_pos.ne', hM_pos.ne']
+      rwa [hsimp] at h2
+    have hinv_le : (peakVacGrad D H t)⁻¹ ≤
+        Real.sqrt (ε₀ / H.Cvac) * Real.sqrt (∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t)) := by
+      rw [← Real.sqrt_mul (div_nonneg hε₀.le H.Cvac_pos.le)]
+      calc (peakVacGrad D H t)⁻¹ = Real.sqrt (((peakVacGrad D H t)⁻¹) ^ 2) :=
+            (Real.sqrt_sq (inv_nonneg.mpr hM_pos.le)).symm
+        _ ≤ Real.sqrt ((ε₀ / H.Cvac) * ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t)) :=
+            Real.sqrt_le_sqrt hsq_inv
+    have hwp_nn : 0 ≤ wp p t := wp_nonneg hp0 (by linarith) ht_oo.1 ht_oo.2.le
+    have hamgm : wp p t * Real.sqrt (∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t)) ≤
+        (1 / 2 : ℝ) * ((wp p t) ^ 2 + ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t)) := by
+      have hsq_rt : (Real.sqrt (∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t))) ^ 2 =
+          ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t) := Real.sq_sqrt hinv_int_nn
+      nlinarith [sq_nonneg (wp p t - Real.sqrt (∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t))), hsq_rt]
+    calc wp p t / peakVacGrad D H t
+        = wp p t * (peakVacGrad D H t)⁻¹ := div_eq_mul_inv _ _
+      _ ≤ wp p t * (Real.sqrt (ε₀ / H.Cvac) * Real.sqrt (∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t))) :=
+          mul_le_mul_of_nonneg_left hinv_le hwp_nn
+      _ = Real.sqrt (ε₀ / H.Cvac) * (wp p t * Real.sqrt (∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t))) := by
+          ring
+      _ ≤ Real.sqrt (ε₀ / H.Cvac) *
+          ((1 / 2 : ℝ) * ((wp p t) ^ 2 + ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t))) :=
+          mul_le_mul_of_nonneg_left hamgm (Real.sqrt_nonneg _)
+      _ = (Real.sqrt (ε₀ / H.Cvac) / 2) *
+          ((wp p t) ^ 2 + ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t)) := by ring
+  have hae_pos : ∀ᵐ t ∂(volume.restrict (Set.Ioo (0 : ℝ) 1)), 0 < peakVacGrad D H t :=
+    hae_pos_and_bd.mono fun _ h => h.1
+  -- 2. `IntervalIntegrable (fun t => wp p t / peakVacGrad D H t) volume 0 1`
+  have hInt_wpM : IntervalIntegrable (fun t => wp p t / peakVacGrad D H t) volume 0 1 := by
+    have hdom : IntervalIntegrable (fun t =>
+        (Real.sqrt (ε₀ / H.Cvac) / 2) *
+          ((wp p t) ^ 2 + ∫ x, (‖grad3 H.h x‖)⁻¹ ∂(C.muSlice t))) volume 0 1 :=
+      ((intervalIntegrable_wp_sq hp0 hp1).add hinv_slice.2).const_mul _
+    have hmeas_wp : Measurable (wp p) := by
+      unfold wp
+      split_ifs
+      · exact Real.measurable_log.neg
+      · exact ((measurable_id.pow_const _).sub measurable_const).div_const _
+    have hmeas : AEStronglyMeasurable (fun t => wp p t / peakVacGrad D H t)
+        (volume.restrict (Set.uIoc 0 1)) :=
+      (hmeas_wp.div (measurable_peakVacGrad D H)).aestronglyMeasurable
+    rw [intervalIntegrable_iff] at hdom ⊢
+    refine hdom.mono' hmeas ?_
+    rw [Set.uIoc_of_le zero_le_one, Measure.restrict_congr_set Ioo_ae_eq_Ioc.symm]
+    filter_upwards [hae_pos_and_bd, ae_restrict_mem measurableSet_Ioo] with t ht ht_oo
+    have hnn : 0 ≤ wp p t / peakVacGrad D H t :=
+      div_nonneg (wp_nonneg hp0 (by linarith) ht_oo.1 ht_oo.2.le) ht.1.le
+    rw [Real.norm_of_nonneg hnn]
+    exact ht.2
+  -- 3. Strict positivity `0 < ∫ t in 0..1, wp p t / peakVacGrad D H t` via `peakVacGrad ≤ Gmax`
+  have hden_pos : 0 < ∫ t in (0 : ℝ)..1, wp p t / peakVacGrad D H t := by
+    rcases exists_grad_h_upper_bound D H with ⟨Gmax, hGmax_pos, hGmax⟩
+    have hlb_int : IntervalIntegrable (fun t => wp p t / Gmax) volume 0 1 :=
+      (intervalIntegrable_wp hp0 (by linarith)).div_const Gmax
+    have hmono : ∫ t in (0 : ℝ)..1, wp p t / Gmax ≤
+        ∫ t in (0 : ℝ)..1, wp p t / peakVacGrad D H t := by
+      refine intervalIntegral.integral_mono_ae_restrict zero_le_one hlb_int hInt_wpM ?_
+      rw [Measure.restrict_congr_set Ioo_ae_eq_Icc.symm]
+      filter_upwards [hae_pos, ae_restrict_mem measurableSet_Ioo] with t ht_pos ht_oo
+      exact div_le_div_of_nonneg_left (wp_nonneg hp0 (by linarith) ht_oo.1 ht_oo.2.le) ht_pos
+        (peakVacGrad_le_of_bound D H hGmax_pos.le hGmax t)
+    have hlb_val : 0 < ∫ t in (0 : ℝ)..1, wp p t / Gmax := by
+      rw [intervalIntegral.integral_div, integral_wp_eq hp0 (by linarith)]
+      have : 0 < p + 1 := by linarith
+      have : 0 < 1 - p := by linarith
+      positivity
+    linarith
+  exact ⟨hae_pos, hInt_wpM, hden_pos⟩
+
+/-- General-envelope version of Theorem 4(a) (library helper for arbitrary upper envelope `M`). -/
+theorem thm_4a_relativistic_curved_of_envelope (D : DiodeDomain) (P : PhysicalParams) (c : ℝ)
     (H : VacuumPotential D P.ε₀) (C : CoareaSlicing D H) (F : RelKineticFlow D P c)
     (M : ℝ → ℝ)
-    (hM_pos : ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < M t)
+    (hM_pos : ∀ᵐ t ∂(volume.restrict (Set.Ioo (0 : ℝ) 1)), 0 < M t)
     (hM_bound : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ᵐ x ∂(C.muSlice t), ‖grad3 H.h x‖ ≤ M t)
     {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2)
     (hInt_wpM : IntervalIntegrable (fun t => wp p t / M t) volume 0 1)
@@ -113,7 +423,7 @@ theorem thm_4a_relativistic_curved (D : DiodeDomain) (P : PhysicalParams) (c : �
   have ⟨_, hInt1, _, hmaster⟩ := prop_1_master_power_law D P.hε₀ P.hV H
     F.contOn_φ F.contDiff_φ F.contOn_grad_φ
     (fun x hx => (hpot x hx).1) hlap_nonneg F.φ_Γ₀ (fun x hx => (F.φ_Γ₁ x hx).le) F.φ_ΓN
-    F.grad_φ_Γ₀_nonpos F.int_grad_φ_Γ₀ F.int_lap_φ F.int_grad_sq_φ hp0 (by linarith)
+    F.int_lap_φ F.int_grad_sq_φ hp0 (by linarith)
   have hgrad_def_nonneg :
       0 ≤ (4 * p / (p + 1)) * (∫ x in D.Ω, wp p (H.h x) * (H.h x) ^ 2 *
         ‖grad3 (fun y => (F.φ y) ^ ((p + 1) / 2) / H.h y) x‖ ^ 2) := by
@@ -212,6 +522,26 @@ theorem thm_4a_relativistic_curved (D : DiodeDomain) (P : PhysicalParams) (c : �
     _ = P.ε₀ * c * (P.m * c ^ 2 / P.e) * (H.Cvac / P.ε₀) *
         (relCp p ψV * ψV ^ (p + 1) / ((p + 1) * ∫ t in (0 : ℝ)..1, wp p t / M t)) := by ring
 
+/-- Theorem 4(a) (`eq:thm4a`): Curved 3D relativistic space-charge ceiling for all `p ∈ [0, 1/2]`
+with the paper's equipotential peak vacuum field `M(t) = peakVacGrad D H t`, proving denominator
+integrability and strict positivity directly (zero envelope hypotheses). -/
+theorem thm_4a_relativistic_curved (D : DiodeDomain) (P : PhysicalParams) (c : ℝ)
+    (H : VacuumPotential D P.ε₀) (C : CoareaSlicing D H) (F : RelKineticFlow D P c)
+    {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) :
+    let ψV : ℝ := P.e * P.V / (P.m * c ^ 2)
+    let M : ℝ → ℝ := peakVacGrad D H
+    IntervalIntegrable (fun t => wp p t / M t) volume 0 1 ∧
+    0 < (∫ t in (0 : ℝ)..1, wp p t / M t) ∧
+    F.I ≤ P.ε₀ * c * (P.m * c ^ 2 / P.e) * (H.Cvac / P.ε₀) *
+      (relCp p ψV * ψV ^ (p + 1) / ((p + 1) * ∫ t in (0 : ℝ)..1, wp p t / M t)) := by
+  intro ψV M
+  have ⟨hae_pos, hInt_wpM, hden_pos⟩ := peakVacGrad_wp_integrable_and_pos D P.hε₀ H C hp0 hp1
+  have hM_bound : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ᵐ x ∂(C.muSlice t), ‖grad3 H.h x‖ ≤ M t := fun t ht =>
+    (C.supported_slice t ht).mono fun x hx => by
+      have := norm_grad3_le_peakVacGrad D H hx.1; rwa [hx.2] at this
+  exact ⟨hInt_wpM, hden_pos,
+    thm_4a_relativistic_curved_of_envelope D P c H C F M hae_pos hM_bound hp0 hp1 hInt_wpM hden_pos⟩
+
 /-- Theorem 4(b) (`eq:thm4b`): Planar and periodic 3D relativistic space-charge ceiling for all
 `p ∈ [0, 1/2]`, recovering exact non-relativistic `I_CL` at `p = 1/2` and exact ultra-relativistic
 Jory–Trivelpiece ceiling `2 ε₀ c F(ψ_V) V A / d² < 2 ε₀ c V A / d²` at `p = 0`. -/
@@ -232,7 +562,8 @@ theorem thm_4b_relativistic_planar (D : DiodeDomain) (P : PhysicalParams) (c : �
         (2 * (1 - p) / (p + 1) ^ 2 * relCp p ψV * ψV ^ (p + 1)) := by
     intro p ⟨hp0, hp1⟩
     let M : ℝ → ℝ := fun _ => 1 / G.d
-    have hM_pos : ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < M t := fun _ _ => by have := G.hd; positivity
+    have hM_pos : ∀ᵐ t ∂(volume.restrict (Set.Ioo (0 : ℝ) 1)), 0 < M t :=
+      Eventually.of_forall fun _ => by have := G.hd; positivity
     have hM_bd : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ᵐ x ∂(C.muSlice t), ‖grad3 H.h x‖ ≤ M t := by
       intro t ht
       filter_upwards [C.supported_slice t ht] with x hx
@@ -265,7 +596,7 @@ theorem thm_4b_relativistic_planar (D : DiodeDomain) (P : PhysicalParams) (c : �
       have hp1' : 0 < p + 1 := by linarith
       have h1mp' : 0 < 1 - p := by linarith
       positivity
-    have h4a := thm_4a_relativistic_curved D P c H C F M hM_pos hM_bd hp0 hp1 hint_wpM hden_pos
+    have h4a := thm_4a_relativistic_curved_of_envelope D P c H C F M hM_pos hM_bd hp0 hp1 hint_wpM hden_pos
     rw [hden_eq, G.Cvac_planar] at h4a
     have hε₀_ne : P.ε₀ ≠ 0 := P.hε₀.ne'
     have hd_ne : G.d ≠ 0 := G.hd.ne'
