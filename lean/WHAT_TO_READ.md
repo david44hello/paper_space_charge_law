@@ -1,6 +1,8 @@
 # What to read
 
-The comments above the compared theorems name all hypotheses. All other comments of the library, also those at the head of a file, are short descriptions. They do not always repeat each hypothesis. What is proved is the Lean statement below the comment.
+The comments above the compared theorems summarize their parameter hypotheses; full structure hypotheses are in `SpaceChargeLaw/Defs/Basic.lean` and `RegistryChallenge.lean`. All other comments of the library, also those at the head of a file, are short descriptions. They do not always repeat each hypothesis. What is proved is the Lean statement below the comment.
+
+The comparison used version 1 of the paper. Version 2 keeps the same mathematical text and numbering. The `paper_lines` column in [the claim map](CLAIM_MAP.tsv) points to [the version 2 source](../paper/space_charge_law_v2.tex).
 
 This folder formalizes and proves in Lean 4.37.1 eight compared theorems (Proposition 1, Theorem 1, Theorem 2(a), Theorem 4, and Theorem 5(b)) together with supporting library results for *The Child–Langmuir Law Caps Steady Cold Unipolar 3D Parallel-Plate Current in Any Static Magnetic Field* by Dave Goel (version 1; `space_charge_law_v1.tex` sha256 `85d1021cc821029829e9b7ca8323b95d97ff9ed8774a33862fa81d3f166dcd74`, `space_charge_law_v1.pdf` sha256 `a292f751279a5c7e9a60975aef7c2adb6eabe20f538d62908bce9c5a65848900`):
 
@@ -20,7 +22,7 @@ All flow proofs work with smooth, non-periodic fields (`φ, h ∈ C²(Ω)` with 
 - `DiodeDomain.weak_max_principle`: weak maximum principle for mixed Dirichlet–Neumann elliptic problems (standard elliptic maximum principle, e.g., Gilbarg–Trudinger Ch. 3 & Ch. 8).
 - `VacuumPotential`: existence of harmonic `h`, `0 < h < 1`, and boundary normal-derivative signs `∂_n h ≤ 0` on `Γ₀`, `∂_n h ≥ 0` on `Γ₁` (and `∂_n φ ≤ 0` on `Γ₀` in cold flows).
 - `CoareaSlicing`: Federer coarea formula along vacuum equipotentials and `∇h ≠ 0` a.e. (Evans–Gariepy Thm. 3.11, Federer Thm. 3.2.12).
-- In library modules only: `ModifiedBesselOneSixth` (NIST DLMF Eqs. 10.28.2, 10.30.1), `BesselOneSixthODE` (NIST DLMF Sec. 10.21), and `ConvexPatchData.steiner_area`.
+- In library modules only: `LangmuirBlodgett1D` (1D radial Langmuir–Blodgett profile), `ModifiedBesselOneSixth` (NIST DLMF Eqs. 10.28.2, 10.30.1), `BesselOneSixthODE` (NIST DLMF Sec. 10.21), and `ConvexPatchData.steiner_area`.
 
 Not formalized:
 - Periodic slabs and `y`-periodic cells (Theorems 1, 4(b), 5(a), 5(b)).
@@ -36,7 +38,7 @@ Not formalized:
 - [SpaceChargeLaw/Defs/Basic.lean](SpaceChargeLaw/Defs/Basic.lean): all public definitions and structures used in the compared statements and library proofs.
 - [SpaceChargeLaw/Proofs/Kinetic.lean](SpaceChargeLaw/Proofs/Kinetic.lean): 3D differential calculus helpers (`partial3`, `grad3`, `laplacian3`, `div3`) and proof of Lemma 1 (non-relativistic and relativistic potential bounds, kinetic current bounds, and equipotential flux for a.e. `t ∈ (0, 1)`).
 - [SpaceChargeLaw/Proofs/Relativistic.lean](SpaceChargeLaw/Proofs/Relativistic.lean): algebraic analysis of `relF`, `relPsiStar`, and `relCp` for Theorem 4 (`F(ψ) ≤ c_p(ψ_V) ψ^p` on `(0, ψ_V]`).
-- [SpaceChargeLaw/Proofs/MasterIdentity.lean](SpaceChargeLaw/Proofs/MasterIdentity.lean): pointwise Hardy–Sturm–Picone divergence identity (`div3_master_field`), `δ ↓ 0` and `ε ↓ 0` limit passage via Fatou/dominated convergence, and proof of Proposition 1(1)–(2).
+- [SpaceChargeLaw/Proofs/MasterIdentity.lean](SpaceChargeLaw/Proofs/MasterIdentity.lean): pointwise Hardy–Sturm–Picone divergence identity (`div3_master_field`), `δ ↓ 0` and `ε ↓ 0` limit passage via Fatou's lemma, and proof of Proposition 1(1)–(2).
 - [SpaceChargeLaw/Proofs/Planar.lean](SpaceChargeLaw/Proofs/Planar.lean): planar coarea lower bound and proof of Theorem 1 (deficit inequality, `I ≤ I_CL`, and one-way rigidity including ballistic velocity support).
 - [SpaceChargeLaw/Proofs/RelativisticMain.lean](SpaceChargeLaw/Proofs/RelativisticMain.lean): curved coarea lower bound and proof of Theorem 4(a) and Theorem 4(b) (including `I_CL` and Jory–Trivelpiece limits).
 - [SpaceChargeLaw/Proofs/CurvedLB.lean](SpaceChargeLaw/Proofs/CurvedLB.lean): proof of Theorem 2(a) and 1D ODE / abstract ceiling components of Theorem 2(b).
@@ -47,7 +49,7 @@ Not formalized:
 ## Where Lean takes another route
 
 - **Classical regularity vs. weak Sobolev traces:** instead of formalizing weak `H¹` boundary traces and Stampacchia truncations, the Lean proofs work on classical `C²(Ω)` potentials with `∇φ` continuous on `cl Ω` and `J ∈ C¹(Ω) ∩ C⁰(cl Ω)`, keeping the exact same Sturm–Picone divergence identity, `δ ↓ 0` and `ε ↓ 0` regularization limits (via Fatou's lemma from Mathlib), and Hardy–Child–Langmuir factorization. Slicing in the planar theorems also uses `CoareaSlicing`, and the half-cylinder split uses `SplitPlanarGreen.vol_split`.
-- **Appendix A.5 (`BesselPatch.lean`):** proved completely from Mathlib calculus and `BesselOneSixthODE`, establishing the exact zero-spacing lower bound `z_{k+1} - z_k > 3` and the strict monotonic decay `A_{m+1} < A_m` by direct Sturm comparison against `sin(t - z_k)` and explicit integral comparison on each half-wave.
+- **Appendix A.5 (`BesselPatch.lean`):** proved completely from Mathlib calculus and `BesselOneSixthODE`, establishing the exact zero-spacing lower bound `z_{k+1} - z_k > 3` and the strict monotonic decay `A_{m+1} < A_m` by direct Sturm comparison against `sin((π/3)(t - z_k))` and explicit integral comparison on each half-wave.
 - **Theorem 5(a) Beta–Gamma integral (`HullJaffe.lean`):** evaluated directly from Mathlib's `Complex.betaIntegral_eq_Gamma_mul_div` and `Real.Gamma_one_half_eq`.
 
 ## Comparing the statements and independent checkers
