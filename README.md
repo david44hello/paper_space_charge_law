@@ -12,7 +12,15 @@ The classical Child–Langmuir law (1911–1913) caps the steady electron curren
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_space_charge_law/tree/v2.01/lean (checked with `lake comparator` using `nanoda` 0.4.32; also mirrored at `main/lean`). Eight compared statements covering Proposition 1, Theorem 1 (with one-way rigidity), Theorem 2(a), Theorem 4, and Theorem 5(b) are proved from Lean's three standard axioms and explicit typed inputs — textbook geometric-analysis/PDE results (Gauss–Green, mixed weak maximum principle, Federer coarea) and smooth non-periodic regularity — passed as structure fields or theorem hypotheses rather than proved in Lean (not as custom axioms), with zero `sorry`. Smooth-cutoff boundary-layer arguments remove the cathode/anode normal-derivative sign hypotheses on `φ` and `h` (and on `Γ₀` for `W_ε`), and Theorems 2(a) and 4(a) prove coarea denominator integrability and positivity directly for `peakVacGrad`. Periodic slabs/cells, converse rigidity of Theorem 1, sharp-tip weak `H¹` traces, Theorem 2(b) and Theorem 3/Corollary 1 final current bounds, and numerical evaluations are outside Lean; see [`lean/README.md`](lean/README.md).
+Lean 4 source: https://github.com/david44hello/paper_space_charge_law/tree/v2.01/lean
+
+Lean 4 and nanoda 0.4.32 checked the proofs. The `lake comparator` check matched **eight conditional statements** for smooth, non-periodic settings. Two are the weighted inequalities of Proposition 1. The other six give the planar deficit and ceiling in Theorem 1 (including one direction of rigidity for a nonempty anode), the coarea ceiling in 2(a), the relativistic bounds for each `p ∈ [0, 1/2]` in 4, and the bounds for each admissible split and for a fixed balanced split in 5(b).
+
+The proofs use Lean's three standard axioms. Gauss–Green and a mixed maximum principle are explicit theorem inputs. They are not proved here. The approximating weights in Proposition 1(2) have nonpositive outward normal derivative at the anode. The flow results assume Gauss's law, current conservation, an energy cap, coarea slicing and a vacuum gradient nonzero almost everywhere in volume and on almost every slice. Planar results also assume `h = z/d` and `C_vac = ε₀ A/d`. The injected-beam bounds require integration formulas on both sides of the split.
+
+The scope excludes periodic cells, converse rigidity, weak boundary traces at sharp tips, the final radial bounds of 2(b), the infinite-slab result of 3, the current bounds of Corollary 1, and the optimization, limits and numerical comparisons in 4 and 5(b). See the [detailed scope and library results](lean/README.md).
+
+The Lean source files on `main` match `v2.01`. The documentation and checksums on `main` have been updated. To verify the 25 files covered by the `v2.01` timestamp manifest, use the `lean/` directory from that tag.
 
 Theorem numbers as in version 2 of the paper.
 
