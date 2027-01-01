@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import SpaceChargeLaw.Defs.Basic
@@ -8,8 +8,8 @@ import SpaceChargeLaw.Proofs.HullJaffe
 /-!
 # Paper Statements — The Child–Langmuir Law Caps Steady Cold Unipolar 3D Parallel-Plate Current in Any Static Magnetic Field
 
-Theorem numbers match version 1 of the paper (`space_charge_law_v1.tex`, `space_charge_law_v1.pdf`).
-Every docstring above a compared theorem names all hypotheses of its Lean statement.
+Theorem numbers follow version 2 of the paper.
+The comments summarize the results. The statements and structures give the full hypotheses.
 -/
 
 @[expose] public section
@@ -18,7 +18,7 @@ namespace SpaceChargeLaw.Paper
 
 open MeasureTheory Filter Topology BigOperators
 
-/-- **Proposition 1(2) (Master 3D Weighted Sturm–Picone / Hardy–Child–Langmuir Identity).**
+/-- **Proposition 1(2). Weighted Sturm–Picone inequality.**
 On a bounded connected diode domain `D` (`DiodeDomain`, carrying the textbook Gauss–Green
 divergence theorem and weak maximum principle), for `V > 0`, a Sturm–Picone test family `S`
 (`SturmPiconeFamily D` with nonnegative `W`, positive `η`, smooth approximations `(Wε, ηε)`
@@ -52,7 +52,7 @@ theorem prop_1_master_weighted (D : DiodeDomain) {V : ℝ} (hV : 0 < V)
   SpaceChargeLaw.prop_1_master_weighted D hV S hcontOn_φ hcontDiff_φ hcontOn_grad_φ
     hφ_nonneg hlap_nonneg hφ_Γ₀ hφ_Γ₁_le hφ_ΓN hint_grad_φ_Γ₀ hint_lap_φ hint_grad_sq_φ
 
-/-- **Proposition 1(1) (Master 3D Power-Law Sturm–Picone Identity, `p ∈ [0, 1)`).**
+/-- **Proposition 1(1). Power-law inequality for `p ∈ [0, 1)`.**
 On a bounded connected diode domain `D` with `ε₀ > 0`, `V > 0`, vacuum harmonic potential `H`
 (`VacuumPotential D ε₀`), potential `φ ∈ C⁰(closure Ω) ∩ C²(Ω)` with `grad3 φ` continuous on
 `closure Ω`, `φ ≥ 0` on `closure Ω`, `Δφ ≥ 0` in `Ω`, `φ = 0` on `Γ₀`, `φ ≤ V` on `Γ₁`,
@@ -85,13 +85,13 @@ theorem prop_1_master_power_law (D : DiodeDomain) {ε₀ V : ℝ} (hε₀ : 0 < 
   SpaceChargeLaw.prop_1_master_power_law D hε₀ hV H hcontOn_φ hcontDiff_φ hcontOn_grad_φ
     hφ_nonneg hlap_nonneg hφ_Γ₀ hφ_Γ₁_le hφ_ΓN hint_lap_φ hint_grad_sq_φ hp0 hp1
 
-/-- **Theorem 1 (Exact 3D Planar Child–Langmuir Law, Deficit Inequality, and Full Rigidity).**
+/-- **Theorem 1. Planar deficit, current ceiling and one direction of rigidity.**
 For any bounded connected diode domain `D`, positive physical parameters `P`, vacuum harmonic
 potential `H`, planar geometry `G` (`h(x) = x₂ / d`, `C_vac = ε₀ A / d`), Federer coarea
-slicing `C`, and steady cold non-relativistic kinetic flow `F` obeying (H1)–(H3) (allowing any
-static magnetic field):
+slicing `C`, and smooth non-periodic cold flow `F` with Gauss's law, current conservation
+and the kinetic energy cap, the following conclusions hold.
 (1) the exact 3D deficit inequality holds;
-(2) unconditionally `F.I ≤ I_CL P.ε₀ P.e P.m P.V G.d G.A`;
+(2) `F.I ≤ I_CL P.ε₀ P.e P.m P.V G.d G.A` under these hypotheses.
 (3) when `D.Γ₁` is nonempty and `F.I = I_CL`, rigidity holds: `φ(x) = V (x₂ / d)^(4/3)`
 everywhere in `D.Ω`, `J = J_CL e₃` a.e. in `D.Ω`, and `f(x, ·)` is supported on the ballistic
 velocity `√(2eφ(x)/m) e₃` for a.e. `x ∈ D.Ω`. -/
@@ -126,7 +126,7 @@ theorem thm_2a_curved_coarea (D : DiodeDomain) (P : PhysicalParams)
       (H.Cvac * P.V ^ ((3 : ℝ) / 2) / ∫ t in (0 : ℝ)..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t) :=
   SpaceChargeLaw.thm_2a_curved_coarea D P H C F
 
-/-- **Theorem 4(a) (Arbitrary-3D Relativistic Space-Charge Law with Self-Magnetic Fields).**
+/-- **Theorem 4(a). Relativistic current bound for each admissible exponent.**
 For any bounded connected diode domain `D`, positive parameters `P`, speed of light `c`,
 vacuum harmonic potential `H` (with `grad3 H.h` continuous on `closure D.Ω`), Federer coarea
 slicing `C`, smooth non-periodic steady cold relativistic kinetic flow `F`
@@ -145,7 +145,7 @@ theorem thm_4a_relativistic_curved (D : DiodeDomain) (P : PhysicalParams) (c : �
       (relCp p ψV * ψV ^ (p + 1) / ((p + 1) * ∫ t in (0 : ℝ)..1, wp p t / M t)) :=
   SpaceChargeLaw.thm_4a_relativistic_curved D P c H C F hp0 hp1
 
-/-- **Theorem 4(b) (Exact 3D Planar Relativistic Space-Charge Law, `I_CL` Limit, and Jory–Trivelpiece Limit).**
+/-- **Theorem 4(b). Planar relativistic bounds, including both endpoint inequalities.**
 For any bounded connected diode domain `D`, positive parameters `P`, speed of light `c`,
 vacuum harmonic potential `H`, planar geometry `G`, Federer coarea slicing `C`, and steady cold
 relativistic kinetic flow `F`:
@@ -164,10 +164,10 @@ theorem thm_4b_relativistic_planar (D : DiodeDomain) (P : PhysicalParams) (c : �
     F.I < 2 * P.ε₀ * c * P.V * G.A / G.d ^ 2 :=
   SpaceChargeLaw.thm_4b_relativistic_planar D P c H G C F
 
-/-- **Theorem 5(b)(ii) (Optimized Two-Sided 3D Planar Bursian–Jaffé Injected-Beam Ceiling).**
+/-- **Theorem 5(b)(ii). Two-sided planar Bursian–Jaffé bound for each admissible split.**
 For any bounded connected diode domain `D`, positive `ε₀, e, m, V₀` and `V ≥ 0`, vacuum harmonic
 potential `H`, planar geometry `G`, coarea slicing `C`, injected-beam kinetic flow `F`
-(allowing arbitrary 3D virtual cathodes `φ < 0`), split-cylinder Gauss–Green structure `SP` at
+(allowing negative potential subject to the regularity and density conditions), split data `SP` at
 height `zStar ∈ (0, d)` with measurable finite-measure split plane `SP.midPlane`, and positive
 shifts `rL, rR > 0` satisfying `fB rL / (zStar / d) + fB rR / (1 - zStar / d) ≤ 0`:
 the two-sided Bursian–Jaffé ceiling holds. -/
@@ -185,7 +185,7 @@ theorem thm_5b_optimized_family (D : DiodeDomain) {ε₀ e m V V₀ : ℝ}
   SpaceChargeLaw.thm_5b_optimized_family D H G C F SP hmid_meas hmid_fin hrL hrR hmatch
 
 /-- **Theorem 5(b)(i) (Universal Closed-Form 3D Planar Bursian–Jaffé Ceiling and Grounded Drift Ceiling).**
-Under the hypotheses of Theorem 5(b)(ii) assuming a split-cylinder Gauss–Green structure at the
+For the same domain, physical data and injected flow, assume split data only at the
 balanced split height `zStar = d V₀^(3/4) / (V₀^(3/4) + (V + V₀)^(3/4))` with measurable
 finite-measure split plane:
 `F.I ≤ (1369/1440) ε₀ √(2e/m) (A/d²) (V₀^(3/4) + (V + V₀)^(3/4))²`, and for grounded plates

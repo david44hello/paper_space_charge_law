@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import SpaceChargeLaw.Proofs.BesselPatch
@@ -6,18 +6,18 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 /-!
-# Theorem 5: Exact 3D Crossed-Field Hull Cutoff and Unconditional 3D Bursian–Jaffé Ceiling
+# Theorem 5. Conditional Hull and Bursian–Jaffé bounds
 
 Proves:
-- Theorem 5(a) (`eq:thm5a`):
-  - Exact kinetic Hull cutoff `b > 1 ⟹ I = 0` identically;
-  - Magnetically insulated ceiling `I / I_CL ≤ hullCeiling b` for all `0 ≤ b ≤ 1`;
-  - `hullCeiling 0 = 1`, `StrictAntiOn hullCeiling [0, 1]`, and the exact Euler Beta–Gamma
-    Hull-threshold limit `hullCeiling 1 = (2 Γ(2/3) √π / Γ(7/6) - 4)⁻¹`.
+- Theorem 5(a). The two flow bounds use `hcanon` and zero side-wall current flux.
+  - The Hull cutoff gives `I = 0` when `b > 1`.
+  - The insulated bound gives `I / I_CL ≤ hullCeiling b` for `0 ≤ b ≤ 1`.
+  - The separate scalar results give `hullCeiling 0 = 1`, strict decrease on `[0, 1]`
+    and the Beta–Gamma value at `1`. The left-hand limit is outside this result.
 - Theorem 5(b) (`eq:thm5b-closed`, `eq:thm5b-opt`):
   - Automatic `φ + V₀ ≥ 0` on `closure D.Ω` and pointwise kinetic bound with `√(φ + V₀)`;
   - Exact rational evaluations `fB(27/37) = 0`, `fE(27/37) = 37/64`, `fI(27/37) = 15/37`;
-  - Optimized two-sided ceiling `eq:thm5b-opt` via `SplitPlanarGreen`;
+  - Two-sided bound for each admissible split with `SplitPlanarGreen`.
   - Universal closed-form ceiling `1369/1440` (`eq:thm5b-closed`) and grounded drift ceiling
     `I ≤ (1369/160) I_CL(V₀)` at `V = 0`.
 -/
@@ -315,8 +315,8 @@ theorem hullCeiling_one_eq_gamma :
 
 /-! ### 2. Theorem 5(a): Exact 3D Crossed-Field Hull Cutoff & Insulated Ceiling -/
 
-/-- Theorem 5(a), Part 1 (Exact Kinetic Hull Cutoff): for `B₀ > B_H` (`b > 1`),
-every collisionless crossed-field flow with canonical momentum `p_y = 0` on `supp(f)` has
+/-- Theorem 5(a), Part 1. For `B₀ > B_H` (`b > 1`), the pointwise energy bound
+`hcanon` for almost every velocity at each interior point gives the Hull cutoff
 `I = 0` identically. -/
 theorem thm_5a_hull_cutoff (D : DiodeDomain) (P : PhysicalParams)
     (H : VacuumPotential D P.ε₀) (G : PlanarGeometry D H) (F : ColdKineticFlow D P)
@@ -676,7 +676,7 @@ theorem thm_5a_hull_insulated (D : DiodeDomain) (P : PhysicalParams)
     have hd_ne : G.d ≠ 0 := G.hd.ne'; field_simp; ring
   linarith
 
-/-! ### 3. Theorem 5(b): Unconditional 3D Planar Bursian–Jaffé Injected-Beam Ceiling -/
+/-! ### 3. Theorem 5(b). Planar injected-beam bounds with split-domain inputs -/
 
 /-- Theorem 5(b), Step 1: for any injected-beam kinetic flow (`V₀ > 0`, `V ≥ 0`),
 `φ + V₀ ≥ 0` everywhere on `closure D.Ω`. -/
@@ -1985,7 +1985,7 @@ private lemma thm_5b_gW_integral {d zStar rL rR : ℝ}
   rw [← intervalIntegral.integral_add_adjacent_intervals hL_int hR_int, mul_add, hL_val, hR_val]
   exact ⟨hgW_nn, rfl, h_all_int⟩
 
-/-- Theorem 5(b)(ii) (`eq:thm5b-opt`): Optimized two-sided planar Bursian–Jaffé ceiling. -/
+/-- Theorem 5(b)(ii). Two-sided bound for each admissible split and pair of shifts. -/
 theorem thm_5b_optimized_family (D : DiodeDomain) {ε₀ e m V V₀ : ℝ}
     (H : VacuumPotential D ε₀) (G : PlanarGeometry D H) (C : CoareaSlicing D H)
     (F : InjectedKineticFlow D ε₀ e m V V₀)

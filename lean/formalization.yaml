@@ -22,7 +22,8 @@ project:
     the two-sided family and for one balanced split in the universal bound. The comparison
     omits the optimization, limiting statements and numerical comparisons in 4 and 5(b).
   authors: [Dave Goel]
-  license: Apache-2.0
+  license: All rights reserved
+  # New comments and documentation only. Earlier material retains Apache-2.0. See LICENSE and NOTICE.
   responsible_maintainers: [Dave Goel]
 classification:
   arxiv: [math-ph, math.AP, physics.plasm-ph]
@@ -92,8 +93,9 @@ status:
     and insulated bound in 5(a) under hcanon with zero side-wall current flux, separate
     scalar properties of hullCeiling including its Beta-Gamma value at 1, one-dimensional
     linearized ODE results and an abstract Sturm-Picone ceiling for
-    Theorem 2(b), a conditional bounded-domain capacity bound and Bessel-1/6 Wronskian/slope/
-    zero-mode identities for Theorem 3, partial-integral positivity for Appendix A.5, and abstract
+    Theorem 2(b), a conditional bounded-domain capacity bound and vertical-mode anode-slope
+    (from the assumed Wronskian in ModifiedBesselOneSixth), small-k limit, and zero-mode
+    identities for Theorem 3, partial-integral positivity for Appendix A.5, and abstract
     tail and Steiner inequalities, covering for convex patches, and for strips only the final
     lower-bound inequality without the convolution (Corollary 1). Not formalized: periodic
     slabs/cells, flows with jumps of J or n inside Omega or interior points where n is infinite

@@ -1,11 +1,11 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import SpaceChargeLaw.Proofs.Planar
 public import SpaceChargeLaw.Proofs.Relativistic
 
 /-!
-# Theorem 4: Exact 3D Relativistic Space-Charge Law with Self-Magnetic Fields
+# Theorem 4. Relativistic current bounds under the stated flow hypotheses
 -/
 
 @[expose] public section
@@ -542,9 +542,9 @@ theorem thm_4a_relativistic_curved (D : DiodeDomain) (P : PhysicalParams) (c : �
   exact ⟨hInt_wpM, hden_pos,
     thm_4a_relativistic_curved_of_envelope D P c H C F M hae_pos hM_bound hp0 hp1 hInt_wpM hden_pos⟩
 
-/-- Theorem 4(b) (`eq:thm4b`): Planar and periodic 3D relativistic space-charge ceiling for all
-`p ∈ [0, 1/2]`, recovering exact non-relativistic `I_CL` at `p = 1/2` and exact ultra-relativistic
-Jory–Trivelpiece ceiling `2 ε₀ c F(ψ_V) V A / d² < 2 ε₀ c V A / d²` at `p = 0`. -/
+/-- Theorem 4(b). Planar non-periodic relativistic current bound for all
+`p ∈ [0, 1/2]`. The endpoint bounds are `I ≤ I_CL` at `p = 1/2` and the
+Jory–Trivelpiece inequalities `I ≤ 2 ε₀ c F(ψ_V) V A / d² < 2 ε₀ c V A / d²` at `p = 0`. -/
 theorem thm_4b_relativistic_planar (D : DiodeDomain) (P : PhysicalParams) (c : ℝ)
     (H : VacuumPotential D P.ε₀) (G : PlanarGeometry D H) (C : CoareaSlicing D H)
     (F : RelKineticFlow D P c) :

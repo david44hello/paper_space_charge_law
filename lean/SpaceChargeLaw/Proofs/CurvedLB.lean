@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import SpaceChargeLaw.Proofs.RelativisticMain
@@ -8,11 +8,11 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# Theorem 2: Arbitrary-3D Coarea Law and Exact 3D Langmuir–Blodgett Ceiling
+# Theorem 2. Coarea bound, radial equations and a conditional Sturm–Picone estimate
 
 Proves:
-- Theorem 2(a): Curved-3D coarea ceiling (`eq:thm2a`) and strict positivity of the denominator
-  even when `M(t) → ∞` at sharp tips/edges on `Γ₀, Γ₁`.
+- Theorem 2(a) gives integrability and strict positivity of the denominator integral.
+  The vacuum gradient is continuous on the compact closure and hence bounded.
 - Theorem 2(b), Step 1: Linearized Langmuir–Blodgett reduction (`eq:lb-lin`) of the radial
   Sturm–Picone operator `S_η[W] = 0` under `η = φ_LB^(3/4)`, `W = φ_LB^(-1/2) y`.
 - Theorem 2(b), Step 2a (All concentric spheres, `κ = 2`): exact scaling solution `y₁ = r φ_LB'`,
@@ -20,11 +20,11 @@ Proves:
 - Theorem 2(b), Step 2b (All converging coaxial cylinders, `κ = 1`, `r₁ < r₀`): strict
   supersolution `z = φ_LB^(1/2)` with `q(r) = r (φ_LB')² - 4 c_LB φ_LB^(1/2) > 0`, and direct
   Sturm comparison proving `y > 0` on `(r₁, r₀)`.
-- Theorem 2(b), Step 2c (Diverging coaxial cylinders, `κ = 1`, `1 < r₁/r₀ ≤ R_conj`): exact
-  scaling solution `g(s) = Φ'(s) - (2/3) Φ(s)`, constant Wronskian `W(g, y_sub) = 4/9`, strict
-  positivity of `y(s) = y_sub(s₁) g(s) - g(s₁) y_sub(s)` on `(0, s₁)` for `s₁ ∈ (0, s_conj)`,
-  conjugate endpoint `s₁ = s_conj`, and sharpness (no positive solution for `s₁ > s_conj`).
-- Theorem 2(b), Step 3: Exact 3D kinetic ceiling `I ≤ I_LB` and rigidity via Proposition 1(2).
+- Theorem 2(b), Step 2c, treats the linearized equation for diverging cylinders.
+  The Wronskian is normalized at one point. The positive construction requires
+  `0 < s₁ < s_conj`. Beyond `s_conj` the stated linear combinations cannot
+  be positive throughout the interval and vanish at the right end.
+- Step 3 uses abstract weights and a slicing bound. The radial application remains open.
 -/
 
 @[expose] public section
@@ -152,11 +152,11 @@ theorem thm_2a_curved_coarea (D : DiodeDomain) (P : PhysicalParams)
     _ = (2 / 9 : ℝ) * Real.sqrt (2 * P.e / P.m) *
         (H.Cvac * P.V ^ ((3 : ℝ) / 2) / ∫ t in (0 : ℝ)..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t) := by ring
 
-/-! ### Theorem 2(b): Linearized Langmuir–Blodgett Reduction & All Three Exact Regimes -/
+/-! ### Theorem 2(b). Conditional one-dimensional Langmuir–Blodgett estimates -/
 
 /-- Theorem 2(b), Step 1 (Linearized LB reduction `eq:lb-lin`): substituting `η = φ^(3/4)` and
-`W = φ^(-1/2) y` reduces the radial Sturm–Picone operator identically to
-`(r^κ y')' + (c_LB / 2) φ^(-3/2) y`. -/
+`W = φ^(-1/2) y` yields the scaled identity
+`r^κ S_η[W] = φ^(-1/2) ((r^κ y')' + (c_LB / 2) φ^(-3/2) y)`. -/
 theorem thm_2b_lb_linearization (LB : LangmuirBlodgett1D) (y : ℝ → ℝ)
     (hy : ContDiffOn ℝ 2 y (Set.Ioo (min LB.r₀ LB.r₁) (max LB.r₀ LB.r₁)))
     {r : ℝ} (hr : r ∈ Set.Ioo (min LB.r₀ LB.r₁) (max LB.r₀ LB.r₁)) :
@@ -304,7 +304,7 @@ theorem thm_2b_lb_linearization (LB : LangmuirBlodgett1D) (y : ℝ → ℝ)
 
 /-- Theorem 2(b), Step 2a (All concentric spheres, `κ = 2`): `y₁(r) = r φ_LB'(r)` solves the
 linearized LB ODE, never vanishes between `r₀` and `r₁`, and reduction of order produces a
-strictly positive closed-form weight `W_sph` vanishing at `r₁`. -/
+strictly positive weight expression on that open interval. -/
 theorem thm_2b_lb_spheres (LB : LangmuirBlodgett1D) (hκ : LB.κ = 2) :
     let I := Set.Ioo (min LB.r₀ LB.r₁) (max LB.r₀ LB.r₁)
     -- (1) `φ_LB'` never vanishes on `I`
@@ -488,7 +488,7 @@ direct Sturm comparison every solution `y` of `(r y')' + (c_LB/2) φ_LB^(-3/2) y
 theorem thm_2b_lb_converging_cyl (LB : LangmuirBlodgett1D) (hκ : LB.κ = 1) (hconv : LB.r₁ < LB.r₀) :
     let q : ℝ → ℝ := fun r => r * (deriv LB.φLB r) ^ 2 - 4 * LB.cLB * Real.sqrt (LB.φLB r)
     let z : ℝ → ℝ := fun r => Real.sqrt (LB.φLB r)
-    -- (1) `q > 0` on `[r₁, r₀)` and `z` is a strict supersolution on `(r₁, r₀)`
+    -- (1) Positivity of q and strict supersolution property on the open interval
     (∀ r ∈ Set.Ioo LB.r₁ LB.r₀,
       0 < q r ∧
       -(deriv (fun s => s * deriv z s) r) - (LB.cLB / 2) * (LB.φLB r) ^ (-(3 : ℝ) / 2) * z r =
@@ -845,9 +845,9 @@ theorem thm_2b_lb_converging_cyl (LB : LangmuirBlodgett1D) (hκ : LB.κ = 1) (hc
 /-- Theorem 2(b), Step 2c (Diverging coaxial cylinders, `κ = 1`, logarithmic coordinate
 `s = ln(r/r₀) > 0`, dimensionless LB ODE `Φ'' = (4/9) e^s Φ^(-1/2)`):
 1. Exact scaling solution `g(s) = Φ'(s) - (2/3) Φ(s)` solves `y'' + (2/9) e^s Φ^(-3/2) y = 0`.
-2. Constant Wronskian `W(g, y_sub) = 4/9` for any solution `y_sub` of the linearized ODE.
-3. For every `s₁ ∈ (0, s_conj)` where `y_sub > 0` on `(0, s_conj)` and `y_sub(s_conj) = 0`,
-   `y(s) = y_sub(s₁) g(s) - g(s₁) y_sub(s)` solves the ODE with `y(s₁) = 0`, `-y'(s₁) = 4/9 > 0`,
+2. A Wronskian equal to `4/9` at one positive point has that value on the positive half-line.
+3. Given the stated positivity, first zero and dominance hypotheses, for `0 < s₁ < s_conj`,
+   `y(s) = y_sub(s₁) g(s) - g(s₁) y_sub(s)` has `y(s₁) = 0` and `-y'(s₁) = 4/9`,
    equals `(4/9) y_sub(s) y_sub(s₁) ∫_s^{s₁} y_sub(σ)^(-2) dσ`, and is strictly positive on `(0, s₁)`.
 4. Sharpness of `s_conj`: for any `s₁ > s_conj`, no linear combination `y = c₁ g + c₂ y_sub`
    with `y(s₁) = 0` can stay strictly positive on `(0, s₁)`. -/
@@ -1092,10 +1092,10 @@ theorem thm_2b_lb_diverging_cyl (Φ y_sub : ℝ → ℝ) (s_conj : ℝ)
       rw [mul_assoc, hW_conj]
     linarith
 
-/-- Theorem 2(b), Step 3 (Exact 3D Langmuir–Blodgett ceiling and rigidity):
-For any radial Sturm–Picone weight family `S` (`S.η = φ_LB^(3/4)`) whose weighted current
-integral satisfies `I * wInt ≤ ∫_Ω S.W ‖J‖` with `wInt > 0`, every 3D cold-emission kinetic flow
-obeys `I ≤ I_LB`, with deficit inequality and rigidity (`I = I_LB ⟹ ∇(φ^(3/4)/S.η) = 0` on `Ω`). -/
+/-- Theorem 2(b), Step 3. Given a Sturm–Picone family, a positive real parameter `wInt`
+constrained by the slicing inequality `F.I * wInt ≤ ∫ S.W ‖F.J‖` below, we derive the
+deficit inequality and the bound in terms of `S.anodeFlux` and `wInt`. In the equality
+case, positivity of the weight and continuity of the squared gradient give a vanishing gradient. -/
 theorem thm_2b_lb_3d_ceiling (D : DiodeDomain) (P : PhysicalParams)
     (H : VacuumPotential D P.ε₀) (F : ColdKineticFlow D P)
     (S : SturmPiconeFamily D) (wInt : ℝ) (hwInt : 0 < wInt)

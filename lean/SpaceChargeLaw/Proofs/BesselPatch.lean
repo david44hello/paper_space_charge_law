@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import SpaceChargeLaw.Proofs.CurvedLB
@@ -8,19 +8,19 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
-# Theorem 3, Corollary 1, and Appendix A.5: Modified-Bessel-1/6 Finite-Emitter-Patch Ceiling
+# Bounds for supplied profiles and kernels in Theorem 3, Corollary 1 and Appendix A.5
 
-Proves:
-- Theorem 3 (`eq:bessel-kernel`, `eq:thm3`): exact modified-Bessel-`1/6` vertical mode `ψ_k(z)`,
-  anode Wronskian slope `-ψ_k'(d)`, small-`k` limit `1/3 d^(-4/3)`, zero-mode integral
-  `K̂_d(0) = (1/2) d^(2/3)`, and the finite-emitter-patch capacity ceiling `I(S₀)/I_CL(S₀) ≤ M[ρ]/A₀`.
-- Appendix A.5 (`app:ms-proof`): complete pure-Mathlib proof from `v'' + (4/(3t)) v' + v = 0`
-  that the half-wave integrals `A_m = ∫_{z_{m-1}}^{z_m} |v(t)| dt` satisfy `A_1 > A_2 > A_3 > ⋯`,
-  forcing every partial integral `I_n = ∫_0^{z_n} v(t) dt > 0` (`c_n > 0`).
-- Corollary 1(i): exact strip tail constant `m_s = 1 / j_{1/6,1}` and strip bound
-  `I(S₀)/I_CL(S₀) ≤ 1 + (2 / j_{1/6,1}) (d / W)`.
-- Corollary 1(ii): convex 3D patch Steiner parallel-body bound
-  `I(S₀)/I_CL(S₀) ≤ (1 + λ P₀ d / A₀ + π λ² d² / A₀) / (1 - δ(λ))`.
+The results use the explicit inputs in each statement.
+- With the modified Bessel data we calculate the anode slope and its small-frequency limit.
+  The zero-mode integral is separate. The bounded-domain current estimate uses a weight
+  family, flux identity and slicing inequality. The unbounded slab kernel is outside scope.
+- From `BesselOneSixthODE`, including the hypotheses on the zeros and signs, Appendix A.5
+  proves that the positive half-wave areas strictly decrease and the partial integrals
+  ending at positive zeros are strictly positive.
+- For a positive exponential series, the strip calculation proves a tail inequality,
+  a lower bound for an explicit expression and a mass ratio.
+- With the supplied Steiner formula and kernel data, the convex patch estimate gives
+  a mass ratio and a covering inequality. Neither corollary concludes a current bound.
 -/
 
 @[expose] public section
@@ -29,9 +29,10 @@ namespace SpaceChargeLaw
 
 open MeasureTheory Filter Topology BigOperators
 
-/-! ### 1. Theorem 3: Modified-Bessel-1/6 vertical mode, Wronskian slope, and capacity ceiling -/
+/-! ### 1. Theorem 3: Vertical-mode expression from `ModifiedBesselOneSixth`, anode slope, and capacity ceiling -/
 
-/-- Exact modified-Bessel-`1/6` vertical mode `ψ_k(z)` (`eq:bessel-kernel`). -/
+/-- Vertical-mode expression `ψ_k(z)` (`eq:bessel-kernel`) defined from the supplied abstract
+`ModifiedBesselOneSixth` data `B` (intended canonical instance `I_{1/6}, K_{1/6}`). -/
 noncomputable def besselPsi (B : ModifiedBesselOneSixth) (d k z : ℝ) : ℝ :=
   (2 / Real.Gamma ((1 : ℝ) / 6)) * (k / 2) ^ ((1 : ℝ) / 6) * z ^ (-(1 : ℝ) / 6) *
     (B.bK (k * z) - (B.bK (k * d) / B.bI (k * d)) * B.bI (k * z))
@@ -42,7 +43,7 @@ lemma besselPsi_at_d (B : ModifiedBesselOneSixth) {d k : ℝ} (hd : 0 < d) (hk :
   have hI_ne : B.bI (k * d) ≠ 0 := (B.bI_pos (k * d) (mul_pos hk hd)).ne'
   rw [div_mul_cancel₀ _ hI_ne, sub_self, mul_zero]
 
-/-- Exact anode slope `-ψ_k'(d)` via the modified Bessel Wronskian `I_{1/6} K_{1/6}' - I_{1/6}' K_{1/6} = -1/s`. -/
+/-- Anode slope of `besselPsi B d k` at `d`, derived from the assumed Wronskian `B.wronskian` in `ModifiedBesselOneSixth`. -/
 theorem hasDerivAt_besselPsi_at_d (B : ModifiedBesselOneSixth) {d k : ℝ}
     (hd : 0 < d) (hk : 0 < k) :
     HasDerivAt (besselPsi B d k)
@@ -152,10 +153,10 @@ theorem integral_besselPsi_zero_mode {d : ℝ} (hd : 0 < d) :
     rw [← Real.rpow_add hd]; congr 1; norm_num
   rw [hd_mul]; ring
 
-/-- Theorem 3 (`eq:thm3`): Modified-Bessel-`1/6` finite-emitter-patch capacity ceiling.
-If a strictly axial beam supported on `S₀ × (0, d)` (`I(S₀) = ∫_{S₀} J_z`) obeys the slab
-Sturm–Picone anode bound with test measure `ρ ≥ 0` of mass `M_ρ ≥ 0` satisfying
-`(K_d * ρ)(x) ≥ (1/2) d^(2/3)` on `S₀`, then `I(S₀) / I_CL(S₀) ≤ M_ρ / A₀`. -/
+/-- Theorem 3. Given the integral formula for the current and the weighted bound
+`hmaster_slab`, the lower bound `hcover` on the supplied function `KdRho` yields
+the ratio bound below for a positive area parameter `A₀`. A kernel or convolution
+representation of `KdRho` is outside this implication. -/
 theorem thm_3_patch_capacity (P : PhysicalParams) {d A₀ Mρ I_S0 : ℝ}
     (hd : 0 < d) (hA₀ : 0 < A₀) (_hMρ : 0 ≤ Mρ)
     (S₀ : Set Point2) (hS₀_meas : MeasurableSet S₀)
@@ -225,11 +226,11 @@ theorem thm_3_patch_capacity (P : PhysicalParams) {d A₀ Mρ I_S0 : ℝ}
     rwa [heq] at hdiv
   exact (div_le_iff₀ hICL_pos).mpr (by linarith)
 
-/-- Theorem 3 (`eq:thm3`), 3D kinetic form: derives the slab Sturm–Picone bound directly from
-Proposition 1(2) (`prop_1_master_weighted`) and Lemma 1 (`lem_1_nonrel_potential_bounds`,
-`lem_1_nonrel_J_bound`) for a cold kinetic flow `F` paired with a Sturm–Picone test family `S`
-whose anode flux equals `(1/3) d^(-4/3) M_ρ` and whose vertical slicing covers `S₀` with
-`(K_d * ρ)(x) ≥ (1/2) d^(2/3)`. -/
+/-- Theorem 3. On a bounded domain, apply Proposition 1(2) and Lemma 1 with
+a supplied test family and its anode flux identity. The patch current formula,
+the lower bound for `KdRho` and the slicing inequality are explicit inputs.
+The result bounds the normalized current by `Mρ / A₀` for the given positive
+area parameter. -/
 theorem thm_3_patch_capacity_3d (D : DiodeDomain) (P : PhysicalParams)
     (H : VacuumPotential D P.ε₀) (F : ColdKineticFlow D P)
     (S : SturmPiconeFamily D) {d A₀ Mρ : ℝ}
@@ -283,7 +284,7 @@ theorem thm_3_patch_capacity_3d (D : DiodeDomain) (P : PhysicalParams)
     linarith
   exact thm_3_patch_capacity P hd hA₀ hMρ S₀ hS₀_meas Jz KdRho hI_eq hInt_Jz hInt_abs_Kd hcover hslab
 
-/-! ### 2. Appendix A.5: Complete Proof of Positivity of Spectral Coefficients (`c_n > 0`) -/
+/-! ### 2. Appendix A.5. Partial-integral positivity from the assumed ODE and zero data -/
 
 private lemma app_a5_step_i (B : BesselOneSixthODE) :
     (∀ k ≥ 1,
@@ -1001,9 +1002,9 @@ private lemma app_a5_step_iii (B : BesselOneSixthODE)
   have hA1_ub := (hAm_bounds 1 le_rfl).2
   linarith
 
-/-- Appendix A.5 (`app:ms-proof`): for `v(t) = t^(-1/6) J_{1/6}(t)` solving
-`v'' + (4/(3t)) v' + v = 0`, the half-wave areas `A_m = ∫_{z_{m-1}}^{z_m} |v(t)| dt` are
-strictly decreasing (`A_1 > A_2 > A_3 > ⋯`), so every partial integral `I_n = ∫_0^{z_n} v(t) dt > 0`. -/
+/-- Appendix A.5. For the function and zero sequence in `BesselOneSixthODE`,
+the areas `A m` between `z m` and `z (m + 1)` are positive and strictly decreasing.
+The integral from zero to `z n` is positive for every `n ≥ 1`. -/
 theorem app_a5_spectral_positivity (B : BesselOneSixthODE) :
     let A : ℕ → ℝ := fun m => ∫ t in B.z m..B.z (m + 1), |B.v t|
     (∀ m : ℕ, 0 < A m) ∧
@@ -1339,9 +1340,9 @@ theorem app_a5_spectral_positivity (B : BesselOneSixthODE) :
 
 /-! ### 3. Corollary 1(i) and Corollary 1(ii): Strip Scaling and Convex Patch Steiner Bound -/
 
-/-- Corollary 1(i): Exact strip tail ratio `m_s = 1 / j_{1/6,1}` from positive spectral weights
-`c_n > 0` and strictly increasing eigenvalues `0 < λ_0 < λ_1 < ⋯`, yielding the strip bound
-`I(S₀)/I_CL(S₀) ≤ 1 + (2 / λ_0) (d / W)`. -/
+/-- Corollary 1(i). Positive spectral weights and increasing positive exponents
+give a pointwise tail bound. This yields the displayed interior inequality,
+together with the algebraic mass ratio for width `W` and scale `d`. -/
 theorem cor_1_strip_bound {d W : ℝ} (hd : 0 < d) (hW : 0 < W)
     (c lam : ℕ → ℝ)
     (hc_pos : ∀ n, 0 < c n)
@@ -1353,8 +1354,8 @@ theorem cor_1_strip_bound {d W : ℝ} (hd : 0 < d) (hW : 0 < W)
     let Tail : ℝ → ℝ := fun u => d ^ ((2 : ℝ) / 3) * ∑' n, (c n / lam n) * Real.exp (-(lam n * (u / d)))
     -- (1) Exact pointwise tail bound `Tail(u) ≤ (d / lam 0) * K1D(u)` for all `u > 0`
     (∀ u > 0, Tail u ≤ (d / lam 0) * K1D u) ∧
-    -- (2) For the test measure `ρ_strip` of total mass `W + 2 * (d / lam 0)`,
-    --     the strip mass ratio equals `1 + (2 / lam 0) * (d / W)` and covers `(-W/2, W/2)`!
+    -- (2) Interior lower bound for the displayed expression, followed by
+    -- the identity for the ratio of the proposed mass to the width.
     (∀ x ∈ Set.Ioo (-(W / 2)) (W / 2),
       (1 / 2 : ℝ) * d ^ ((2 : ℝ) / 3) ≤
         (1 / 2 : ℝ) * d ^ ((2 : ℝ) / 3) +
@@ -1393,7 +1394,7 @@ theorem cor_1_strip_bound {d W : ℝ} (hd : 0 < d) (hW : 0 < W)
     linarith
   · field_simp [hW.ne', hlam_pos.ne']
 
-/-- Corollary 1(ii): Bounded convex 3D patch Steiner parallel-body ceiling. -/
+/-- Corollary 1(ii). Mass ratio and covering inequality from the Steiner and kernel inputs. -/
 theorem cor_1_convex_patch_bound (C : ConvexPatchData) {d lam δ : ℝ}
     (hd : 0 < d) (hlam : 0 < lam) (hδ_lt : δ < 1)
     (K : Point2 → ℝ)

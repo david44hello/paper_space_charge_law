@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import SpaceChargeLaw.Proofs.Kinetic
@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
 Proves:
 - Exact integral `∫_0^1 w_p(t) dt = (p + 1) / (2 (1 - p))` for `p ∈ [0, 1)`.
-- Exact 5-line pointwise identity `(p+1) (φ+δ)^p Δφ = Δ(U_δ^2) - (4p/(p+1)) ‖∇ U_δ‖^2`.
+- Pointwise identity `(p+1) (φ+δ)^p Δφ = Δ(U_δ^2) - (4p/(p+1)) ‖∇ U_δ‖^2`.
 - Exact 3D Hardy–Sturm factorization `‖∇ U‖^2 = η^2 ‖∇(U/η)‖^2 + ⟨∇η, ∇(U^2/η)⟩`.
 - Exact divergence identity for the combined Sturm–Picone vector field.
 - Proposition 1(1): general power-law family `p ∈ [0, 1)` and `p = 1/2` special case.
@@ -1730,8 +1730,8 @@ lemma anode_layer_energy (D : DiodeDomain) {ε₀ σ : ℝ} (hε₀ : 0 < ε₀)
   rw [← vacuum_dirichlet_energy D hε₀ H]
   linarith [hgreen, hsub]
 
-/-- Appendix A.1(i) cathode boundary-layer sign identity without pointwise `∂_n φ|_{Γ₀}`:
-for any `φ ≥ 0` with `φ|_{Γ₀} = 0` and `δ > 0`, `p ≥ 0`,
+/-- Appendix A.1(i). A cathode layer integral inequality without a pointwise sign on `∂_n φ`.
+Under the stated smoothness and boundary conditions, for `δ > 0`, `p ≥ 0` and `0 < τ ≤ 1`,
 `0 ≤ ∫_Ω χ_τ'(h) (p + 1) (φ + δ)^p ⟨∇φ, ∇h⟩`. -/
 lemma cathode_normal_sign_cutoff (D : DiodeDomain) {ε₀ p δ τ : ℝ}
     (H : VacuumPotential D ε₀) {φ : Point3 → ℝ}
@@ -2681,8 +2681,9 @@ lemma master_reg_bound_delta_cutoff (D : DiodeDomain) {ε₀ V p : ℝ} (hε₀ 
   exact le_of_tendsto_of_tendsto' hlhs_tend hrhs_tend (fun k => hcut_bound (τseq k) (hτ_pos k) (hτ_le k))
 
 /-- Proposition 1(1) (`eq:master-p`): for every `p ∈ [0, 1)`, exact integral of `wp p`,
-integrability of the bulk terms, and the master 3D deficit inequality (proved via Appendix A.1
-smooth boundary-layer cutoffs with zero pointwise normal-derivative sign hypotheses on `Γ₀`/`Γ₁`). -/
+bulk source integrability (and gradient-term integrability for `0 < p`), and the master 3D
+deficit inequality (proved via Appendix A.1 smooth boundary-layer cutoffs with zero pointwise
+normal-derivative sign hypotheses on `Γ₀`/`Γ₁`). -/
 theorem prop_1_master_power_law (D : DiodeDomain) {ε₀ V : ℝ} (hε₀ : 0 < ε₀) (hV : 0 < V)
     (H : VacuumPotential D ε₀) {φ : Point3 → ℝ}
     (hcontOn_φ : ContinuousOn φ (closure D.Ω))

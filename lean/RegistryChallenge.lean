@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -88,11 +88,11 @@ noncomputable def relVel (m c : ℝ) (p : Point3) : Point3 :=
 noncomputable def relF (ψ : ℝ) : ℝ :=
   Real.sqrt (ψ * (2 + ψ)) / (1 + ψ)
 
-/-- Optimal point `ψ_*(p, ψ_V) = min((-3 + √(1 + 4/p))/2, ψ_V)` for `p ∈ (0, 1/2)`. -/
+/-- Point used in the formula for the envelope coefficient when `0 < p < 1/2`. -/
 noncomputable def relPsiStar (p ψV : ℝ) : ℝ :=
   min ((-3 + Real.sqrt (1 + 4 / p)) / 2) ψV
 
-/-- Closed-form envelope constant `c_p(ψ_V) = sup_{ψ ∈ (0, ψ_V]} F(ψ) / ψ^p`. -/
+/-- Closed-form coefficient for the power bound. The comparison uses the formula directly. -/
 noncomputable def relCp (p ψV : ℝ) : ℝ :=
   if p = 0 then relF ψV
   else if p = 1 / 2 then Real.sqrt 2
@@ -132,10 +132,10 @@ structure PhysicalParams where
   hm : 0 < m
   hV : 0 < V
 
-/-- Bounded connected diode domain `Ω ⊂ ℝ³` with boundary partition `Γ₀ ∪ Γ₁ ∪ Γ_N`,
-surface measures, outward unit normal `ν`, and the two textbook elliptic/integration inputs:
-the Gauss–Green divergence theorem (Evans–Gariepy Thm. 4.6 / Grisvard Thm. 1.5.3.1) and the
-weak maximum principle for mixed Dirichlet–Neumann problems (Gilbarg–Trudinger Thm. 8.1). -/
+/-- Bounded connected domain with three measurable subsets of its closure,
+finite restricted measures and a field `ν` of norm at most one. Inputs include
+the Gauss–Green flux identity and a weak maximum principle for the mixed
+boundary conditions specified below. Both are hypotheses on this domain. -/
 structure DiodeDomain where
   Ω : Set Point3
   Γ₀ : Set Point3
@@ -171,10 +171,10 @@ structure DiodeDomain where
         (∫ x in Γ₀, inner ℝ (F x) (ν x) ∂σ₀) +
         (∫ x in Γ₁, inner ℝ (F x) (ν x) ∂σ₁) +
         (∫ x in ΓN, inner ℝ (F x) (ν x) ∂σN)
-  /-- Textbook weak maximum principle for mixed Dirichlet–Neumann problems
-  (Gilbarg–Trudinger Thm. 8.1): any `u ∈ C⁰(cl Ω) ∩ C²(Ω)` subharmonic on `{u > 0}`
-  with `u ≤ 0` on `Γ₀ ∪ Γ₁` and normal derivative `0` on `Γ_N` (as interior limit)
-  satisfies `u ≤ 0` on `cl Ω`. -/
+  /-- Assumed weak maximum principle for mixed Dirichlet–Neumann problems.
+  For `u ∈ C⁰(cl Ω) ∩ C²(Ω)` subharmonic on `{u > 0}`, the conditions
+  `u ≤ 0` on `Γ₀ ∪ Γ₁` and zero interior limit of the normal derivative on `Γ_N`
+  imply `u ≤ 0` on `cl Ω`. See the source discussion in the guide. -/
   weak_max_principle :
     ∀ u : Point3 → ℝ,
       ContinuousOn u (closure Ω) →
@@ -211,7 +211,7 @@ noncomputable def peakVacGrad (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotenti
 
 /-! ### 4. Steady kinetic unipolar flows (H1)–(H3) -/
 
-/-- Steady cold-emission (`E₀ = 0`) non-relativistic unipolar kinetic flow obeying (H1)–(H3). -/
+/-- Smooth cold-flow data with Gauss's law, conserved current and a kinetic energy cap. -/
 structure ColdKineticFlow (D : DiodeDomain) (P : PhysicalParams) where
   φ : Point3 → ℝ
   n : Point3 → ℝ
@@ -245,7 +245,7 @@ structure ColdKineticFlow (D : DiodeDomain) (P : PhysicalParams) where
   I_nonneg : 0 ≤ I
   energy_cap : ∀ x ∈ D.Ω, ∀ᵐ v ∂(f x), (1 / 2 : ℝ) * P.m * ‖v‖ ^ 2 ≤ P.e * φ x
 
-/-- Steady cold-emission (`E₀ = 0`) relativistic unipolar Vlasov–Maxwell flow obeying (H1)–(H3). -/
+/-- Relativistic cold-flow data with an energy cap. The magnetic field equations are outside this model. -/
 structure RelKineticFlow (D : DiodeDomain) (P : PhysicalParams) (c : ℝ) where
   hc : 0 < c
   φ : Point3 → ℝ
@@ -281,10 +281,10 @@ structure RelKineticFlow (D : DiodeDomain) (P : PhysicalParams) (c : ℝ) where
   energy_cap :
     ∀ x ∈ D.Ω, ∀ᵐ p ∂(f x), (relGamma P.m c p - 1) * P.m * c ^ 2 ≤ P.e * φ x
 
-/-! ### 5. Coarea slicing ([OT-3]), Sturm–Picone pairs, and geometric specializations -/
+/-! ### 5. Coarea slicing (see `WHAT_TO_READ.md`), Sturm–Picone pairs, and geometric specializations -/
 
-/-- Steady monoenergetic/capped injected-beam (`E₀ = e V₀ > 0`, `V ≥ 0`) non-relativistic
-unipolar kinetic flow obeying (H1)–(H3), allowing arbitrary 3D virtual cathodes (`φ < 0`). -/
+/-- Non-relativistic injected flow with the stated regularity and energy cap.
+Negative potentials are allowed subject to finite density and continuous current. -/
 structure InjectedKineticFlow (D : DiodeDomain) (ε₀ e m V V₀ : ℝ) where
   hε₀ : 0 < ε₀
   he : 0 < e
@@ -323,8 +323,8 @@ structure InjectedKineticFlow (D : DiodeDomain) (ε₀ e m V V₀ : ℝ) where
   I_nonneg : 0 ≤ I
   energy_cap : ∀ x ∈ D.Ω, ∀ᵐ v ∂(f x), (1 / 2 : ℝ) * m * ‖v‖ ^ 2 ≤ e * (φ x + V₀)
 
-/-- Textbook Federer coarea formula along the vacuum equipotentials `Σ_t = {h = t}`
-(Evans–Gariepy Thm. 3.11) with level-set surface measures `μΣ t`. -/
+/-- Federer coarea data (Evans–Gariepy Thm. 3.11), transfer of almost-everywhere vanishing
+and separate nonvanishing of the vacuum gradient almost everywhere in volume and on almost every slice. -/
 structure CoareaSlicing (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀) where
   muSlice : ℝ → Measure Point3
   supported_slice : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ᵐ x ∂(muSlice t), x ∈ D.Ω ∧ H.h x = t
@@ -387,8 +387,8 @@ structure SturmPiconeFamily (D : DiodeDomain) where
   tendsto_grad_ηε : ∀ x ∈ D.Ω, Tendsto (fun ε => grad3 (ηε ε) x) (𝓝[>] 0) (𝓝 (grad3 η x))
   tendsto_anodeFlux : Tendsto anodeFluxε (𝓝[>] 0) (𝓝 anodeFlux)
 
-/-- Planar cylindrical or periodic-slab diode geometry `Ω = D_cross × (0, d)` of area `A > 0`
-and gap `d > 0`, where `h(x) = x₂ / d` and `C_vac = ε₀ A / d`. -/
+/-- Planar data for the non-periodic bounds. Given positive area `A` and gap `d`,
+the inputs specify `h(x) = x₂ / d` on the closure and `C_vac = ε₀ A / d`. -/
 structure PlanarGeometry (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀) where
   A : ℝ
   d : ℝ
@@ -397,9 +397,9 @@ structure PlanarGeometry (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D 
   h_eq_z : ∀ x ∈ closure D.Ω, H.h x = x 2 / d
   Cvac_planar : H.Cvac = ε₀ * A / d
 
-/-- Gauss–Green divergence theorem on the two half-cylinders `Ω_L = {x ∈ Ω | x₂ < z_*}` and
-`Ω_R = {x ∈ Ω | z_* < x₂}` separated by the horizontal split plane `Σ_* = {x ∈ Ω | x₂ = z_*}`,
-used in Theorem 5(b). -/
+/-- Split-domain inputs for Theorem 5(b). These include Gauss–Green on the two regions
+below and above the split, a common interface with its measure, the plate data
+and the volume splitting formula. -/
 structure SplitPlanarGreen (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀)
     (G : PlanarGeometry D H) (zStar : ℝ) where
   hzStar_pos : 0 < zStar
@@ -449,7 +449,7 @@ namespace SpaceChargeLaw.Paper
 
 open MeasureTheory Filter Topology BigOperators
 
-/-- **Proposition 1(2) (Master 3D Weighted Sturm–Picone / Hardy–Child–Langmuir Identity).**
+/-- **Proposition 1(2). Weighted Sturm–Picone inequality.**
 On a bounded connected diode domain `D` (`DiodeDomain`, carrying the textbook Gauss–Green
 divergence theorem and weak maximum principle), for `V > 0`, a Sturm–Picone test family `S`
 (`SturmPiconeFamily D` with nonnegative `W`, positive `η`, smooth approximations `(Wε, ηε)`
@@ -482,7 +482,7 @@ theorem prop_1_master_weighted (D : DiodeDomain) {V : ℝ} (hV : 0 < V)
       S.anodeFlux * V ^ ((3 : ℝ) / 2) := by
   sorry
 
-/-- **Proposition 1(1) (Master 3D Power-Law Sturm–Picone Identity, `p ∈ [0, 1)`).**
+/-- **Proposition 1(1). Power-law inequality for `p ∈ [0, 1)`.**
 On a bounded connected diode domain `D` with `ε₀ > 0`, `V > 0`, vacuum harmonic potential `H`
 (`VacuumPotential D ε₀`), potential `φ ∈ C⁰(closure Ω) ∩ C²(Ω)` with `grad3 φ` continuous on
 `closure Ω`, `φ ≥ 0` on `closure Ω`, `Δφ ≥ 0` in `Ω`, `φ = 0` on `Γ₀`, `φ ≤ V` on `Γ₁`,
@@ -514,13 +514,13 @@ theorem prop_1_master_power_law (D : DiodeDomain) {ε₀ V : ℝ} (hε₀ : 0 < 
       V ^ (p + 1) * (H.Cvac / ε₀) := by
   sorry
 
-/-- **Theorem 1 (Exact 3D Planar Child–Langmuir Law, Deficit Inequality, and Full Rigidity).**
+/-- **Theorem 1. Planar deficit, current ceiling and one direction of rigidity.**
 For any bounded connected diode domain `D`, positive physical parameters `P`, vacuum harmonic
 potential `H`, planar geometry `G` (`h(x) = x₂ / d`, `C_vac = ε₀ A / d`), Federer coarea
-slicing `C`, and steady cold non-relativistic kinetic flow `F` obeying (H1)–(H3) (allowing any
-static magnetic field):
+slicing `C`, and smooth non-periodic cold flow `F` with Gauss's law, current conservation
+and the kinetic energy cap, the following conclusions hold.
 (1) the exact 3D deficit inequality holds;
-(2) unconditionally `F.I ≤ I_CL P.ε₀ P.e P.m P.V G.d G.A`;
+(2) `F.I ≤ I_CL P.ε₀ P.e P.m P.V G.d G.A` under these hypotheses.
 (3) when `D.Γ₁` is nonempty and `F.I = I_CL`, rigidity holds: `φ(x) = V (x₂ / d)^(4/3)`
 everywhere in `D.Ω`, `J = J_CL e₃` a.e. in `D.Ω`, and `f(x, ·)` is supported on the ballistic
 velocity `√(2eφ(x)/m) e₃` for a.e. `x ∈ D.Ω`. -/
@@ -555,7 +555,7 @@ theorem thm_2a_curved_coarea (D : DiodeDomain) (P : PhysicalParams)
       (H.Cvac * P.V ^ ((3 : ℝ) / 2) / ∫ t in (0 : ℝ)..1, (t ^ (-(1 : ℝ) / 3) - 1) / M t) := by
   sorry
 
-/-- **Theorem 4(a) (Arbitrary-3D Relativistic Space-Charge Law with Self-Magnetic Fields).**
+/-- **Theorem 4(a). Relativistic current bound for each admissible exponent.**
 For any bounded connected diode domain `D`, positive parameters `P`, speed of light `c`,
 vacuum harmonic potential `H` (with `grad3 H.h` continuous on `closure D.Ω`), Federer coarea
 slicing `C`, smooth non-periodic steady cold relativistic kinetic flow `F`
@@ -574,7 +574,7 @@ theorem thm_4a_relativistic_curved (D : DiodeDomain) (P : PhysicalParams) (c : �
       (relCp p ψV * ψV ^ (p + 1) / ((p + 1) * ∫ t in (0 : ℝ)..1, wp p t / M t)) := by
   sorry
 
-/-- **Theorem 4(b) (Exact 3D Planar Relativistic Space-Charge Law, `I_CL` Limit, and Jory–Trivelpiece Limit).**
+/-- **Theorem 4(b). Planar relativistic bounds, including both endpoint inequalities.**
 For any bounded connected diode domain `D`, positive parameters `P`, speed of light `c`,
 vacuum harmonic potential `H`, planar geometry `G`, Federer coarea slicing `C`, and steady cold
 relativistic kinetic flow `F`:
@@ -593,10 +593,10 @@ theorem thm_4b_relativistic_planar (D : DiodeDomain) (P : PhysicalParams) (c : �
     F.I < 2 * P.ε₀ * c * P.V * G.A / G.d ^ 2 := by
   sorry
 
-/-- **Theorem 5(b)(ii) (Optimized Two-Sided 3D Planar Bursian–Jaffé Injected-Beam Ceiling).**
+/-- **Theorem 5(b)(ii). Two-sided planar Bursian–Jaffé bound for each admissible split.**
 For any bounded connected diode domain `D`, positive `ε₀, e, m, V₀` and `V ≥ 0`, vacuum harmonic
 potential `H`, planar geometry `G`, coarea slicing `C`, injected-beam kinetic flow `F`
-(allowing arbitrary 3D virtual cathodes `φ < 0`), split-cylinder Gauss–Green structure `SP` at
+(allowing negative potential subject to the regularity and density conditions), split data `SP` at
 height `zStar ∈ (0, d)` with measurable finite-measure split plane `SP.midPlane`, and positive
 shifts `rL, rR > 0` satisfying `fB rL / (zStar / d) + fB rR / (1 - zStar / d) ≤ 0`:
 the two-sided Bursian–Jaffé ceiling holds. -/
@@ -614,7 +614,7 @@ theorem thm_5b_optimized_family (D : DiodeDomain) {ε₀ e m V V₀ : ℝ}
   sorry
 
 /-- **Theorem 5(b)(i) (Universal Closed-Form 3D Planar Bursian–Jaffé Ceiling and Grounded Drift Ceiling).**
-Under the hypotheses of Theorem 5(b)(ii) assuming a split-cylinder Gauss–Green structure at the
+For the same domain, physical data and injected flow, assume split data only at the
 balanced split height `zStar = d V₀^(3/4) / (V₀^(3/4) + (V + V₀)^(3/4))` with measurable
 finite-measure split plane:
 `F.I ≤ (1369/1440) ε₀ √(2e/m) (A/d²) (V₀^(3/4) + (V + V₀)^(3/4))²`, and for grounded plates

@@ -1,1 +1,24 @@
 Copyright (C) Dave Goel 2026--now.
+
+The earlier material under lean/ and the root documentation at commit
+ebf7890ccae6c11935e789c96644e6789bada7c0 retain the Apache License,
+Version 2.0 (LICENSE-APACHE). This includes all proof code, declarations,
+build inputs, scripts and unchanged text. The manuscript has separate terms.
+
+Only comments changed in these Lean files.
+
+  lean/RegistryChallenge.lean
+  lean/SpaceChargeLaw/Defs/Basic.lean
+  lean/SpaceChargeLaw/Paper/Statements.lean
+  lean/SpaceChargeLaw/Proofs/BesselPatch.lean
+  lean/SpaceChargeLaw/Proofs/CurvedLB.lean
+  lean/SpaceChargeLaw/Proofs/HullJaffe.lean
+  lean/SpaceChargeLaw/Proofs/Kinetic.lean
+  lean/SpaceChargeLaw/Proofs/MasterIdentity.lean
+  lean/SpaceChargeLaw/Proofs/Planar.lean
+  lean/SpaceChargeLaw/Proofs/RelativisticMain.lean
+
+The accompanying changes are in README.md, lean/README.md,
+lean/WHAT_TO_READ.md, lean/CLAIM_MAP.tsv, lean/formalization.yaml, LICENSE, NOTICE,
+lean/FROZEN_STATEMENTS_SHA256SUMS and SHA256SUMS. All rights reserved
+in the new material as set out in LICENSE.

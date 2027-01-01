@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import SpaceChargeLaw.Defs.Basic
@@ -564,9 +564,11 @@ theorem lem_1_rel_J_bound (D : DiodeDomain) (P : PhysicalParams) (c : ℝ)
 
 /-! ### Lemma 1(iii): Equipotential Flux Slicing -/
 
-/-- General equipotential flux theorem (Lemma 1(iii)): for any divergence-free continuous vector
-field `J` with zero normal flux on `Γ_N` and anode flux `I = ∫_{Γ₁} J·ν dσ₁`, the equipotential
-flux `∫_{Σ_t} J · (∇h / ‖∇h‖) dμ_t` equals `I` for a.e. `t ∈ (0, 1)`, hence `I ≤ ∫_{Σ_t} ‖J‖ dμ_t`. -/
+/-- General equipotential flux theorem (Lemma 1(iii)): given `CoareaSlicing D H` and a
+divergence-free `C¹(Ω) ∩ C⁰(cl Ω)` vector field `J` (`ContDiffOn ℝ 1 J D.Ω`,
+`ContinuousOn J (closure D.Ω)`) with zero normal flux on `Γ_N` and integrable anode flux
+`I = ∫_{Γ₁} J·ν dσ₁`, the equipotential flux `∫_{Σ_t} J · (∇h / ‖∇h‖) dμ_t` equals `I` for
+a.e. `t ∈ (0, 1)`, hence `I ≤ ∫_{Σ_t} ‖J‖ dμ_t`. -/
 theorem lem_1_equipotential_flux_general (D : DiodeDomain) {ε₀ : ℝ}
     (H : VacuumPotential D ε₀) (C : CoareaSlicing D H)
     (J : Point3 → Point3) (I : ℝ)

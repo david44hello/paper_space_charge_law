@@ -1,4 +1,4 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -91,11 +91,11 @@ noncomputable def relVel (m c : ℝ) (p : Point3) : Point3 :=
 noncomputable def relF (ψ : ℝ) : ℝ :=
   Real.sqrt (ψ * (2 + ψ)) / (1 + ψ)
 
-/-- Optimal point `ψ_*(p, ψ_V) = min((-3 + √(1 + 4/p))/2, ψ_V)` for `p ∈ (0, 1/2)`. -/
+/-- Point used in the formula for the envelope coefficient when `0 < p < 1/2`. -/
 noncomputable def relPsiStar (p ψV : ℝ) : ℝ :=
   min ((-3 + Real.sqrt (1 + 4 / p)) / 2) ψV
 
-/-- Closed-form envelope constant `c_p(ψ_V) = sup_{ψ ∈ (0, ψ_V]} F(ψ) / ψ^p`. -/
+/-- Closed-form coefficient for the power bound. The comparison uses the formula directly. -/
 noncomputable def relCp (p ψV : ℝ) : ℝ :=
   if p = 0 then relF ψV
   else if p = 1 / 2 then Real.sqrt 2
@@ -143,10 +143,10 @@ structure PhysicalParams where
   hm : 0 < m
   hV : 0 < V
 
-/-- Bounded connected diode domain `Ω ⊂ ℝ³` with boundary partition `Γ₀ ∪ Γ₁ ∪ Γ_N`,
-surface measures, outward unit normal `ν`, and the two textbook elliptic/integration inputs:
-the Gauss–Green divergence theorem (Evans–Gariepy Thm. 4.6 / Grisvard Thm. 1.5.3.1) and the
-weak maximum principle for mixed Dirichlet–Neumann problems (Gilbarg–Trudinger Thm. 8.1). -/
+/-- Bounded connected domain with three measurable subsets of its closure,
+finite restricted measures and a field `ν` of norm at most one. Inputs include
+the Gauss–Green flux identity and a weak maximum principle for the mixed
+boundary conditions specified below. Both are hypotheses on this domain. -/
 structure DiodeDomain where
   Ω : Set Point3
   Γ₀ : Set Point3
@@ -182,10 +182,10 @@ structure DiodeDomain where
         (∫ x in Γ₀, inner ℝ (F x) (ν x) ∂σ₀) +
         (∫ x in Γ₁, inner ℝ (F x) (ν x) ∂σ₁) +
         (∫ x in ΓN, inner ℝ (F x) (ν x) ∂σN)
-  /-- Textbook weak maximum principle for mixed Dirichlet–Neumann problems
-  (Gilbarg–Trudinger Thm. 8.1): any `u ∈ C⁰(cl Ω) ∩ C²(Ω)` subharmonic on `{u > 0}`
-  with `u ≤ 0` on `Γ₀ ∪ Γ₁` and normal derivative `0` on `Γ_N` (as interior limit)
-  satisfies `u ≤ 0` on `cl Ω`. -/
+  /-- Assumed weak maximum principle for mixed Dirichlet–Neumann problems.
+  For `u ∈ C⁰(cl Ω) ∩ C²(Ω)` subharmonic on `{u > 0}`, the conditions
+  `u ≤ 0` on `Γ₀ ∪ Γ₁` and zero interior limit of the normal derivative on `Γ_N`
+  imply `u ≤ 0` on `cl Ω`. See the source discussion in the guide. -/
   weak_max_principle :
     ∀ u : Point3 → ℝ,
       ContinuousOn u (closure Ω) →
@@ -222,7 +222,7 @@ noncomputable def peakVacGrad (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotenti
 
 /-! ### 4. Steady kinetic unipolar flows (H1)–(H3) -/
 
-/-- Steady cold-emission (`E₀ = 0`) non-relativistic unipolar kinetic flow obeying (H1)–(H3). -/
+/-- Smooth cold-flow data with Gauss's law, conserved current and a kinetic energy cap. -/
 structure ColdKineticFlow (D : DiodeDomain) (P : PhysicalParams) where
   φ : Point3 → ℝ
   n : Point3 → ℝ
@@ -256,7 +256,7 @@ structure ColdKineticFlow (D : DiodeDomain) (P : PhysicalParams) where
   I_nonneg : 0 ≤ I
   energy_cap : ∀ x ∈ D.Ω, ∀ᵐ v ∂(f x), (1 / 2 : ℝ) * P.m * ‖v‖ ^ 2 ≤ P.e * φ x
 
-/-- Steady cold-emission (`E₀ = 0`) relativistic unipolar Vlasov–Maxwell flow obeying (H1)–(H3). -/
+/-- Relativistic cold-flow data with an energy cap. The magnetic field equations are outside this model. -/
 structure RelKineticFlow (D : DiodeDomain) (P : PhysicalParams) (c : ℝ) where
   hc : 0 < c
   φ : Point3 → ℝ
@@ -292,10 +292,10 @@ structure RelKineticFlow (D : DiodeDomain) (P : PhysicalParams) (c : ℝ) where
   energy_cap :
     ∀ x ∈ D.Ω, ∀ᵐ p ∂(f x), (relGamma P.m c p - 1) * P.m * c ^ 2 ≤ P.e * φ x
 
-/-! ### 5. Coarea slicing ([OT-3]), Sturm–Picone pairs, and geometric specializations -/
+/-! ### 5. Coarea slicing (see `WHAT_TO_READ.md`), Sturm–Picone pairs, and geometric specializations -/
 
-/-- Steady monoenergetic/capped injected-beam (`E₀ = e V₀ > 0`, `V ≥ 0`) non-relativistic
-unipolar kinetic flow obeying (H1)–(H3), allowing arbitrary 3D virtual cathodes (`φ < 0`). -/
+/-- Non-relativistic injected flow with the stated regularity and energy cap.
+Negative potentials are allowed subject to finite density and continuous current. -/
 structure InjectedKineticFlow (D : DiodeDomain) (ε₀ e m V V₀ : ℝ) where
   hε₀ : 0 < ε₀
   he : 0 < e
@@ -334,8 +334,8 @@ structure InjectedKineticFlow (D : DiodeDomain) (ε₀ e m V V₀ : ℝ) where
   I_nonneg : 0 ≤ I
   energy_cap : ∀ x ∈ D.Ω, ∀ᵐ v ∂(f x), (1 / 2 : ℝ) * m * ‖v‖ ^ 2 ≤ e * (φ x + V₀)
 
-/-- Textbook Federer coarea formula along the vacuum equipotentials `Σ_t = {h = t}`
-(Evans–Gariepy Thm. 3.11) with level-set surface measures `μΣ t`. -/
+/-- Federer coarea data (Evans–Gariepy Thm. 3.11), transfer of almost-everywhere vanishing
+and separate nonvanishing of the vacuum gradient almost everywhere in volume and on almost every slice. -/
 structure CoareaSlicing (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀) where
   muSlice : ℝ → Measure Point3
   supported_slice : ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ᵐ x ∂(muSlice t), x ∈ D.Ω ∧ H.h x = t
@@ -398,8 +398,8 @@ structure SturmPiconeFamily (D : DiodeDomain) where
   tendsto_grad_ηε : ∀ x ∈ D.Ω, Tendsto (fun ε => grad3 (ηε ε) x) (𝓝[>] 0) (𝓝 (grad3 η x))
   tendsto_anodeFlux : Tendsto anodeFluxε (𝓝[>] 0) (𝓝 anodeFlux)
 
-/-- Planar cylindrical or periodic-slab diode geometry `Ω = D_cross × (0, d)` of area `A > 0`
-and gap `d > 0`, where `h(x) = x₂ / d` and `C_vac = ε₀ A / d`. -/
+/-- Planar data for the non-periodic bounds. Given positive area `A` and gap `d`,
+the inputs specify `h(x) = x₂ / d` on the closure and `C_vac = ε₀ A / d`. -/
 structure PlanarGeometry (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀) where
   A : ℝ
   d : ℝ
@@ -408,9 +408,9 @@ structure PlanarGeometry (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D 
   h_eq_z : ∀ x ∈ closure D.Ω, H.h x = x 2 / d
   Cvac_planar : H.Cvac = ε₀ * A / d
 
-/-- Gauss–Green divergence theorem on the two half-cylinders `Ω_L = {x ∈ Ω | x₂ < z_*}` and
-`Ω_R = {x ∈ Ω | z_* < x₂}` separated by the horizontal split plane `Σ_* = {x ∈ Ω | x₂ = z_*}`,
-used in Theorem 5(b). -/
+/-- Split-domain inputs for Theorem 5(b). These include Gauss–Green on the two regions
+below and above the split, a common interface with its measure, the plate data
+and the volume splitting formula. -/
 structure SplitPlanarGreen (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀)
     (G : PlanarGeometry D H) (zStar : ℝ) where
   hzStar_pos : 0 < zStar
@@ -481,8 +481,8 @@ structure LangmuirBlodgett1D where
     ∀ r ∈ Set.Ioo (min r₀ r₁) (max r₀ r₁),
       deriv (fun s => s ^ κ * deriv φLB s) r = cLB * (φLB r) ^ (-(1 : ℝ) / 2)
 
-/-- Textbook modified Bessel pair `(I_ν, K_ν)` at order `ν = 1/6` (NIST DLMF Ch. 10:
-Eq. 10.25.1, Eq. 10.28.2 Wronskian, Eq. 10.30.1–10.30.2 small-argument asymptotics). -/
+/-- Positive differentiable functions with the modified Bessel Wronskian and small-argument
+asymptotic for the first function at order `1/6` (NIST DLMF 10.28.2 and 10.30.1). -/
 structure ModifiedBesselOneSixth where
   bI : ℝ → ℝ
   bK : ℝ → ℝ
@@ -495,9 +495,10 @@ structure ModifiedBesselOneSixth where
     Tendsto (fun s : ℝ => bI s / (s / 2) ^ ((1 : ℝ) / 6)) (𝓝[>] 0)
       (𝓝 (1 / Real.Gamma ((7 : ℝ) / 6)))
 
-/-- Reduced Bessel-`1/6` eigenfunction `v(t) = t^(-1/6) J_{1/6}(t)` solving
-`v'' + (4/(3t)) v' + v = 0` with consecutive positive zeros `z_1 < z_2 < ⋯`, used in
-Appendix A.5 and Corollary 1(i). -/
+/-- Abstract reduced Bessel-`1/6` ODE data `(v, z)` solving
+`v'' + (4/(3t)) v' + v = 0` with `v(0) > 0` (fixed only up to positive scaling; intended
+canonical instance `t^(-1/6) J_{1/6}(t)`), `v'(0) = 0`, and consecutive positive zeros
+`z_1 < z_2 < ⋯`, used in Appendix A.5 (`app_a5_spectral_positivity`). -/
 structure BesselOneSixthODE where
   v : ℝ → ℝ
   z : ℕ → ℝ
@@ -514,8 +515,8 @@ structure BesselOneSixthODE where
   v_sign : ∀ m : ℕ, ∀ t ∈ Set.Ioo (z m) (z (m + 1)),
     if Even m then 0 < v t else v t < 0
 
-/-- Bounded convex planar patch `S₀ ⊂ ℝ²` with area `A₀ > 0`, perimeter `P₀ ≥ 0`,
-and the textbook planar Steiner formula for its `r`-parallel neighborhood. -/
+/-- A measurable planar set `S₀` with area `A₀ > 0`, parameter `P₀ ≥ 0`,
+and the Steiner area formula as an input for every positive radius. -/
 structure ConvexPatchData where
   S₀ : Set Point2
   A₀ : ℝ

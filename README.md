@@ -20,7 +20,7 @@ The proofs use Lean's three standard axioms. Gauss–Green and a mixed maximum p
 
 The scope excludes periodic cells, converse rigidity, weak boundary traces at sharp tips, the final radial bounds of 2(b), the infinite-slab result of 3, the current bounds of Corollary 1, and the optimization, limits and numerical comparisons in 4 and 5(b). See the [detailed scope and library results](lean/README.md).
 
-The Lean source files on `main` match `v2.01`. The documentation and checksums on `main` have been updated. To verify the 25 files covered by the `v2.01` timestamp manifest, use the `lean/` directory from that tag.
+The Lean proof code on `main` matches `v2.01`. Comments, documentation and checksums have changed. To verify the 25 files covered by the `v2.01` timestamp manifest, use the `lean/` directory from that tag.
 
 Theorem numbers as in version 2 of the paper.
 
@@ -39,7 +39,8 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
+- The earlier Lean files and documentation at [`ebf7890c`](https://github.com/david44hello/paper_space_charge_law/tree/ebf7890ccae6c11935e789c96644e6789bada7c0), including all proof code, retain the [Apache License, Version 2.0](LICENSE-APACHE).
+- New Lean comments and documentation since that commit are copyright (C) Dave Goel 2026–now. All rights reserved. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

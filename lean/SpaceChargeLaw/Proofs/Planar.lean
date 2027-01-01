@@ -1,10 +1,10 @@
--- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
 module
 
 public import SpaceChargeLaw.Proofs.MasterIdentity
 
 /-!
-# Theorem 1: Exact 3D Planar and Periodic-Patch Child–Langmuir Law and Rigidity
+# Theorem 1. Planar Child–Langmuir bound for smooth non-periodic flows
 -/
 
 @[expose] public section
@@ -35,7 +35,9 @@ lemma grad3_planar_h (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε�
   refine ⟨hgrad, ?_⟩
   rw [hgrad, norm_smul, Real.norm_of_nonneg (by have := G.hd; positivity), norm_e3, mul_one]
 
-/-- Helper: planar coarea slicing for any nonnegative weight `g(h(x))` on `D.Ω`. -/
+/-- Helper: planar coarea slicing for a `C¹(Ω) ∩ C⁰(cl Ω)` divergence-free field `J` with
+zero normal flux on `Γ_N` and integrable anode flux `I`, and a nonnegative weight `g` on `(0, 1)`
+satisfying `IntervalIntegrable g volume 0 1` and `IntegrableOn (fun x => g (H.h x) * ‖J x‖) D.Ω volume`. -/
 lemma planar_coarea_weight_ge (D : DiodeDomain) {ε₀ : ℝ} (H : VacuumPotential D ε₀)
     (G : PlanarGeometry D H) (C : CoareaSlicing D H)
     {J : Point3 → Point3} {I : ℝ}
@@ -190,8 +192,8 @@ private lemma planar_rigidity_phi_exact (D : DiodeDomain) (P : PhysicalParams)
       simpa [grad3_apply] using this
     simp [partial3] at hi
     rw [hi, smul_zero]
-  -- Wait: use `x₁ ∈ D.Γ₁ ⊆ closure D.Ω` where `φ x₁ = V > 0` and `h x₁ = 1`, so `q → V^(3/4)` near `x₁`!
-  -- Hence on `D.Ω`, the open set `S_c = {x ∈ D.Ω | q x = V^(3/4)}` is nonempty and clopen in `D.Ω`!
+  -- Near `x₁ ∈ D.Γ₁ ⊆ closure D.Ω`, `φ → V > 0` and `h → 1`, so `q → c₀ := V^(3/4)`.
+  -- We show `q` is constant on `D.Ω` by proving level sets in `U` are clopen in connected `D.Ω`.
   set c₀ : ℝ := P.V ^ ((3 : ℝ) / 4) with hc₀_def
   have hc₀_pos : 0 < c₀ := Real.rpow_pos_of_pos P.hV _
   -- First show `q` is locally constant on `U`
@@ -233,12 +235,9 @@ private lemma planar_rigidity_phi_exact (D : DiodeDomain) (P : PhysicalParams)
       rw [div_one] at hdiv
       exact hdiv.congr fun _ => rfl
     have : NeBot (𝓝[D.Ω] x₁) := mem_closure_iff_nhdsWithin_neBot.mp (D.Γ₁_sub hx₁)
-    -- Pick a point `x₀ ∈ U` near `x₁` where `q x₀ > 0`; wait: near `x₁`, `q` is constant on any connected
-    -- ball intersected with `D.Ω`? Wait: `D.Ω` near `x₁` might not be a ball, so instead show:
-    -- `q` is locally constant on `U`, and every point of `D.Ω` with `q x = q x₀` is clopen in `D.Ω`!
-    -- Even better: for ANY `x₀ ∈ U`, `S_{q x₀} := {x ∈ D.Ω | q x = q x₀}` is clopen in `D.Ω`!
-    -- Since `D.Ω` is connected, `q` is CONSTANT on ALL of `D.Ω` (= `q x₀`)!
-    -- Then taking the limit along `𝓝[D.Ω] x₁` gives `q x₀ = c₀`!!
+    -- Pick `x₀ ∈ U` (which is nonempty near `x₁`); because `q` is locally constant on `U`,
+    -- `{x ∈ D.Ω | q x = q x₀}` is clopen in connected `D.Ω`, hence equals `D.Ω`.
+    -- Passing to the limit along `𝓝[D.Ω] x₁` then yields `q x₀ = c₀`.
     have hU_ne : U.Nonempty := by
       have hφ1 : Tendsto F.φ (𝓝[D.Ω] x₁) (𝓝 P.V) := by
         rw [← F.φ_Γ₁ x₁ hx₁]
@@ -664,7 +663,7 @@ private lemma planar_rigidity_ballistic (D : DiodeDomain) (P : PhysicalParams)
     exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm hsq (sq_nonneg _))))
   exact hae_vel
 
-/-- Theorem 1 (`thm:planar`): Exact 3D Planar and Periodic-Patch Child–Langmuir Law and Rigidity. -/
+/-- Theorem 1. Planar deficit and ceiling, with one direction of rigidity for a nonempty anode. -/
 theorem thm_1_planar_child_langmuir (D : DiodeDomain) (P : PhysicalParams)
     (H : VacuumPotential D P.ε₀) (G : PlanarGeometry D H) (C : CoareaSlicing D H)
     (F : ColdKineticFlow D P) :
@@ -673,7 +672,7 @@ theorem thm_1_planar_child_langmuir (D : DiodeDomain) (P : PhysicalParams)
       (∫ x in D.Ω, ((x 2) ^ (-(1 : ℝ) / 3) - G.d ^ (-(1 : ℝ) / 3)) * (x 2) ^ 2 *
         ‖grad3 (fun y => (F.φ y) ^ ((3 : ℝ) / 4) / y 2) x‖ ^ 2) ≤
       I_CL P.ε₀ P.e P.m P.V G.d G.A) ∧
-    -- (2) Unconditional ceiling I ≤ I_CL
+    -- (2) Ceiling I ≤ I_CL under the flow and geometry hypotheses
     F.I ≤ I_CL P.ε₀ P.e P.m P.V G.d G.A ∧
     -- (3) Rigidity: when Γ₁ is nonempty and I = I_CL, φ = V (z/d)^(4/3) everywhere in Ω,
     -- J = J_CL e_3 a.e., and f(x, ·) is supported on the ballistic velocity √(2eφ/m) e_3 a.e.
@@ -873,7 +872,7 @@ theorem thm_1_planar_child_langmuir (D : DiodeDomain) (P : PhysicalParams)
               2 / G.d * (8 / 9 * (P.ε₀ * Real.sqrt (2 * P.e / P.m)) * G.d ^ ((1 : ℝ) / 3)) by ring,
             hd_pow]
       _ ≤ I_CL P.ε₀ P.e P.m P.V G.d G.A := by rwa [hicl] at hmul
-  -- Unconditional ceiling `I ≤ I_CL`
+  -- Ceiling under the same hypotheses
   have hdef_nonneg : 0 ≤ ∫ x in D.Ω, ((x 2) ^ (-(1 : ℝ) / 3) - G.d ^ (-(1 : ℝ) / 3)) * (x 2) ^ 2 *
       ‖grad3 (fun y => (F.φ y) ^ ((3 : ℝ) / 4) / y 2) x‖ ^ 2 := by
     refine setIntegral_nonneg D.isOpen_Ω.measurableSet fun x hx => ?_
