@@ -1,0 +1,30 @@
+Copyright (C) Dave Goel 2026--now.
+
+New material in this snapshot is licensed under CC-BY-NC-SA-4.0. See LICENSE.
+Earlier material retains the Apache License, Version 2.0. Its full text is in
+third_party/Apache-2.0.txt.
+
+The Lean code, comparison configuration, build inputs and verification scripts
+come from the following public revision. Earlier documentation and metadata
+retain their original terms.
+
+https://github.com/david44hello/paper_space_charge_law/tree/ebf7890ccae6c11935e789c96644e6789bada7c0/lean
+
+The ten files below have changes only to comments, including license references.
+
+lean/RegistryChallenge.lean
+lean/SpaceChargeLaw/Defs/Basic.lean
+lean/SpaceChargeLaw/Paper/Statements.lean
+lean/SpaceChargeLaw/Proofs/BesselPatch.lean
+lean/SpaceChargeLaw/Proofs/CurvedLB.lean
+lean/SpaceChargeLaw/Proofs/HullJaffe.lean
+lean/SpaceChargeLaw/Proofs/Kinetic.lean
+lean/SpaceChargeLaw/Proofs/MasterIdentity.lean
+lean/SpaceChargeLaw/Proofs/Planar.lean
+lean/SpaceChargeLaw/Proofs/RelativisticMain.lean
+
+The frozen statement manifest reflects the changed files. The notices, reading
+guide, metadata and README files describe this snapshot. The preflight workflow
+comes from the earlier Apache-licensed release at
+
+https://github.com/david44hello/paper_space_charge_law/tree/bfa779eb0671f076b437e7a5efff21076c41c827
